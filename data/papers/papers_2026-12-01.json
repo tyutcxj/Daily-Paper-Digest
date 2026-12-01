@@ -1,0 +1,542 @@
+[
+  {
+    "id": "https://arxiv.org/abs/2611.38132",
+    "title": "Skill-Venus: Towards Agent-Oriented Skill Search",
+    "authors": [
+      "Venus Team, Sunhao Dai, Changle Qu, Minghao Tang, Xiaofeng Wu, Jingwen Chen, Shiyu Ni, Qiao Tong, Guoqing Wang, Changshuo Zhang, Keping Bi, Changhua Meng, Weiqiang Wang"
+    ],
+    "abstract": "arXiv:2611.38132v1 Announce Type: new \nAbstract: As large language model (LLM) agents increasingly rely on external skills to solve complex tasks, effectively retrieving useful skills from large repositories has become essential. However, existing skill search methods primarily rely on the initial user request, overlooking the evolving capability needs that arise as agents execute tasks. To address this limitation, we introduce Skill-Venus, an agent-oriented skill search framework that enables a new paradigm of on-demand skill acquisition through a skill-search meta-skill. Agents use the meta-skill to autonomously formulate queries for the current step, inspect candidate skills, load suitable ones, and search again as new needs arise. Training a skill search model for this paradigm requires data that capture both what agents search for during execution and which skills help them make progress. To obtain these data, we develop a skill-grounded synthesis pipeline that produces nearly 100K executable tasks and collect trajectories from agents performing them. From these trajectories, we extract search queries and derive supervision based on skill relevance, adoption, and utility to train our skill searcher with a masked contrastive objective. We further construct complementary benchmarks for offline skill search and end-to-end task execution. Extensive experiments demonstrate that Skill-Venus improves skill search performance over corresponding base models. Notably, across three agent models, Skill-Venus improves average end-to-end task scores by 6.3% while reducing skill search calls by 26.4%, demonstrating the value of skill search aligned with agents' evolving capability needs.",
+    "categories": [
+      "cs.CL"
+    ],
+    "published": "Tue, 01 Dec 2026 00:00:00 -0500",
+    "updated": "Tue, 01 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2611.38132",
+    "primary_category": "cs.CL",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2611.38132"
+      }
+    ],
+    "relevance_score": 0.6931145207889366,
+    "max_similarity": 0.4828900726709859
+  },
+  {
+    "id": "https://arxiv.org/abs/2611.37999",
+    "title": "Option Order and Labels in Jev-Style Visual Decisions: What Training-Free Debiasing Transfers from Text to Vision",
+    "authors": [
+      "Youzhi Zhang"
+    ],
+    "abstract": "arXiv:2611.37999v1 Announce Type: new \nAbstract: Jev-style decision models (typed system-1 interfaces) read a choice from one prefill and require no generation, parsing or training. On text, two training-free corrections are standard: average over cyclic rotations of the option list (L0) and divide out a label prior. We ask whether they transfer to vision-language models. We evaluate seven VLMs from four families; we measure listing-order sensitivity, label bias, sorting, and pointwise scoring. Position bias is large: reversing the list changes 3.5--36% of answers on the non-MMMU datasets and 30--45% on MMMU. Overall, L0 reduces the reversal flip in every full cell; accuracy gains are family-dependent. Pointwise scoring usually loses accuracy, which is different from the results on text, while the reduced cells agree on flips. Debiasing transfers when the bias is identifiable, not by default. Our code and data are publicly available at https://github.com/Youzhi333/Option_Order_Label_Visual_Jev.",
+    "categories": [
+      "cs.CV"
+    ],
+    "published": "Tue, 01 Dec 2026 00:00:00 -0500",
+    "updated": "Tue, 01 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2611.37999",
+    "primary_category": "cs.CV",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2611.37999"
+      }
+    ],
+    "relevance_score": 0.5877859356928694,
+    "max_similarity": 0.3508203889131183
+  },
+  {
+    "id": "https://arxiv.org/abs/2611.38242",
+    "title": "LookAheadOPD: Progress-Guided On-Policy Distillation for Agentic Tasks",
+    "authors": [
+      "Haojun Shi, Arman Cohan"
+    ],
+    "abstract": "arXiv:2611.38242v1 Announce Type: new \nAbstract: On-policy distillation (OPD) has emerged as an effective approach for transferring the capabilities of large language models to smaller students by providing dense token-level supervision on student-generated trajectories. However, in multi-turn agentic tasks, not all decisions are equally consequential, and the teacher's preferred action may not always lead to better task progress. Existing OPD methods largely rely on token-level distributional differences or teacher interventions without explicitly evaluating the downstream consequences of competing actions. We propose LookAheadOPD, a simple framework that selectively adjusts distillation strength based on short-horizon task progress. Our method first identifies decision points where the teacher and student disagree on environment-level actions, then performs short-horizon lookahead along their respective continuations to assess the utility of teacher supervision. The resulting progress estimates are used to adaptively weight the distillation objective. We evaluate LookAheadOPD on three multi-turn agentic benchmarks, ALFWorld, ScienceWorld, and WebShop, using multiple teacher-student model configurations. LookAheadOPD consistently outperforms existing OPD baselines in most experiments, with the 4B student achieving better performance than its 30B teacher. Our results highlight the value of assessing downstream task progress when allocating teacher supervision in agentic on-policy distillation.",
+    "categories": [
+      "cs.AI"
+    ],
+    "published": "Tue, 01 Dec 2026 00:00:00 -0500",
+    "updated": "Tue, 01 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2611.38242",
+    "primary_category": "cs.AI",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2611.38242"
+      }
+    ],
+    "relevance_score": 0.4715977730649563,
+    "max_similarity": 0.20707849888647273
+  },
+  {
+    "id": "https://arxiv.org/abs/2611.37962",
+    "title": "Redefining the Pareto Frontier with AWX, a Swarm-Native Agent Orchestration with Cost-Aware Multi-Tier Intelligence",
+    "authors": [
+      "Akash Gupta, Srinivas Billa, Xavi Amatriain"
+    ],
+    "abstract": "arXiv:2611.37962v1 Announce Type: new \nAbstract: Production deployments of large language models face a cost-quality dilemma: frontier models are expensive at scale, while cheaper models fail unpredictably. We present Agent Weaver eXtreme (AWX), a domain-agnostic framework that coordinates heterogeneous LLMs through swarm-intelligence-inspired stigmergic signals. AWX attains accuracy comparable to state-of-the-art frontier LLMs at a fraction of their cost, redefining the Pareto frontier for multi-model systems.",
+    "categories": [
+      "cs.LG"
+    ],
+    "published": "Tue, 01 Dec 2026 00:00:00 -0500",
+    "updated": "Tue, 01 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2611.37962",
+    "primary_category": "cs.LG",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2611.37962"
+      }
+    ],
+    "relevance_score": 0.46643243563997205,
+    "max_similarity": 0.1997811037760664
+  },
+  {
+    "id": "https://arxiv.org/abs/2611.38015",
+    "title": "Look Before You LEAP: Mitigating the Imitation Gap in Privileged Vision On-Policy Distillation with Verifiable Rewards",
+    "authors": [
+      "Pengyu Dai, Hongruixuan Chen, Junjue Wang, Jian Song, Yafei Ou, Yuzeng Chen, Junshi Xia, Naoto Yokoya"
+    ],
+    "abstract": "arXiv:2611.38015v1 Announce Type: new \nAbstract: Multimodal Large Language Models (MLLMs) struggle with fine-grained visual understanding, where decisive evidence is easily overlooked. Recent privileged vision on-policy distillation (OPD) trains a full-image student to imitate a teacher given privileged visual evidence (e.g., an enlarged ground-truth crop view). However, token-level imitation transfers the teacher's confident answering behavior instead of perceptual access. This induces a two-level imitation gap: an end-to-end yes-bias, in which the student affirms false visual claims more often than its base model, and behavior-level suppression of native tool use. To let the student acquire the teacher's view from its own image instead of imitating across the gap, we propose LEAP (Learning to Equalize Access to the Privileged View), shifting privileged distillation from passive answer imitation to active evidence acquisition. LEAP factorizes one policy into trigger, tool-call, and answer tokens, each with its own supervision: the student's direct-answer failures calibrate when to look, overlap with the evidence region rewards where it looks, and contrastive privileged distillation teaches what to answer. Across six fine-grained benchmarks, LEAP improves over Vision-OPD by 5.49 points at 4B and 3.49 at 9B and on average outperforms prior privileged distillation, agentic ``Thinking with Images'' methods, closed-source models, and larger open-source models. It mitigates the imitation gap by cutting false affirmations below the released methods, preserving 87% native zoom calls, matching ground-truth evidence views on ZoomBench with self-acquired views, and transferring zero-shot to remote sensing. Code and models will be released at https://github.com/Da1daidaidai/LeapOPD.",
+    "categories": [
+      "cs.CV"
+    ],
+    "published": "Tue, 01 Dec 2026 00:00:00 -0500",
+    "updated": "Tue, 01 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2611.38015",
+    "primary_category": "cs.CV",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2611.38015"
+      }
+    ],
+    "relevance_score": 0.4642145431171927,
+    "max_similarity": 0.19263343591936002
+  },
+  {
+    "id": "https://arxiv.org/abs/2611.38311",
+    "title": "Two Views, Two Strengths: Factorized Contrastive Decoding for Context-Faithful Large Language Models",
+    "authors": [
+      "Jungseob Lee, Chanjun Park, Heuiseok Lim"
+    ],
+    "abstract": "arXiv:2611.38311v1 Announce Type: new \nAbstract: Large language models often return a memorized fact although the passage in their prompt updates or contradicts it. Contrastive decoding counters this by amplifying the difference between predictions under the full prompt and under a modified view of it. However, existing methods mainly tune the strength of this difference and share one view, the question alone, which removes the passage and also changes the directive that refers to it. Replacing one at a time, we find that the passage moves predictions many times more than the directive, which acts mainly where the passage contradicts the memorized fact. Based on these findings, we propose factorized contrastive decoding (FCD), which contrasts the full prompt with two views, one replacing only the directive and one replacing only the passage, each with its own strength. On six models and five passage benchmarks, FCD gains 7.2 points over sampling on counterfactual passages without compromising accuracy on ordinary ones, and its average over the two is the highest of all compared methods. Beyond passages, a matched view also helps when an instruction conflicts with a memorized quote. These results suggest that the directive and the passage are better contrasted separately than together. Code is available at https://github.com/js-lee-AI/FCD.",
+    "categories": [
+      "cs.CL"
+    ],
+    "published": "Tue, 01 Dec 2026 00:00:00 -0500",
+    "updated": "Tue, 01 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2611.38311",
+    "primary_category": "cs.CL",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2611.38311"
+      }
+    ],
+    "relevance_score": 0.4572721423729589,
+    "max_similarity": 0.19065529903669082
+  },
+  {
+    "id": "https://arxiv.org/abs/2611.38220",
+    "title": "TesseraKV: KV Paging via Co-retrieval",
+    "authors": [
+      "Jeffrey T. H. Wong, Taowen Liu, Can Xiao, Cheng Zhang, Qian Zuo, Bryan Tan, Davide Buffelli, Alberto Bernacchia, Yiren Zhao"
+    ],
+    "abstract": "arXiv:2611.38220v1 Announce Type: new \nAbstract: Agentic workloads increasingly operate over long contexts, causing KV caches to grow rapidly and making memory bandwidth a major bottleneck during generation. KV paging alleviates this cost by retaining the cache while retrieving only the pages needed at each decoding step. There are two critical challenges in KV paging: how keys are grouped into pages and how pages are scored for retrieval. Existing methods construct pages using heuristics, and score those pages using a separate criterion. These two decisions should instead be derived from a common objective: whether the keys in a page are likely to be retrieved together. We propose TesseraKV, which derives both page construction and page scoring from co-retrieval: keys should share a page when their attention logits tend to vary together under the query distribution of a head. This common principle yields a covariance-weighted geometry for partitioning keys and a spread-aware score for estimating the attention mass of each page. Because the decoding-query distribution is unavailable when the cache is constructed, we further study how to estimate this geometry from queries available beforehand. We find that prefill queries provide a useful but task-dependent signal for decoding-query geometry, while incorporating queries from the downstream instruction substantially improves the co-retrieval structure relevant to partitioning. Across a range of LLMs with NoPE, long-context tasks, and agentic workloads, TesseraKV consistently improves downstream generation quality over state-of-the-art KV retrieval methods at matched KV budgets. For example, on Claw-Eval agentic tasks, TesseraKV achieves an overall success rate of 70.32, improving over the previous state of the art at 42.58 by 27.74 points. We further report empirical results of TesseraKV on RoPE models and its integration with KV CPU offloading.",
+    "categories": [
+      "cs.AI"
+    ],
+    "published": "Tue, 01 Dec 2026 00:00:00 -0500",
+    "updated": "Tue, 01 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2611.38220",
+    "primary_category": "cs.AI",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2611.38220"
+      }
+    ],
+    "relevance_score": 0.4510320929165507,
+    "max_similarity": 0.17711769801337612
+  },
+  {
+    "id": "https://arxiv.org/abs/2611.38035",
+    "title": "Shared Misses, Individual Extras: Multi-Model Agreement and Document Length in LLM-Based Policy Evidence Analysis",
+    "authors": [
+      "Ng S. T. Chong (Campus Computing Centre, United Nations University, Tokyo, Japan)"
+    ],
+    "abstract": "arXiv:2611.38035v1 Announce Type: new \nAbstract: Language models can check a policy document against a governance framework one requirement at a time. We ask whether to run one model or several, and whether long documents must be read in pieces. In a small-scale study, four models assessed China's Personal Information Protection Law (15 pages) and Malaysia's Personal Data Protection Act (100 pages) against the 50 core elements of the Health Data Governance Principles in six areas of law, 300 cells each. Two human coders, who were not told what any model had concluded, checked 60 cells per law, weighted back to all cells.\n  The models' misses were shared and their extra findings were individual. Had the four missed evidence independently, together they would have missed about 1% of the evidence in China's law; they missed 22%, against 23% for the most thorough model alone. Cells that only one model flagged held evidence 4 times in 26; cells all four flagged held it 18 times in 19. More models thus added little evidence to a thorough model, but a strong signal of which findings to trust; added to a more cautious model, the others raised recall by 10 to 27 points. Two runs of the same model disagreed on about 30% of the cells either flagged, against about 45% for two different models.\n  On the longer law no loss of recall was visible and wrong findings did not become more frequent, because each cell asks for one qualifying provision, not a complete list; misses and errors concerned which element or area of law a passage serves, not unread pages. The study supports using several models as a cross-check, not as a substitute for judgment: their greatest value is helping people decide what to trust provisionally, what to question, and where to look more closely.",
+    "categories": [
+      "cs.CL"
+    ],
+    "published": "Tue, 01 Dec 2026 00:00:00 -0500",
+    "updated": "Tue, 01 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2611.38035",
+    "primary_category": "cs.CL",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2611.38035"
+      }
+    ],
+    "relevance_score": 0.4464454119536929,
+    "max_similarity": 0.17196448175875054
+  },
+  {
+    "id": "https://arxiv.org/abs/2611.38231",
+    "title": "Similar patients make language models predict death less often, not better",
+    "authors": [
+      "Pengyu Zhan, Shansong Wang, Mojtaba Safari, Mingzhe Hu, Suyang Xi, Xiaofeng Yang"
+    ],
+    "abstract": "arXiv:2611.38231v1 Announce Type: new \nAbstract: Large language models can estimate prognosis from clinical notes without task-specific training, and showing them the notes and outcomes of similar patients, a strategy known as dynamic few-shot prompting, reportedly improves such predictions. This comparison, however, changes the wording of the prompt, the presence of labelled examples and their similarity to the patient at once, and in-context examples can shift a model's answers through the labels they display. Here we show, in a controlled replication across 11 cancer cohorts (14,164 records; 2,282 deaths) from a publicly accessible single-centre database, that similar patients did not help a language model rank patients by their risk of death within 90 days of discharge. With the retriever of the original method, similar examples were equivalent within the pre-specified margin to random ones, and both lowered discrimination relative to the discharge summary alone; a stronger retriever and a larger model reduced this loss but did not reverse it. Examples nonetheless raised accuracy at the default threshold because the zero-shot prompt over-predicted death and examples made that prediction less frequent, and a threshold fitted to zero-shot scores raised accuracy further. The model's answers followed the number of deaths among the examples shown. Evaluations of retrieval-based prompting therefore need random-example and wording-matched controls and threshold-free metrics.",
+    "categories": [
+      "cs.AI"
+    ],
+    "published": "Tue, 01 Dec 2026 00:00:00 -0500",
+    "updated": "Tue, 01 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2611.38231",
+    "primary_category": "cs.AI",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2611.38231"
+      }
+    ],
+    "relevance_score": 0.4421074795601658,
+    "max_similarity": 0.17055804783366563
+  },
+  {
+    "id": "https://arxiv.org/abs/2611.38305",
+    "title": "Steering Multistakeholder Negotiations Towards a Balanced Solution with LLM Agents: A Food Safety Case Study",
+    "authors": [
+      "Iurii Savvateev, Josef Teichmann, Matthias Filter, Sophia Johler, Alexandra Fetsch"
+    ],
+    "abstract": "arXiv:2611.38305v1 Announce Type: new \nAbstract: Risk negotiations require stakeholders to translate heterogeneous, plain-text arguments into agreements that balance conflicting interests, yet these agreements are not necessarily checked against more formal benchmarks. We present a large language model (LLM)-based pipeline that links natural-language negotiation to benchmarks from game theory. The pipeline (i) derives stakeholder preference profiles from public statements made during public preliminary discussions using structured output extraction with LLMs and constrained Monte Carlo sampling, (ii) identifies the minimal profile adjustment needed to make a Nash Bargaining Solution (NBS) feasible, and (iii) supports negotiations between LLM agents representing real stakeholders using shared Bayesian opponent models. These models translate public statements into quantitative evidence, estimate each negotiation package's acceptability to every party and suggest interactions that maximize information gain. We tested the pipeline in negotiations on a food safety criterion for Campylobacter spp. in broiler meat. In a previous in-person seminar, stakeholders reached consensus on this criterion, although their stated preferences did not admit NBS. The automated pipeline independently captured most participant-provided preferences (75 of 84) and reproduced this infeasibility. Subsequent adaptation analysis identified a narrow deadlock that could be resolved between two stakeholders and in the follow-up simulated negotiations, the agents reached the NBS in 13 of 28 runs. Analysis of the unsuccessful runs indicated that moderator influence and coalition formation, rather than insufficient information, prevented the agents from reaching NBS. The pipeline thus offers a traceable way to anticipate disagreement, quantify the compromises needed and guide negotiations towards a balanced solution.",
+    "categories": [
+      "cs.AI"
+    ],
+    "published": "Tue, 01 Dec 2026 00:00:00 -0500",
+    "updated": "Tue, 01 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2611.38305",
+    "primary_category": "cs.AI",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2611.38305"
+      }
+    ],
+    "relevance_score": 0.44134200881268626,
+    "max_similarity": 0.16853211173729948
+  },
+  {
+    "id": "https://arxiv.org/abs/2611.37960",
+    "title": "Uncertainty in Machine Learning: A Gente Introduction to Uncertainty Quantification for Neural Networks",
+    "authors": [
+      "Matias Valdenegro-Toro"
+    ],
+    "abstract": "arXiv:2611.37960v1 Announce Type: new \nAbstract: The topic of uncertainty in machine learning intersects both statistics and machine learning. Statistics is the art of data and uncertainty, while machine learning is the science of building models that learn from data and attempt to make correct predictions. The combination of both is uncertainty in machine learning, where the aim is to jointly make correct predictions and estimate their error. Uncertainty in machine learning is very relevant to society, with the rise of Large Language Models, Vision Language Models, and other types of machine learning models being used in tasks that affect humans, it is imperative for any model to estimate a confidence in its prediction, so humans are communicated if the model is making a random guess or a truthful prediction.\n  These are the Lecture Notes for the course \"Uncertainty in Machine Learning\", designed for the Bachelor programme in Artificial Intelligence, at the Bernoulli Institute, Faculty of Science and Engineering, University of Groningen, in Groningen, The Netherlands. This course is aimed at advanced Bachelor (3rd year) and starting Master students in Artificial Intelligence and Machine Learning, or PhD students in non-AI majors. It covers the basics of Uncertainty Quantification in Machine Learning models, up to performing Out of Distribution Detection and some Applications. These Lecture Notes aim to expand the content in slides/lectures, including additional details, references, and mathematical derivations needed to understand the course material in-depth.",
+    "categories": [
+      "cs.LG"
+    ],
+    "published": "Tue, 01 Dec 2026 00:00:00 -0500",
+    "updated": "Tue, 01 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2611.37960",
+    "primary_category": "cs.LG",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2611.37960"
+      }
+    ],
+    "relevance_score": 0.43865610717520986,
+    "max_similarity": 0.1658527769744463
+  },
+  {
+    "id": "https://arxiv.org/abs/2611.38006",
+    "title": "MarrBench: Can Multimodal Agents Solve Classic Vision Tasks?",
+    "authors": [
+      "Jiaqi Tang, Xiaogang Xu, Youyang Zhai, Yaoyu Yang, Jianmin Chen, Botong Geng, Yingying Yan, Lihao Liu, Wei Wei, Kelu Yao, Xiaobin Hu, Aimin Pan, Jiafei Wu, Zhe Liu, Qifeng Chen, Shuicheng Yan"
+    ],
+    "abstract": "arXiv:2611.38006v1 Announce Type: new \nAbstract: Multimodal agents increasingly do visual work, yet their vision is evaluated by answering questions about images or by computing results with operators and pretrained models, which credits a stated answer or the tools rather than the agent's own perception. We introduce MarrBench, which poses classic vision tasks to generalist agents under one rule: the image reaches only the model's vision encoder, and the result map must be drawn by a program the agent writes, re-executed without images and scored against hidden ground truth. The suite comprises 54 tasks in eight families: detecting edges and restoring strokes; grouping pixels into parts and instances; separating surfaces, reflectance, and illumination; inferring occluded structure; estimating motion and cross-frame correspondence; restoring warped or degraded images; parsing layouts and graphics; and extracting structures from scientific imagery. Each task is scored by two to five checkpoints with fixed task-specific weights that prioritize the defining pixel geometry of dense outputs. Across ten high-effort multimodal models, Gemini 4 Argon leads with 65.2/100, followed by Claude Opus 5.5 and GPT-6.1 Sol at 60.2. Every model earns 14.0--36.4 points more coarse- than pixel-level credit within the same tasks, so recognition remains substantially easier than pixel delineation.",
+    "categories": [
+      "cs.CV"
+    ],
+    "published": "Tue, 01 Dec 2026 00:00:00 -0500",
+    "updated": "Tue, 01 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2611.38006",
+    "primary_category": "cs.CV",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2611.38006"
+      }
+    ],
+    "relevance_score": 0.4269076380337662,
+    "max_similarity": 0.1475555463645252
+  },
+  {
+    "id": "https://arxiv.org/abs/2611.37984",
+    "title": "Interactions with large language models increase support for refugees",
+    "authors": [
+      "Amirsiavosh Bashardoust, Ksenia Bykanova, Sebastian Maier, Abdurahman Maarouf, Dominique Geissler, Yash Raj Shrestha, Stefan Feuerriegel"
+    ],
+    "abstract": "arXiv:2611.37984v1 Announce Type: new \nAbstract: Public support for refugees remains limited across many countries, and, in particular, scalable strategies to increase support are still scarce. Here, we test whether brief conversations with large language models (LLMs) can positively shift attitudes toward refugees and related policy support. For this, we introduce a set of dialogue-based LLM interventions designed to promote reflection, empathy, and perspective-taking; these include: (1) an interview-style interaction to encourage self-reflection, (2) an empathy-focused dialogue, and (3) an immersive roleplay. For comparison, we also test (4) a debunking condition that provides factual corrections. We evaluate these interventions across three large, preregistered experiments ($N = 1358$ in total). In Study 1 ($N = 554$, U.K.), we find significant within-subject effects for both the empathy-focused and the roleplay intervention. For example, the roleplay intervention increased support for refugee support by $9.7$ percentage points (p.p.) and policy endorsement by $5.7$ p.p. (both $p < 0.001$). In Study 2 ($N = 250$, Kenya), we replicate these effects in a non-WEIRD country, again observing that empathy and roleplay are effective. In Study 3 ($N = 554$, U.K.), we examine long-term effects using a between-subject design. Together, these findings demonstrate that brief, LLM-based dialogues can serve as scalable interventions to increase support for refugees. Moreover, the results provide insights into the mechanisms underlying these effects and provide recommendations for designing effective interventions that promote more supportive attitudes toward refugees.",
+    "categories": [
+      "cs.CL"
+    ],
+    "published": "Tue, 01 Dec 2026 00:00:00 -0500",
+    "updated": "Tue, 01 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2611.37984",
+    "primary_category": "cs.CL",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2611.37984"
+      }
+    ],
+    "relevance_score": 0.42247342391640985,
+    "max_similarity": 0.14529030901781262
+  },
+  {
+    "id": "https://arxiv.org/abs/2611.37980",
+    "title": "Do Language Models Rethink After Retraction? Characterizing Belief Revision Under Support Withdrawal",
+    "authors": [
+      "Bumjin Park, Jiyu Lim, Jaesik Choi"
+    ],
+    "abstract": "arXiv:2611.37980v1 Announce Type: new \nAbstract: Large language models (LLMs) must revise their judgments when evidence changes, yet withdrawing support does not always require withdrawing the conclusion. Alternative evidence may still justify it, requiring LLMs to reconsider what remains. We evaluate this ability across a controlled selection task and three reasoning benchmarks, with cases requiring answer preservation or change. Across ten open-weight LLMs, support withdrawal frequently disrupts correct judgments. Even on the simple selection task, accuracy falls from 100% to 46.7% when the answer should remain unchanged, compared with 93.1% when it should change. Explicit reassessment instructions offer limited improvement, while targeted fine-tuning substantially improves post-retraction accuracy within each domain, with modest and variable gains across domains. Our findings expose a gap between reacting to support withdrawal and preserving justified conclusions, showing that targeted training can substantially reduce this gap.",
+    "categories": [
+      "cs.CL"
+    ],
+    "published": "Tue, 01 Dec 2026 00:00:00 -0500",
+    "updated": "Tue, 01 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2611.37980",
+    "primary_category": "cs.CL",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2611.37980"
+      }
+    ],
+    "relevance_score": 0.42115795641868337,
+    "max_similarity": 0.1411346640849283
+  },
+  {
+    "id": "https://arxiv.org/abs/2611.37970",
+    "title": "Time in the Residual Stream: How Language Models Encode Temporal Horizon",
+    "authors": [
+      "Vansh Gupta, Justin Shenk"
+    ],
+    "abstract": "arXiv:2611.37970v1 Announce Type: new \nAbstract: Temporal Horizon understanding is crucial for Large Language Models (LLMs) to be able to execute temporal reasoning and planning tasks. However, its representational understanding remains fairly underexplored. We study temporal horizon representations in seven LLMs (1.7B to 14B parameters) spanning four architecture families, comparing both within- and across-family behavior. Projecting graded-horizon representations onto probe-derived temporal directions, we find that horizon is encoded approximately log-linearly at every depth (mean $R^2 > 0.90$ across models), a pattern analogous to the Weber-Fechner law of psychophysics. Geometric properties of these representations such as tortuosity, Centered Kernel Alignment and Betti numbers reveal consistent patterns which indicate progressive changes in temporal horizon geometry as the depth of the model increases. Finally, comparing linear and manifold steering paths by Bhattacharyya energy, we find the two are indistinguishable at most depths, indicating that the simpler linear intervention loses little naturalness relative to manifold-based steering.",
+    "categories": [
+      "cs.CL"
+    ],
+    "published": "Tue, 01 Dec 2026 00:00:00 -0500",
+    "updated": "Tue, 01 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2611.37970",
+    "primary_category": "cs.CL",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2611.37970"
+      }
+    ],
+    "relevance_score": 0.4136489055357514,
+    "max_similarity": 0.1351515542497544
+  },
+  {
+    "id": "https://arxiv.org/abs/2611.38014",
+    "title": "Naming places makes AI models fabricate disaster damage",
+    "authors": [
+      "Hongruixuan Chen, Pengyu Dai, Haolin Wang, Li Mi, Yafei Ou, Olivier Dietrich, Jian Song, Dong-Dong Wu, Yuzeng Chen, Xuanchao Fu, Junjue Wang, Hao Li, Junshi Xia, Takashi Ishida, Valentin Hofmann, Jocelyn Chanussot, Zhe Zhu, Masashi Sugiyama, Konrad Schindler, Naoto Yokoya"
+    ],
+    "abstract": "arXiv:2611.38014v1 Announce Type: new \nAbstract: Multimodal large language models (MLLMs) are increasingly developed to support satellite-based disaster response, allowing responders to query imagery in natural language for rapid damage assessment and triage. Operational requests routinely specify where an image was taken to provide local context, such as topography or building practices. However, such context may also activate what models have learned about previous disasters at the same place. Here we show across 27 MLLMs that merely naming the place shown in an image alters damage reports. Relative to unassociated control places, disaster-linked places increase false alarms fivefold and raise real-damage detection by 18 percentage points. The false-alarm increase over no cue triples with bi-temporal input and grows further when the event date ties the cue to a specific disaster. The effect extends to simulated response decisions, grows with independently measured disaster knowledge, and internally shifts the answer towards damage while leaving image representations intact. Even without a cue, models infer locations and report more damage when assigning scenes to conflict-affected countries. Common safeguards cannot remove the effect completely, and they either cause under-reporting or leave more cases unanswered. Left unchecked, as MLLMs enter emergency workflows, this knowledge-driven bias risks diverting scarce rescue teams and relief supplies towards intact areas with prominent disaster histories and away from real damage elsewhere, amplifying existing inequities in who receives aid.",
+    "categories": [
+      "cs.CV"
+    ],
+    "published": "Tue, 01 Dec 2026 00:00:00 -0500",
+    "updated": "Tue, 01 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2611.38014",
+    "primary_category": "cs.CV",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2611.38014"
+      }
+    ],
+    "relevance_score": 0.4086825860148656,
+    "max_similarity": 0.127576045204432
+  },
+  {
+    "id": "https://arxiv.org/abs/2611.37983",
+    "title": "Undercurrent: Production-Grade Activation Probing for Live LLM Inference",
+    "authors": [
+      "Alizishaan Khatri"
+    ],
+    "abstract": "arXiv:2611.37983v1 Announce Type: new \nAbstract: Probes trained on the internal activations of large language models (LLMs) can detect properties such as deception, harmful intent and toxicity, often before any problematic text has been emitted. Existing tooling for reading activations, however, is built for offline interpretability research and does not run inside the serving engines that host production traffic. We present Undercurrent, an open-source (Apache-2.0) Python library that runs activation probes on a model's internal state while it generates. A declarative YAML specification selects which tensors to capture, at which layers and token positions, and which probe receives them. Each extraction point runs either inline, on the generation path where a probe can abort the request before the next token, or asynchronously, on bounded per-request queues with explicit overflow policies so observation adds no latency to the response. Inline probes may be bounded by a timeout with fail-open or fail-closed fallbacks and a circuit breaker. Undercurrent ships adapters for Hugging Face Transformers and for vLLM, where a worker extension maps the rows of each continuously batched forward pass back to per-request token positions. We describe the design, the vLLM integration and its correctness checks, and report measurements from the library's own benchmark harness. Undercurrent is available at https://github.com/wrynx/undercurrent and on PyPI.",
+    "categories": [
+      "cs.CL"
+    ],
+    "published": "Tue, 01 Dec 2026 00:00:00 -0500",
+    "updated": "Tue, 01 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2611.37983",
+    "primary_category": "cs.CL",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2611.37983"
+      }
+    ],
+    "relevance_score": 0.39821319552632894,
+    "max_similarity": 0.1146347514751297
+  },
+  {
+    "id": "https://arxiv.org/abs/2611.38183",
+    "title": "Rethinking Decomposition: A Controlled Pilot Study of Agentic Text-to-SQL",
+    "authors": [
+      "Duoduo Liao, Sehaj Gill, Shubham Sandeep Nirgude, Callie C. Liao"
+    ],
+    "abstract": "arXiv:2611.38183v1 Announce Type: new \nAbstract: Agentic Text-to-SQL systems often decompose complex questions into intermediate sub-questions before SQL generation. However, the independent contribution of decomposition remains unclear, as existing approaches typically combine it with other architectural components. To address this gap, we propose a controlled experimental framework to isolate the effects of decomposition and conduct a controlled pilot study. The evaluation compares 100 human-crafted natural-language question-gold SQL pairs from a real-world database and 62 additional questions from selected BIRD benchmark databases. Specifically, we compare direct generation with Large Language Model (LLM)-based manager-orchestrated decomposition under selective and forced routing, while keeping databases, schema, prompts, verification mechanisms, and evaluation protocol fixed across multiple model families. The results show no statistically significant performance improvement from manager-orchestrated decomposition under the evaluated conditions. Direct generation achieves the highest execution accuracy (90% strict, 91% normalized, 92% LLM-judge-gated) while requiring substantially fewer inference calls. Although selective decomposition occasionally solves questions that direct generation fails, these improvements are offset by errors in other cases. Moreover, decomposition more than doubles end-to-end latency without improving accuracy. Human evaluation indicates that decomposition process generally produces valid intermediate sub-questions, suggesting that downstream SQL generation and composition remain key sources of error. These findings suggest that the decomposition should be applied selectively rather than assumed to provide consistent benefits, highlighting the need for more effective routing policies and SQL composition strategies to enhance the reliability and efficiency of agentic Text-to-SQL systems.",
+    "categories": [
+      "cs.AI"
+    ],
+    "published": "Tue, 01 Dec 2026 00:00:00 -0500",
+    "updated": "Tue, 01 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2611.38183",
+    "primary_category": "cs.AI",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2611.38183"
+      }
+    ],
+    "relevance_score": 0.3874540273901875,
+    "max_similarity": 0.10077433725567568
+  },
+  {
+    "id": "https://arxiv.org/abs/2611.38105",
+    "title": "Beyond Group Size: The Spectral Geometry of Plackett-Luce Supervision",
+    "authors": [
+      "Anjan Goswami"
+    ],
+    "abstract": "arXiv:2611.38105v1 Announce Type: new \nAbstract: LLM post-training increasingly uses ranked groups of candidate responses rather than isolated pairwise choices. But a complete ranking is not simply a collection of independent pairwise comparisons: under the Plackett-Luce model, candidates are selected sequentially, so a pair contributes information only while both members remain in the ranking.\n  We show that the Fisher information in a complete ranking has an exact graph representation with two distinct ingredients. The first is classical pairwise discriminability: candidates with similar scores reveal more about their score difference than candidates whose ordering is nearly certain. The second is listwise exposure: even when a pair's own scores stay fixed, its contribution changes with the other candidates because they determine how long the pair remains jointly active. We derive universal bounds on this exposure and use them to relate the exact Plackett-Luce Fisher operator to a much simpler reward-gap graph. The graph's connectivity then controls the relative-score direction that the ranking identifies least well, within a factor determined by group size.\n  At complete symmetry, this weakest-direction information increases with group size but quickly saturates, even while ranking entropy and total Fisher information continue to grow. More generally, group size and reward range do not determine the weakest direction. Across 9,696 exact instances, our spectral bounds hold without genuine violation. In a controlled example with the same group size and reward range, weakest-direction curvature changes by a factor of 8384 while total Fisher information moves in the opposite direction; nearly trace-matched configurations can still differ by hundreds-fold. These are local information-geometric results, not finite-sample or downstream-training guarantees.",
+    "categories": [
+      "cs.AI"
+    ],
+    "published": "Tue, 01 Dec 2026 00:00:00 -0500",
+    "updated": "Tue, 01 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2611.38105",
+    "primary_category": "cs.AI",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2611.38105"
+      }
+    ],
+    "relevance_score": 0.3597193136888732,
+    "max_similarity": 0.13182855000399368
+  },
+  {
+    "id": "https://arxiv.org/abs/2611.38282",
+    "title": "LLM Judges Can Encode More About Summary Quality Than Their Scores Report",
+    "authors": [
+      "Rajarshi Haldar, Ikhyun Cho, Sewoong Lee, Julia Hockenmaier"
+    ],
+    "abstract": "arXiv:2611.38282v1 Announce Type: new \nAbstract: LLM-as-a-judge systems are assessed mainly by how well their scores agree with human ratings. Instead of treating the judge as a black box, we ask what it represents internally when it applies an evaluation criterion. We use sparse autoencoders to examine the internal states of Gemma 3 and Qwen 3.5 while they score SummEval summaries, and isolate features that separate high- from low-scoring summaries. We find these features to be few, concentrated in later layers, and criterion-specific. We then fit probes on expert ratings, using a few dozen such features per probe. These probes are competitive with probes fit on the full hidden state, and usually agree with expert ratings better than the judge's reported scores. We conclude that the reported score can be a poorer indicator of summary quality than the judge's activations.",
+    "categories": [
+      "cs.AI"
+    ],
+    "published": "Tue, 01 Dec 2026 00:00:00 -0500",
+    "updated": "Tue, 01 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2611.38282",
+    "primary_category": "cs.AI",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2611.38282"
+      }
+    ],
+    "relevance_score": 0.3248949470881668,
+    "max_similarity": 0.2766025993103696
+  }
+]
