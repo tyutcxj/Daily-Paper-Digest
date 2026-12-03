@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f1f6f8">
+  <title>Structure Guided Retrieval-Augmented Generation for Factual Queries · Daily arXiv</title>
+  <link rel="stylesheet" href="../assets/digest.css?v=guide-3">
+  <script src="../assets/digest.js?v=guide-1" defer></script>
+  <link rel="stylesheet" href="../assets/reader.css?v=1">
+  <script src="../assets/reader.js?v=1" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">跳到内容</a>
+  <header class="site-header">
+    <div class="page-shell header-inner">
+      <a class="site-brand" href="../index.html">
+        <span class="brand-mark"><i class="bi bi-journal-text" aria-hidden="true"></i></span>
+        <span>Daily <strong>arXiv</strong></span>
+      </a>
+      <form class="header-search" action="../search.html" role="search">
+        <i class="bi bi-search" aria-hidden="true"></i>
+        <input type="search" name="q" aria-label="搜索往期论文标题" placeholder="搜索往期论文标题" maxlength="160" required>
+        <button type="submit">搜索</button>
+      </form>
+      <a class="header-source" href="https://github.com/tyutcxj/Daily-Paper-Digest"><i class="bi bi-github" aria-hidden="true"></i><span>GitHub</span></a>
+    </div>
+  </header>
+  <div class="page-shell workspace">
+    <aside class="site-rail">
+      <nav class="site-nav" aria-label="日报导航"><a class="site-nav-link" href="../index.html"><i class="bi bi-journal-text" aria-hidden="true"></i><span>论文导览</span></a><a class="site-nav-link" href="../daily/2026-12-03.html"><i class="bi bi-file-text" aria-hidden="true"></i><span>每日论文</span></a><a class="site-nav-link" href="../conferences.html" aria-current="page"><i class="bi bi-bar-chart" aria-hidden="true"></i><span>会议指南</span></a><a class="site-nav-link" href="../reports.html"><i class="bi bi-tags" aria-hidden="true"></i><span>技术报告</span></a><a class="site-nav-link" href="../history.html"><i class="bi bi-clock-history" aria-hidden="true"></i><span>历史归档</span></a></nav>
+    </aside>
+    <main class="workspace-content" id="content">
+      <article class="reader-workspace" data-reader data-reader-default="guide">
+        <nav class="reader-breadcrumb" aria-label="文章位置">
+          <a href="../conferences.html#recommendations-heading"><i class="bi bi-arrow-left" aria-hidden="true"></i> 返回会议论文</a>
+        </nav>
+        <header class="reader-header">
+          <div>
+            <ul class="reader-meta" aria-label="文章信息"><li>会议论文</li><li>ACL 2026</li><li>论文集月份 2026-07</li></ul>
+            <h1 lang="en">Structure Guided Retrieval-Augmented Generation for Factual Queries</h1>
+            <p class="reader-authors">Miao Xie、Xiao Zhang、Yi Li、Chunli Lv</p>
+          </div>
+          <a class="reader-link" href="https://aclanthology.org/2026.acl-long.1873/" target="_blank" rel="noopener noreferrer">发布页 <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
+        </header>
+        <div class="reader-switcher" role="group" aria-label="阅读视图" hidden>
+          <button type="button" data-reader-show="source" aria-controls="reader-source" aria-pressed="false">原文</button>
+          <button type="button" data-reader-show="guide" aria-controls="reader-guide" aria-pressed="true">中文导读</button>
+        </div>
+        <div class="reader-layout">
+
+          <section class="reader-source" id="reader-source" aria-labelledby="reader-source-title">
+            <div class="reader-panel-head">
+              <h2 id="reader-source-title"><i class="bi bi-file-text" aria-hidden="true"></i> 原文</h2>
+              <div class="reader-source-links"><a class="reader-link" href="https://aclanthology.org/2026.acl-long.1873.pdf" target="_blank" rel="noopener noreferrer">打开 PDF <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a></div>
+            </div>
+
+
+              <iframe class="reader-pdf" src="https://aclanthology.org/2026.acl-long.1873.pdf#navpanes=0&amp;view=FitH" loading="lazy" title="原文 PDF"
+                      referrerpolicy="no-referrer"></iframe>
+
+              <details class="reader-abstract">
+                <summary>摘要摘录</summary><p lang="en">Retrieval-Augmented Generation (RAG) has been proposed to mitigate hallucinations in large language models (LLMs), where generated outputs may be factually incorrect. However, existing RAG…</p>
+              </details>
+          </section>
+
+          <section class="reader-guide" id="reader-guide" aria-labelledby="reader-guide-title">
+            <div class="reader-panel-head">
+              <h2 id="reader-guide-title"><i class="bi bi-stars" aria-hidden="true"></i> 中文导读</h2>
+              <p class="reader-basis">AI 导读 · 依据原文节选</p>
+            </div>
+            <div class="reader-guide-cards"><section class="reader-guide-card"><h3>速览</h3><p>该论文针对现有检索增强生成（RAG）方法依赖向量相似度、无法满足事实查询中多条件约束的问题，提出精确检索问题（ERP）并设计结构引导的RAG方法（SG-RAG）。SG-RAG将检索建模为基于嵌入的子图匹配任务，利用检索到的拓扑结构引导大语言模型生成满足所有查询条件的答案。作者构建并公开了包含12万对事实型问答的ERQA数据集，覆盖20个领域。实验表明，SG-RAG在ERQA上相比强基线取得显著提升。</p></section><section class="reader-guide-card"><h3>研究问题</h3><p>现有RAG方法主要依赖向量相似度进行检索，容易引入语义噪声，无法确保生成响应完全满足事实查询中指定的复杂条件，常导致错误答案。作者定义精确检索问题（ERP），目标是从外部知识源中精确且全面地检索满足所有指定条件的信息，确保生成答案符合查询中的每个约束。</p></section><section class="reader-guide-card"><h3>主要方法</h3><ul><li>SG-RAG将检索过程建模为基于嵌入的子图匹配任务。首先将文档语料转换为知识图，训练GNN模型生成路径主导嵌入，并用R*树索引。然后将用户查询解析为查询图，分解为路径，通过嵌入匹配检索候选路径，组装子图。最后用检索到的拓扑结构引导LLM生成答案。</li><li>作者构建了ERQA数据集，包含12万对事实型问答，每个问答涉及多个条件，覆盖20个领域，用于系统评估ERP任务。</li></ul></section><section class="reader-guide-card"><h3>关键结果</h3><ul><li>在ERQA数据集上，SG-RAG在所有评估指标上取得20.68至50.88个百分点的绝对提升，对应34%至超过450%的相对提升。</li><li>SG-RAG在保持合理计算开销的同时，显著优于多种强基线方法。</li></ul></section></div>
+          </section>
+        </div>
+      </article></main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="page-shell footer-inner">
+      <span>Daily arXiv <span aria-hidden="true">·</span> 论文来源 <a href="https://arxiv.org/">arXiv</a></span>
+      <a href="https://github.com/tyutcxj/Daily-Paper-Digest"><i class="bi bi-github" aria-hidden="true"></i> GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>

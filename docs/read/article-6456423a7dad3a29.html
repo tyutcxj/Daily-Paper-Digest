@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f1f6f8">
+  <title>Chain-of-Retrieval Augmented Generation · Daily arXiv</title>
+  <link rel="stylesheet" href="../assets/digest.css?v=guide-3">
+  <script src="../assets/digest.js?v=guide-1" defer></script>
+  <link rel="stylesheet" href="../assets/reader.css?v=1">
+  <script src="../assets/reader.js?v=1" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">跳到内容</a>
+  <header class="site-header">
+    <div class="page-shell header-inner">
+      <a class="site-brand" href="../index.html">
+        <span class="brand-mark"><i class="bi bi-journal-text" aria-hidden="true"></i></span>
+        <span>Daily <strong>arXiv</strong></span>
+      </a>
+      <form class="header-search" action="../search.html" role="search">
+        <i class="bi bi-search" aria-hidden="true"></i>
+        <input type="search" name="q" aria-label="搜索往期论文标题" placeholder="搜索往期论文标题" maxlength="160" required>
+        <button type="submit">搜索</button>
+      </form>
+      <a class="header-source" href="https://github.com/tyutcxj/Daily-Paper-Digest"><i class="bi bi-github" aria-hidden="true"></i><span>GitHub</span></a>
+    </div>
+  </header>
+  <div class="page-shell workspace">
+    <aside class="site-rail">
+      <nav class="site-nav" aria-label="日报导航"><a class="site-nav-link" href="../index.html"><i class="bi bi-journal-text" aria-hidden="true"></i><span>论文导览</span></a><a class="site-nav-link" href="../daily/2026-12-03.html"><i class="bi bi-file-text" aria-hidden="true"></i><span>每日论文</span></a><a class="site-nav-link" href="../conferences.html" aria-current="page"><i class="bi bi-bar-chart" aria-hidden="true"></i><span>会议指南</span></a><a class="site-nav-link" href="../reports.html"><i class="bi bi-tags" aria-hidden="true"></i><span>技术报告</span></a><a class="site-nav-link" href="../history.html"><i class="bi bi-clock-history" aria-hidden="true"></i><span>历史归档</span></a></nav>
+    </aside>
+    <main class="workspace-content" id="content">
+      <article class="reader-workspace" data-reader data-reader-default="guide">
+        <nav class="reader-breadcrumb" aria-label="文章位置">
+          <a href="../conferences.html#recommendations-heading"><i class="bi bi-arrow-left" aria-hidden="true"></i> 返回会议论文</a>
+        </nav>
+        <header class="reader-header">
+          <div>
+            <ul class="reader-meta" aria-label="文章信息"><li>会议论文</li><li>NeurIPS 2025</li><li>论文集年份 2025</li></ul>
+            <h1 lang="en">Chain-of-Retrieval Augmented Generation</h1>
+            <p class="reader-authors">Wang, Liang、Chen, Haonan、Yang, Nan、Huang, Xiaolong、Dou, Zhicheng、Wei, Furu</p>
+          </div>
+          <a class="reader-link" href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/566aad4fac1acf17fd1ae8c3aef75326-Abstract-Conference.html" target="_blank" rel="noopener noreferrer">发布页 <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
+        </header>
+        <div class="reader-switcher" role="group" aria-label="阅读视图" hidden>
+          <button type="button" data-reader-show="source" aria-controls="reader-source" aria-pressed="false">原文</button>
+          <button type="button" data-reader-show="guide" aria-controls="reader-guide" aria-pressed="true">中文导读</button>
+        </div>
+        <div class="reader-layout">
+
+          <section class="reader-source" id="reader-source" aria-labelledby="reader-source-title">
+            <div class="reader-panel-head">
+              <h2 id="reader-source-title"><i class="bi bi-file-text" aria-hidden="true"></i> 原文</h2>
+              <div class="reader-source-links"><a class="reader-link" href="https://arxiv.org/pdf/2501.14342" target="_blank" rel="noopener noreferrer">预印本 PDF <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a><a class="reader-link" href="https://proceedings.neurips.cc/paper_files/paper/2025/file/566aad4fac1acf17fd1ae8c3aef75326-Paper-Conference.pdf" target="_blank" rel="noopener noreferrer">会议版 PDF <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a></div>
+            </div>
+
+
+              <iframe class="reader-pdf" src="https://arxiv.org/pdf/2501.14342#navpanes=0&amp;view=FitH" loading="lazy" title="原文 PDF"
+                      referrerpolicy="no-referrer"></iframe>
+
+              <details class="reader-abstract">
+                <summary>摘要摘录</summary><p lang="en">This paper introduces an approach for training o1-like RAG models that retrieve and reason over relevant information step by step before generating the final…</p>
+              </details>
+          </section>
+
+          <section class="reader-guide" id="reader-guide" aria-labelledby="reader-guide-title">
+            <div class="reader-panel-head">
+              <h2 id="reader-guide-title"><i class="bi bi-stars" aria-hidden="true"></i> 中文导读</h2>
+              <p class="reader-basis">AI 导读 · 依据原文节选</p>
+            </div>
+            <div class="reader-guide-cards"><section class="reader-guide-card"><h3>速览</h3><p>本文提出CoRAG方法，训练o1-like的检索增强生成模型，使其在生成最终答案前逐步检索和推理。传统RAG通常只进行一次检索，难以应对复杂查询。CoRAG允许模型根据当前状态动态重构查询。通过拒绝采样自动生成中间检索链，增强仅提供最终答案的RAG数据集。测试时提出多种解码策略，通过控制检索链长度和数量来缩放计算量。</p></section><section class="reader-guide-card"><h3>研究问题</h3><p>如何突破传统RAG单次检索的质量瓶颈，使模型能够动态检索并逐步推理以处理复杂查询？</p></section><section class="reader-guide-card"><h3>主要方法</h3><ul><li>使用拒绝采样从仅含最终答案的数据集中自动生成中间检索链，每个链包含原始查询、一系列子查询和子答案。</li><li>微调开源语言模型，同时训练子查询预测、子答案预测和最终答案预测三个任务。测试时采用贪心解码、Best-of-N采样和树搜索等策略控制计算量。</li></ul></section><section class="reader-guide-card"><h3>关键结果</h3><ul><li>在多跳问答任务中，CoRAG相比强基线在EM分数上提升超过10个百分点。</li><li>在KILT基准上，CoRAG在多种知识密集型任务中取得新的最优性能。作者报告测试时计算量增加与性能呈近似对数线性关系。</li></ul></section></div>
+          </section>
+        </div>
+      </article></main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="page-shell footer-inner">
+      <span>Daily arXiv <span aria-hidden="true">·</span> 论文来源 <a href="https://arxiv.org/">arXiv</a></span>
+      <a href="https://github.com/tyutcxj/Daily-Paper-Digest"><i class="bi bi-github" aria-hidden="true"></i> GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>

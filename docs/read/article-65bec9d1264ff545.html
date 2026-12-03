@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f1f6f8">
+  <title>Latent Retrieval Augmented Generation · Daily arXiv</title>
+  <link rel="stylesheet" href="../assets/digest.css?v=guide-3">
+  <script src="../assets/digest.js?v=guide-1" defer></script>
+  <link rel="stylesheet" href="../assets/reader.css?v=1">
+  <script src="../assets/reader.js?v=1" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">跳到内容</a>
+  <header class="site-header">
+    <div class="page-shell header-inner">
+      <a class="site-brand" href="../index.html">
+        <span class="brand-mark"><i class="bi bi-journal-text" aria-hidden="true"></i></span>
+        <span>Daily <strong>arXiv</strong></span>
+      </a>
+      <form class="header-search" action="../search.html" role="search">
+        <i class="bi bi-search" aria-hidden="true"></i>
+        <input type="search" name="q" aria-label="搜索往期论文标题" placeholder="搜索往期论文标题" maxlength="160" required>
+        <button type="submit">搜索</button>
+      </form>
+      <a class="header-source" href="https://github.com/tyutcxj/Daily-Paper-Digest"><i class="bi bi-github" aria-hidden="true"></i><span>GitHub</span></a>
+    </div>
+  </header>
+  <div class="page-shell workspace">
+    <aside class="site-rail">
+      <nav class="site-nav" aria-label="日报导航"><a class="site-nav-link" href="../index.html"><i class="bi bi-journal-text" aria-hidden="true"></i><span>论文导览</span></a><a class="site-nav-link" href="../daily/2026-12-03.html"><i class="bi bi-file-text" aria-hidden="true"></i><span>每日论文</span></a><a class="site-nav-link" href="../conferences.html" aria-current="page"><i class="bi bi-bar-chart" aria-hidden="true"></i><span>会议指南</span></a><a class="site-nav-link" href="../reports.html"><i class="bi bi-tags" aria-hidden="true"></i><span>技术报告</span></a><a class="site-nav-link" href="../history.html"><i class="bi bi-clock-history" aria-hidden="true"></i><span>历史归档</span></a></nav>
+    </aside>
+    <main class="workspace-content" id="content">
+      <article class="reader-workspace" data-reader data-reader-default="guide">
+        <nav class="reader-breadcrumb" aria-label="文章位置">
+          <a href="../conferences.html#recommendations-heading"><i class="bi bi-arrow-left" aria-hidden="true"></i> 返回会议论文</a>
+        </nav>
+        <header class="reader-header">
+          <div>
+            <ul class="reader-meta" aria-label="文章信息"><li>会议论文</li><li>SIGIR 2026</li><li>论文集出版日 2026-07-19</li></ul>
+            <h1 lang="en">Latent Retrieval Augmented Generation</h1>
+            <p class="reader-authors">Shu Zhou、Junan Chen、Rui Ling、Tao Fan、Hao Wang</p>
+          </div>
+          <a class="reader-link" href="https://doi.org/10.1145/3805712.3809870" target="_blank" rel="noopener noreferrer">发布页 <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
+        </header>
+        <div class="reader-switcher" role="group" aria-label="阅读视图" hidden>
+          <button type="button" data-reader-show="source" aria-controls="reader-source" aria-pressed="false">原文</button>
+          <button type="button" data-reader-show="guide" aria-controls="reader-guide" aria-pressed="true">中文导读</button>
+        </div>
+        <div class="reader-layout">
+
+          <section class="reader-source" id="reader-source" aria-labelledby="reader-source-title">
+            <div class="reader-panel-head">
+              <h2 id="reader-source-title"><i class="bi bi-file-text" aria-hidden="true"></i> 原文</h2>
+              <div class="reader-source-links"></div>
+            </div>
+
+              <div class="reader-original-status">
+                <p>这篇文章暂未提供可在站内预览的 PDF。</p>
+                <a class="reader-link" href="https://doi.org/10.1145/3805712.3809870" target="_blank" rel="noopener noreferrer">在发布页查看全文 <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
+              </div>
+              <div class="reader-abstract"><h3>摘要摘录</h3><p lang="en">Retrieval-augmented generation (RAG) has emerged as a promising solution to enhance the reliability of large language models (LLMs) with external knowledge. Existing RAG methods…</p></div>
+          </section>
+
+          <section class="reader-guide" id="reader-guide" aria-labelledby="reader-guide-title">
+            <div class="reader-panel-head">
+              <h2 id="reader-guide-title"><i class="bi bi-stars" aria-hidden="true"></i> 中文导读</h2>
+              <p class="reader-basis">AI 导读 · 依据公开摘要</p>
+            </div>
+            <div class="reader-guide-cards"><section class="reader-guide-card"><h3>速览</h3><p>Latent RAG是一种在连续潜在空间进行知识注入的新范式，通过离线压缩将文档编码为超紧凑潜在表示，推理时与LLM隐藏状态融合，相比参数型RAG实现9200倍存储缩减，并在多个基准上提升效果与效率。</p></section><section class="reader-guide-card"><h3>研究问题</h3><p>现有RAG方法依赖显式离散表示（文本令牌或模型参数），存在计算复杂度高、存储开销大、信息瓶颈等问题，如何实现更自然高效的知识注入？</p></section><section class="reader-guide-card"><h3>主要方法</h3><ul><li>将文档通过离线压缩编码为超紧凑潜在表示</li><li>推理时通过学习到的注入机制将潜在表示直接与LLM隐藏状态融合</li></ul></section><section class="reader-guide-card"><h3>关键结果</h3><ul><li>作者报告在多个RAG基准上Latent RAG显著增强了效果和效率</li><li>作者报告与参数型RAG相比实现9200倍存储缩减，并可无缝结合现有上下文和参数方法以取得更优性能</li></ul></section></div>
+          </section>
+        </div>
+      </article></main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="page-shell footer-inner">
+      <span>Daily arXiv <span aria-hidden="true">·</span> 论文来源 <a href="https://arxiv.org/">arXiv</a></span>
+      <a href="https://github.com/tyutcxj/Daily-Paper-Digest"><i class="bi bi-github" aria-hidden="true"></i> GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>

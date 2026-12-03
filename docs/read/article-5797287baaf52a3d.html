@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f1f6f8">
+  <title>Fix Before Search: Benchmarking Agentic Visual Query Pre-processing in Multimodal Retrieval-augmented Generation · Daily arXiv</title>
+  <link rel="stylesheet" href="../assets/digest.css?v=guide-3">
+  <script src="../assets/digest.js?v=guide-1" defer></script>
+  <link rel="stylesheet" href="../assets/reader.css?v=1">
+  <script src="../assets/reader.js?v=1" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">跳到内容</a>
+  <header class="site-header">
+    <div class="page-shell header-inner">
+      <a class="site-brand" href="../index.html">
+        <span class="brand-mark"><i class="bi bi-journal-text" aria-hidden="true"></i></span>
+        <span>Daily <strong>arXiv</strong></span>
+      </a>
+      <form class="header-search" action="../search.html" role="search">
+        <i class="bi bi-search" aria-hidden="true"></i>
+        <input type="search" name="q" aria-label="搜索往期论文标题" placeholder="搜索往期论文标题" maxlength="160" required>
+        <button type="submit">搜索</button>
+      </form>
+      <a class="header-source" href="https://github.com/tyutcxj/Daily-Paper-Digest"><i class="bi bi-github" aria-hidden="true"></i><span>GitHub</span></a>
+    </div>
+  </header>
+  <div class="page-shell workspace">
+    <aside class="site-rail">
+      <nav class="site-nav" aria-label="日报导航"><a class="site-nav-link" href="../index.html"><i class="bi bi-journal-text" aria-hidden="true"></i><span>论文导览</span></a><a class="site-nav-link" href="../daily/2026-12-03.html"><i class="bi bi-file-text" aria-hidden="true"></i><span>每日论文</span></a><a class="site-nav-link" href="../conferences.html" aria-current="page"><i class="bi bi-bar-chart" aria-hidden="true"></i><span>会议指南</span></a><a class="site-nav-link" href="../reports.html"><i class="bi bi-tags" aria-hidden="true"></i><span>技术报告</span></a><a class="site-nav-link" href="../history.html"><i class="bi bi-clock-history" aria-hidden="true"></i><span>历史归档</span></a></nav>
+    </aside>
+    <main class="workspace-content" id="content">
+      <article class="reader-workspace" data-reader data-reader-default="guide">
+        <nav class="reader-breadcrumb" aria-label="文章位置">
+          <a href="../conferences.html#recommendations-heading"><i class="bi bi-arrow-left" aria-hidden="true"></i> 返回会议论文</a>
+        </nav>
+        <header class="reader-header">
+          <div>
+            <ul class="reader-meta" aria-label="文章信息"><li>会议论文</li><li>ICML 2026</li><li>论文集出版日 2026-09-29</li></ul>
+            <h1 lang="en">Fix Before Search: Benchmarking Agentic Visual Query Pre-processing in Multimodal Retrieval-augmented Generation</h1>
+            <p class="reader-authors">Shenglai Zeng、Jiankun Zhang、Kai Guo、Xinnan Dai、Hui Liu、Jiliang Tang、Yi Chang</p>
+          </div>
+          <a class="reader-link" href="https://proceedings.mlr.press/v306/zeng26w.html" target="_blank" rel="noopener noreferrer">发布页 <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
+        </header>
+        <div class="reader-switcher" role="group" aria-label="阅读视图" hidden>
+          <button type="button" data-reader-show="source" aria-controls="reader-source" aria-pressed="false">原文</button>
+          <button type="button" data-reader-show="guide" aria-controls="reader-guide" aria-pressed="true">中文导读</button>
+        </div>
+        <div class="reader-layout">
+
+          <section class="reader-source" id="reader-source" aria-labelledby="reader-source-title">
+            <div class="reader-panel-head">
+              <h2 id="reader-source-title"><i class="bi bi-file-text" aria-hidden="true"></i> 原文</h2>
+              <div class="reader-source-links"><a class="reader-link" href="https://raw.githubusercontent.com/mlresearch/v306/main/assets/zeng26w/zeng26w.pdf" target="_blank" rel="noopener noreferrer">打开 PDF <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a></div>
+            </div>
+
+
+              <div class="reader-fetch" data-reader-fetch="https://raw.githubusercontent.com/mlresearch/v306/main/assets/zeng26w/zeng26w.pdf">
+                <p class="reader-fetch-status" role="status" hidden>正在准备 PDF 预览…</p>
+                <iframe class="reader-pdf" title="原文 PDF" referrerpolicy="no-referrer" hidden></iframe>
+                <noscript><p>开启 JavaScript 可在这里预览，或使用上方的 PDF 链接。</p></noscript>
+              </div>
+
+              <details class="reader-abstract">
+                <summary>摘要摘录</summary><p lang="en">Multimodal Retrieval-Augmented Generation (MRAG) has emerged as a key paradigm for grounding MLLMs with external knowledge. While query pre-processing (e.g., rewriting) is standard in…</p>
+              </details>
+          </section>
+
+          <section class="reader-guide" id="reader-guide" aria-labelledby="reader-guide-title">
+            <div class="reader-panel-head">
+              <h2 id="reader-guide-title"><i class="bi bi-stars" aria-hidden="true"></i> 中文导读</h2>
+              <p class="reader-basis">AI 导读 · 依据原文节选</p>
+            </div>
+            <div class="reader-guide-cards"><section class="reader-guide-card"><h3>速览</h3><p>提出V-QPP-Bench，首个针对多模态检索增强生成（MRAG）中视觉查询预处理（V-QPP）的基准。将V-QPP建模为智能体决策任务，要求多模态大语言模型（MLLM）自主诊断视觉缺陷并调用感知工具（如旋转、裁剪、去模糊）优化查询，以应对真实世界中几何畸变、质量退化或语义模糊等不完美视觉输入导致的检索失败。</p></section><section class="reader-guide-card"><h3>研究问题</h3><p>现有MRAG管道将视觉输入视为静态无噪声，但真实查询常存在缺陷，导致检索性能灾难性下降。如何系统评估并提升MLLM在检索前主动预处理视觉查询的能力？</p></section><section class="reader-guide-card"><h3>主要方法</h3><ul><li>构建包含46700个不完美查询的基准，覆盖10种缺陷类型（几何畸变、质量退化、语义模糊）和5种MRAG检索范式。</li><li>定义V-QPP任务：MLLM智能体从工具集（旋转、翻转、亮度调整等）中选择操作并预测参数，依次应用以最大化检索召回率。</li></ul></section><section class="reader-guide-card"><h3>关键结果</h3><ul><li>作者报告视觉缺陷严重降低检索召回和端到端MRAG性能；使用oracle预处理可恢复近乎完美性能，但现成MLLM在无专门训练时难以正确选择工具和预测参数。</li><li>作者报告监督微调使紧凑模型达到或超过大型专有模型性能，表明该基准对开发鲁棒MRAG系统的价值。</li></ul></section></div>
+          </section>
+        </div>
+      </article></main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="page-shell footer-inner">
+      <span>Daily arXiv <span aria-hidden="true">·</span> 论文来源 <a href="https://arxiv.org/">arXiv</a></span>
+      <a href="https://github.com/tyutcxj/Daily-Paper-Digest"><i class="bi bi-github" aria-hidden="true"></i> GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>
