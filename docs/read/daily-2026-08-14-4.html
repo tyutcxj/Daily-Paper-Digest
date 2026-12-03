@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f1f6f8">
   <title>Weightless Fine-Tuning: Personalizing LLMs via Logit-Space Transport · Daily arXiv</title>
-  <link rel="stylesheet" href="../assets/digest.css?v=guide-4">
+  <link rel="stylesheet" href="../assets/digest.css?v=guide-5">
   <script src="../assets/digest.js?v=guide-1" defer></script>
-  <link rel="stylesheet" href="../assets/reader.css?v=1">
+  <link rel="stylesheet" href="../assets/reader.css?v=2">
   <script src="../assets/reader.js?v=1" defer></script>
 </head>
 <body>
@@ -56,12 +56,13 @@
             </div>
 
 
+              <details class="reader-abstract">
+                <summary>原文摘要</summary><p lang="en">Supervised fine-tuning (SFT) is a standard approach for adapting LLMs to a target distribution, but in settings such as personalization, where each author requires separate weight access, optimization, storage, and retraining, its costs become prohibitive. We propose Weightless Fine-Tuning (WFT), a training-free decoding-time method that approximates the distributional effect of SFT without weight updates. WFT computes supervised residuals on an author&#x27;s training sequence and transports them to the current prompt through a cross-prefix transport operator estimated from dropout-induced cross-covariance. The operator captures how a perturbation at one context propagates to predictions at another, replacing gradient-based parameter updates with logit-space corrections. On three LaMP personalization benchmarks, WFT achieves the best average performance across datasets, matches or exceeds SFT on individual tasks, and outperforms other lightweight baselines on average. In a budget-controlled comparison, WFT approaches SFT performance using less than 7% of the effective computation. Logit-level analysis shows a cosine similarity of 0.875 between the logit shifts induced by WFT and SFT over 95% of the next-token probability mass, suggesting that WFT captures the distributional effect of supervised adaptation without modifying model weights.</p><a class="reader-link" href="https://arxiv.org/abs/2608.11342v1" target="_blank" rel="noopener noreferrer">摘要来源 <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
+              </details>
+
               <iframe class="reader-pdf" src="https://arxiv.org/pdf/2608.11342v1#navpanes=0&amp;view=FitH" loading="lazy" title="原文 PDF"
                       referrerpolicy="no-referrer"></iframe>
 
-              <details class="reader-abstract">
-                <summary>摘要摘录</summary><p lang="en">Supervised fine-tuning (SFT) is a standard approach for adapting LLMs to a target distribution, but in settings such as personalization, where each author requires…</p>
-              </details>
           </section>
 
           <section class="reader-guide" id="reader-guide" aria-labelledby="reader-guide-title">

@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f1f6f8">
   <title>SelKV: Selective KV Cache Merging with Per-Token Merge-or-Drop and Attention Compensation · Daily arXiv</title>
-  <link rel="stylesheet" href="../assets/digest.css?v=guide-4">
+  <link rel="stylesheet" href="../assets/digest.css?v=guide-5">
   <script src="../assets/digest.js?v=guide-1" defer></script>
-  <link rel="stylesheet" href="../assets/reader.css?v=1">
+  <link rel="stylesheet" href="../assets/reader.css?v=2">
   <script src="../assets/reader.js?v=1" defer></script>
 </head>
 <body>
@@ -56,12 +56,13 @@
             </div>
 
 
+              <details class="reader-abstract">
+                <summary>原文摘要</summary><p lang="en">Large Language Models (LLMs) generate text autoregressively, relying on a key-value (KV) cache whose memory footprint grows linearly with context length, creating a major bottleneck. Recent compression methods mitigate this cost via token merging; however, these approaches often rely on indiscriminate aggregation, which degrades representations and introduces attention sag, a mismatch where merged tokens receive the same softmax mass as individual tokens despite encoding multiple inputs. We propose a training-free, dual-component framework for KV cache compression that addresses these limitations. First, a soft cosine gate adaptively modulates merging decisions based on value-vector similarity, suppressing or discarding dissimilar tokens to preserve semantic fidelity. Second, we introduce an attention-ratio compensation mechanism that applies a decoding-time logit bias derived from prefill attention statistics, correcting the softmax imbalance induced by merging. Evaluated on LongBench (16 English datasets) while retaining only 25% of the KV cache, our framework achieves strong compressed performance against representative one-shot baselines. It is especially robust on the evaluated grouped-query attention (GQA) models, maintaining nearlossless generation quality. Furthermore, the method outperforms the full-cache baseline on complex multi-document QA tasks and delivers a 3.3x decoding speedup at 100k tokens.</p><a class="reader-link" href="https://arxiv.org/abs/2607.16213v1" target="_blank" rel="noopener noreferrer">摘要来源 <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
+              </details>
+
               <iframe class="reader-pdf" src="https://arxiv.org/pdf/2607.16213v1#navpanes=0&amp;view=FitH" loading="lazy" title="原文 PDF"
                       referrerpolicy="no-referrer"></iframe>
 
-              <details class="reader-abstract">
-                <summary>摘要摘录</summary><p lang="en">Large Language Models (LLMs) generate text autoregressively, relying on a key-value (KV) cache whose memory footprint grows linearly with context length, creating a major…</p>
-              </details>
           </section>
 
           <section class="reader-guide" id="reader-guide" aria-labelledby="reader-guide-title">

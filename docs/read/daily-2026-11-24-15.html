@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f1f6f8">
   <title>VidRouteBench: A Benchmark for Budgeted Video-Generation Routing · Daily arXiv</title>
-  <link rel="stylesheet" href="../assets/digest.css?v=guide-4">
+  <link rel="stylesheet" href="../assets/digest.css?v=guide-5">
   <script src="../assets/digest.js?v=guide-1" defer></script>
-  <link rel="stylesheet" href="../assets/reader.css?v=1">
+  <link rel="stylesheet" href="../assets/reader.css?v=2">
   <script src="../assets/reader.js?v=1" defer></script>
 </head>
 <body>
@@ -56,12 +56,15 @@
             </div>
 
 
+              <details class="reader-abstract">
+                <summary>原文摘要</summary><p lang="en">Text-to-video generators differ by two orders of magnitude in price, and a cheap configuration of a strong model is often good enough for a prompt. Routing prompts across such arms (model x sampling configuration) should buy quality at fixed budget, but no dataset supports studying it: public video-preference sets contain only closed models, one configuration each.
+  We release VidRouteBench: 16 arms from 7 open families spanning 121x in measured cost ($0.0025-$0.298 per clip), 27,110 clips (1,421 A800-hours) over 1,625 grouped prompts, a quality score frozen after calibration against human preferences (68.7% CV accuracy vs 66.2% for the best single scorer), per-clip scores on 9 identifiable quality dimensions, repeated seeds, an encrypted test split, and a sealed newest family for cold start. The evaluator compares a router against the best prompt-agnostic mixture of arms, not the best single arm. Per-prompt specialisation here is real and predictable (oracle gap 0.642, 47% reproducible across seeds, prompt-arm interaction F=4.47 at p=1.6e-63), unlike LLM-routing arms, where the same pipeline finds none.
+  We then propose OPMU (one probe, many utilities): label a new arm on K probe prompts, predict its 9 dimensions once, and serve any scenario utility by scalarising afterwards. Over 215 utility directions OPMU Pareto-dominates the prompt-agnostic baseline for 94% of directions versus 90% for per-scenario routers, with no per-scenario retraining. Three baselines fail instructively: bag-of-words features lose almost all routing gain in the low-data regime (0.009 vs 0.168); crediting a new arm with its probe average is harmful (-3.32 recovery) although it is the strong baseline on RewardBench-style arms (0.786); Chebyshev scalarisation does not help, our cost-utility front being convex.</p><a class="reader-link" href="https://arxiv.org/abs/2611.28099v1" target="_blank" rel="noopener noreferrer">摘要来源 <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
+              </details>
+
               <iframe class="reader-pdf" src="https://arxiv.org/pdf/2611.28099v1#navpanes=0&amp;view=FitH" loading="lazy" title="原文 PDF"
                       referrerpolicy="no-referrer"></iframe>
 
-              <details class="reader-abstract">
-                <summary>摘要摘录</summary><p lang="en">Text-to-video generators differ by two orders of magnitude in price, and a cheap configuration of a strong model is often good enough for a…</p>
-              </details>
           </section>
 
           <section class="reader-guide" id="reader-guide" aria-labelledby="reader-guide-title">

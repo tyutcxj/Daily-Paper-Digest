@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f1f6f8">
   <title>Cutting AI Datacenter Energy with Reinforcement Learning: Measured Power Control of LLM Training from One GPU to the Fleet · Daily arXiv</title>
-  <link rel="stylesheet" href="../assets/digest.css?v=guide-4">
+  <link rel="stylesheet" href="../assets/digest.css?v=guide-5">
   <script src="../assets/digest.js?v=guide-1" defer></script>
-  <link rel="stylesheet" href="../assets/reader.css?v=1">
+  <link rel="stylesheet" href="../assets/reader.css?v=2">
   <script src="../assets/reader.js?v=1" defer></script>
 </head>
 <body>
@@ -56,12 +56,13 @@
             </div>
 
 
+              <details class="reader-abstract">
+                <summary>原文摘要</summary><p lang="en">Reinforcement-learning post-training dominates modern language-model development, yet its power behavior on GPU hardware has not been characterized, and datacenters manage GPU power with workload-blind mechanisms, static caps and reactive throttling, that slow hardware indiscriminately. We instrument GRPO training with half-second power telemetry at 7B, 14B, and 72B scales on one to four A100s (380,000+ samples), and train a PPO meta-controller that adapts the workload&#x27;s own generation parameters to measured power. Against the full 500-step 7B trace, the controller cuts power-limit violations by 89.8% while increasing token output by 18.1% and energy efficiency by 26.2% (tokens per MWh). Deployed live at 72B, the same controller family yields replicated null results, diagnosed as the group-size actuator losing authority under model sharding. An actuator-authority sweep shows the same parameters applied as generation concurrency retain 17-22% power authority, isolating an occupancy-versus-volume principle; a controller rebuilt on that actuator controls a live 72B rollout-generation workload across three replications: 35.7% more output than a static safe baseline at 2.27 +/- 1.08% budget violations, 87.2% fewer violations than uncontrolled operation, and the best mean throughput and energy per token among constrained controllers, with an adaptive threshold rule matching it in one of three operating conditions. Under realistic measurement windows the original 72B transients fall from 23.6% at half-second resolution to 1.6% at 30 s and zero at 5 min; a composed 16-GPU fleet shows zero violations at 30 s and longer, with peak demand at 50-56% of nameplate. For this fleet mix, roughly twofold oversubscription of nameplate appears feasible, subject to operator validation. We quantify the economic and carbon consequences and specify a low-cost operator pilot.</p><a class="reader-link" href="https://arxiv.org/abs/2608.11226v1" target="_blank" rel="noopener noreferrer">摘要来源 <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
+              </details>
+
               <iframe class="reader-pdf" src="https://arxiv.org/pdf/2608.11226v1#navpanes=0&amp;view=FitH" loading="lazy" title="原文 PDF"
                       referrerpolicy="no-referrer"></iframe>
 
-              <details class="reader-abstract">
-                <summary>摘要摘录</summary><p lang="en">Reinforcement-learning post-training dominates modern language-model development, yet its power behavior on GPU hardware has not been characterized, and datacenters manage GPU power with workload-blind…</p>
-              </details>
           </section>
 
           <section class="reader-guide" id="reader-guide" aria-labelledby="reader-guide-title">

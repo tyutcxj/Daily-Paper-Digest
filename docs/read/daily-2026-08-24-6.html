@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f1f6f8">
   <title>EnSI-RAG: Entity-Structure-Indexed Retrieval-Augmented Generation for Long-Document Question Answering · Daily arXiv</title>
-  <link rel="stylesheet" href="../assets/digest.css?v=guide-4">
+  <link rel="stylesheet" href="../assets/digest.css?v=guide-5">
   <script src="../assets/digest.js?v=guide-1" defer></script>
-  <link rel="stylesheet" href="../assets/reader.css?v=1">
+  <link rel="stylesheet" href="../assets/reader.css?v=2">
   <script src="../assets/reader.js?v=1" defer></script>
 </head>
 <body>
@@ -56,12 +56,13 @@
             </div>
 
 
+              <details class="reader-abstract">
+                <summary>原文摘要</summary><p lang="en">Question answering (QA) over long, connected documents remains challenging because relevant evidence may span multiple entities and their relationships. Existing retrieval-augmented generation (RAG) methods typically index documents as raw chunks and retrieve them through embedding similarity. Their performance degrades when chunk boundaries separate entities from supporting evidence or when a question requires multi-hop reasoning across the corpus. We propose EnSI-RAG (Entity-Structure-Indexed Retrieval-Augmented Generation), a framework that constructs a query-independent, entity-centered index. Each record (e, t, k, v) represents an entity e, its type t, a semantic category k in {property, relation, aspect}, and a value v, while retaining links to the original source passages. At query time, these records serve as retrieval handles, and an LLM synthesizes the retrieved passages into the final answer. This design separates evidence localization from answer synthesis while preserving traceable source evidence. Across Loong and Oolong, EnSI-RAG achieves an average accuracy of 78.24. Relative to the published baseline scores used as references, this is 6.62 points higher, suggesting its effectiveness across these settings. The code is available at https://github.com/RamonMeng/EnSI-RAG.</p><a class="reader-link" href="https://arxiv.org/abs/2608.21252v1" target="_blank" rel="noopener noreferrer">摘要来源 <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
+              </details>
+
               <iframe class="reader-pdf" src="https://arxiv.org/pdf/2608.21252v1#navpanes=0&amp;view=FitH" loading="lazy" title="原文 PDF"
                       referrerpolicy="no-referrer"></iframe>
 
-              <details class="reader-abstract">
-                <summary>摘要摘录</summary><p lang="en">Question answering (QA) over long, connected documents remains challenging because relevant evidence may span multiple entities and their relationships. Existing retrieval-augmented generation (RAG) methods…</p>
-              </details>
           </section>
 
           <section class="reader-guide" id="reader-guide" aria-labelledby="reader-guide-title">

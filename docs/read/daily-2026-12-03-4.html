@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f1f6f8">
   <title>Can the Confidence and Decisions of System 1 Models Be Trusted? An Explainability and Perturbation Audit of Jev-Style Decision Models · Daily arXiv</title>
-  <link rel="stylesheet" href="../assets/digest.css?v=guide-4">
+  <link rel="stylesheet" href="../assets/digest.css?v=guide-5">
   <script src="../assets/digest.js?v=guide-1" defer></script>
-  <link rel="stylesheet" href="../assets/reader.css?v=1">
+  <link rel="stylesheet" href="../assets/reader.css?v=2">
   <script src="../assets/reader.js?v=1" defer></script>
 </head>
 <body>
@@ -56,12 +56,13 @@
             </div>
 
 
+              <details class="reader-abstract">
+                <summary>原文摘要</summary><p lang="en">Typed decision models are a new kind of language model that skips text generation altogether: given a structured input and a set of declared questions, they return a probability distribution over the allowed answers in a single forward pass. This output format makes them natural targets for perturbation-based explanation methods, but it also makes their numbers easy to over-trust. We audit seven open-weight decision models from three architecture families and compare them with generative baselines built on the same backbone and on a different one, across five benchmarks covering natural language inference, syntactic shortcuts, clinical triage, prompt-injection detection, and planted decision rules. On the interface side, we show that the confidence score returned by the runtime is a fixed rescaling of the top probability rather than an independent uncertainty estimate, that asking several questions in one request can silently change answers on some models, and that binary questions need explicitly stated boundaries to be well calibrated. Compared with querying their own backbone in a single pass, decision models are more accurate at equal cost, and unlike chain-of-thought reasoning they never run out of token budget, a failure that makes reasoning-based guardrails fail open on attacks. On the explanation side, computing KernelSHAP in log-odds space brings no consistent benefit on natural text, but it recovers redundant (OR) feature interactions more reliably when probabilities saturate, at the expense of conjunctive (AND) ones.</p><a class="reader-link" href="https://arxiv.org/abs/2611.12521" target="_blank" rel="noopener noreferrer">摘要来源 <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
+              </details>
+
               <iframe class="reader-pdf" src="https://arxiv.org/pdf/2611.12521#navpanes=0&amp;view=FitH" loading="lazy" title="原文 PDF"
                       referrerpolicy="no-referrer"></iframe>
 
-              <details class="reader-abstract">
-                <summary>摘要摘录</summary><p lang="en">Typed decision models are a new kind of language model that skips text generation altogether: given a structured input and a set of declared…</p>
-              </details>
           </section>
 
           <section class="reader-guide" id="reader-guide" aria-labelledby="reader-guide-title">

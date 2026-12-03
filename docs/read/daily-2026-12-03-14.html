@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f1f6f8">
   <title>DecideSQL: Probabilistic Semantic Query Processing with Decision Models · Daily arXiv</title>
-  <link rel="stylesheet" href="../assets/digest.css?v=guide-4">
+  <link rel="stylesheet" href="../assets/digest.css?v=guide-5">
   <script src="../assets/digest.js?v=guide-1" defer></script>
-  <link rel="stylesheet" href="../assets/reader.css?v=1">
+  <link rel="stylesheet" href="../assets/reader.css?v=2">
   <script src="../assets/reader.js?v=1" defer></script>
 </head>
 <body>
@@ -56,12 +56,13 @@
             </div>
 
 
+              <details class="reader-abstract">
+                <summary>原文摘要</summary><p lang="en">Semantic query engines let SQL filter and aggregate rows by what their text says, by prompting a large language model (LLM) for every row they read. Most return the rows the model accepts without a probability for each answer, and those that bound their errors do so relative to an LLM or to labels collected for one query, not to a reading of the text that the user chooses. Decision models, small models that return the probability of a yes instead of generating text, make per-answer probabilities cheap, and probabilistic databases have long known how to query such probabilities. We present DecideSQL, a semantic query engine on DuckDB that treats a natural-language predicate as a probabilistic relation whose probabilities a model supplies on demand. A decision store keys every decision by its decider, question and text, so a stored decision is not requested again, and Explain counts the decisions a query needs before any model is called. Calibration maps turn a model&#x27;s scores into the probability that a reference of the user&#x27;s choice says yes, where the reference can be the labels that came with the data or what the text says. References are stored like deciders, so one SQL query yields both an answer and the reference&#x27;s answer. Answer probabilities are SQL aggregates that implement the independent project of safe plans, and for the benchmark&#x27;s queries a label planner follows each answer&#x27;s lineage to the decisions whose labels would most reduce its expected error. DecideSQL is an open-source Python package with a web interface, and it served as the testbed of an experimental study of decision models. On that study&#x27;s benchmark, it answers every query from its store in tens of milliseconds on a laptop, and Explain predicts exactly the decisions of every query that carries probabilities to its answers.</p><a class="reader-link" href="https://arxiv.org/abs/2612.00962" target="_blank" rel="noopener noreferrer">摘要来源 <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
+              </details>
+
               <iframe class="reader-pdf" src="https://arxiv.org/pdf/2612.00962#navpanes=0&amp;view=FitH" loading="lazy" title="原文 PDF"
                       referrerpolicy="no-referrer"></iframe>
 
-              <details class="reader-abstract">
-                <summary>摘要摘录</summary><p lang="en">Semantic query engines let SQL filter and aggregate rows by what their text says, by prompting a large language model (LLM) for every row…</p>
-              </details>
           </section>
 
           <section class="reader-guide" id="reader-guide" aria-labelledby="reader-guide-title">

@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f1f6f8">
   <title>Look Before You LEAP: Mitigating the Imitation Gap in Privileged Vision On-Policy Distillation with Verifiable Rewards · Daily arXiv</title>
-  <link rel="stylesheet" href="../assets/digest.css?v=guide-4">
+  <link rel="stylesheet" href="../assets/digest.css?v=guide-5">
   <script src="../assets/digest.js?v=guide-1" defer></script>
-  <link rel="stylesheet" href="../assets/reader.css?v=1">
+  <link rel="stylesheet" href="../assets/reader.css?v=2">
   <script src="../assets/reader.js?v=1" defer></script>
 </head>
 <body>
@@ -56,12 +56,13 @@
             </div>
 
 
+              <details class="reader-abstract">
+                <summary>原文摘要</summary><p lang="en">Multimodal Large Language Models (MLLMs) struggle with fine-grained visual understanding, where decisive evidence is easily overlooked. Recent privileged vision on-policy distillation (OPD) trains a full-image student to imitate a teacher given privileged visual evidence (e.g., an enlarged ground-truth crop view). However, token-level imitation transfers the teacher&#x27;s confident answering behavior instead of perceptual access. This induces a two-level imitation gap: an end-to-end yes-bias, in which the student affirms false visual claims more often than its base model, and behavior-level suppression of native tool use. To let the student acquire the teacher&#x27;s view from its own image instead of imitating across the gap, we propose LEAP (Learning to Equalize Access to the Privileged View), shifting privileged distillation from passive answer imitation to active evidence acquisition. LEAP factorizes one policy into trigger, tool-call, and answer tokens, each with its own supervision: the student&#x27;s direct-answer failures calibrate when to look, overlap with the evidence region rewards where it looks, and contrastive privileged distillation teaches what to answer. Across six fine-grained benchmarks, LEAP improves over Vision-OPD by 5.49 points at 4B and 3.49 at 9B and on average outperforms prior privileged distillation, agentic ``Thinking with Images&#x27;&#x27; methods, closed-source models, and larger open-source models. It mitigates the imitation gap by cutting false affirmations below the released methods, preserving 87% native zoom calls, matching ground-truth evidence views on ZoomBench with self-acquired views, and transferring zero-shot to remote sensing. Code and models will be released at https://github.com/Da1daidaidai/LeapOPD.</p><a class="reader-link" href="https://arxiv.org/abs/2611.38015v1" target="_blank" rel="noopener noreferrer">摘要来源 <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
+              </details>
+
               <iframe class="reader-pdf" src="https://arxiv.org/pdf/2611.38015v1#navpanes=0&amp;view=FitH" loading="lazy" title="原文 PDF"
                       referrerpolicy="no-referrer"></iframe>
 
-              <details class="reader-abstract">
-                <summary>摘要摘录</summary><p lang="en">Multimodal Large Language Models (MLLMs) struggle with fine-grained visual understanding, where decisive evidence is easily overlooked. Recent privileged vision on-policy distillation (OPD) trains a…</p>
-              </details>
           </section>
 
           <section class="reader-guide" id="reader-guide" aria-labelledby="reader-guide-title">
