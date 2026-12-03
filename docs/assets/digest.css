@@ -458,12 +458,17 @@ button, select { font: inherit; }
 }
 
 .summary-text {
-  display: -webkit-box;
   margin: 0;
-  overflow: hidden;
   font-size: 13px;
   line-height: 1.68;
   overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.paper-summary:has(> .summary-label > .bi-file-text) > .summary-text {
+  display: -webkit-box;
+  overflow: hidden;
+  white-space: normal;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
 }
