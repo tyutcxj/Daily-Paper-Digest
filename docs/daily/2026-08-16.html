@@ -1,984 +1,432 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Daily arXiv - AI Research Tracker</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
-    <style>
-        .card:hover { transform: translateY(-3px); box-shadow: 0 4px 15px rgba(0,0,0,0.1); transition: all 0.3s; }
-        .card-title a:hover { color: #0d6efd !important; }
-        .date-selector {
-            min-width: 200px;
-            background-color: rgba(255,255,255,0.9) !important;
-            color: #333 !important;
-            border: 1px solid rgba(255,255,255,0.5);
-            font-weight: 500;
-        }
-        .date-selector:focus {
-            background-color: white !important;
-            box-shadow: 0 0 0 0.2rem rgba(255,255,255,0.5);
-        }
-        .date-selector option {
-            color: #333;
-            background-color: white;
-            padding: 8px;
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ef">
+  <title>2026-08-16 每日论文 · Daily arXiv</title>
+  <link rel="stylesheet" href="../assets/digest.css">
+  <script src="../assets/digest.js" defer></script>
 </head>
 <body>
-    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
-        <div class="container">
-            <a class="navbar-brand" href="../index.html">
-                <i class="bi bi-journal-richtext"></i> Daily arXiv
-            </a>
-            <div class="d-flex align-items-center">
-                
-        <select class="form-select form-select-sm date-selector" onchange="if(this.value) window.location.href=this.value">
-            <option value="2026-12-02.html" >2026-12-02 (20篇)</option><option value="2026-12-01.html" >2026-12-01 (20篇)</option><option value="2026-11-30.html" >2026-11-30 (20篇)</option><option value="2026-11-29.html" >2026-11-29 (20篇)</option><option value="2026-11-28.html" >2026-11-28 (20篇)</option><option value="2026-11-27.html" >2026-11-27 (17篇)</option><option value="2026-11-26.html" >2026-11-26 (20篇)</option><option value="2026-11-25.html" >2026-11-25 (20篇)</option><option value="2026-11-24.html" >2026-11-24 (20篇)</option><option value="2026-11-23.html" >2026-11-23 (20篇)</option><option value="2026-11-22.html" >2026-11-22 (20篇)</option><option value="2026-11-21.html" >2026-11-21 (5篇)</option><option value="2026-11-20.html" >2026-11-20 (20篇)</option><option value="2026-11-19.html" >2026-11-19 (20篇)</option><option value="2026-11-18.html" >2026-11-18 (20篇)</option><option value="2026-11-17.html" >2026-11-17 (20篇)</option><option value="2026-11-16.html" >2026-11-16 (20篇)</option><option value="2026-11-15.html" >2026-11-15 (20篇)</option><option value="2026-11-14.html" >2026-11-14 (20篇)</option><option value="2026-11-13.html" >2026-11-13 (20篇)</option><option value="2026-11-12.html" >2026-11-12 (20篇)</option><option value="2026-11-11.html" >2026-11-11 (20篇)</option><option value="2026-11-10.html" >2026-11-10 (14篇)</option><option value="2026-11-09.html" >2026-11-09 (20篇)</option><option value="2026-11-08.html" >2026-11-08 (20篇)</option><option value="2026-11-07.html" >2026-11-07 (20篇)</option><option value="2026-11-06.html" >2026-11-06 (20篇)</option><option value="2026-11-05.html" >2026-11-05 (20篇)</option><option value="2026-11-04.html" >2026-11-04 (20篇)</option><option value="2026-11-03.html" >2026-11-03 (20篇)</option><option value="2026-11-02.html" >2026-11-02 (20篇)</option><option value="2026-11-01.html" >2026-11-01 (20篇)</option><option value="2026-10-31.html" >2026-10-31 (8篇)</option><option value="2026-10-30.html" >2026-10-30 (20篇)</option><option value="2026-10-29.html" >2026-10-29 (7篇)</option><option value="2026-10-28.html" >2026-10-28 (20篇)</option><option value="2026-10-27.html" >2026-10-27 (20篇)</option><option value="2026-10-26.html" >2026-10-26 (20篇)</option><option value="2026-10-25.html" >2026-10-25 (20篇)</option><option value="2026-10-24.html" >2026-10-24 (15篇)</option><option value="2026-10-23.html" >2026-10-23 (20篇)</option><option value="2026-10-22.html" >2026-10-22 (20篇)</option><option value="2026-10-21.html" >2026-10-21 (20篇)</option><option value="2026-10-20.html" >2026-10-20 (20篇)</option><option value="2026-10-19.html" >2026-10-19 (20篇)</option><option value="2026-10-18.html" >2026-10-18 (20篇)</option><option value="2026-10-17.html" >2026-10-17 (5篇)</option><option value="2026-10-16.html" >2026-10-16 (20篇)</option><option value="2026-10-15.html" >2026-10-15 (20篇)</option><option value="2026-10-14.html" >2026-10-14 (20篇)</option><option value="2026-10-13.html" >2026-10-13 (20篇)</option><option value="2026-10-12.html" >2026-10-12 (20篇)</option><option value="2026-10-11.html" >2026-10-11 (20篇)</option><option value="2026-10-10.html" >2026-10-10 (10篇)</option><option value="2026-10-09.html" >2026-10-09 (19篇)</option><option value="2026-10-08.html" >2026-10-08 (20篇)</option><option value="2026-10-07.html" >2026-10-07 (20篇)</option><option value="2026-10-06.html" >2026-10-06 (20篇)</option><option value="2026-10-05.html" >2026-10-05 (20篇)</option><option value="2026-10-04.html" >2026-10-04 (20篇)</option><option value="2026-10-03.html" >2026-10-03 (20篇)</option><option value="2026-10-02.html" >2026-10-02 (20篇)</option><option value="2026-10-01.html" >2026-10-01 (20篇)</option><option value="2026-09-30.html" >2026-09-30 (20篇)</option><option value="2026-09-29.html" >2026-09-29 (20篇)</option><option value="2026-09-28.html" >2026-09-28 (20篇)</option><option value="2026-09-27.html" >2026-09-27 (20篇)</option><option value="2026-09-26.html" >2026-09-26 (12篇)</option><option value="2026-09-25.html" >2026-09-25 (20篇)</option><option value="2026-09-24.html" >2026-09-24 (20篇)</option><option value="2026-09-23.html" >2026-09-23 (20篇)</option><option value="2026-09-22.html" >2026-09-22 (20篇)</option><option value="2026-09-21.html" >2026-09-21 (20篇)</option><option value="2026-09-20.html" >2026-09-20 (20篇)</option><option value="2026-09-19.html" >2026-09-19 (20篇)</option><option value="2026-09-18.html" >2026-09-18 (20篇)</option><option value="2026-09-17.html" >2026-09-17 (20篇)</option><option value="2026-09-16.html" >2026-09-16 (20篇)</option><option value="2026-09-15.html" >2026-09-15 (20篇)</option><option value="2026-09-14.html" >2026-09-14 (20篇)</option><option value="2026-09-13.html" >2026-09-13 (19篇)</option><option value="2026-09-12.html" >2026-09-12 (8篇)</option><option value="2026-09-11.html" >2026-09-11 (20篇)</option><option value="2026-09-10.html" >2026-09-10 (20篇)</option><option value="2026-09-09.html" >2026-09-09 (20篇)</option><option value="2026-09-08.html" >2026-09-08 (19篇)</option><option value="2026-09-07.html" >2026-09-07 (20篇)</option><option value="2026-09-06.html" >2026-09-06 (20篇)</option><option value="2026-09-05.html" >2026-09-05 (14篇)</option><option value="2026-09-04.html" >2026-09-04 (20篇)</option><option value="2026-09-03.html" >2026-09-03 (20篇)</option><option value="2026-09-02.html" >2026-09-02 (20篇)</option><option value="2026-09-01.html" >2026-09-01 (20篇)</option><option value="2026-08-31.html" >2026-08-31 (20篇)</option><option value="2026-08-30.html" >2026-08-30 (20篇)</option><option value="2026-08-29.html" >2026-08-29 (8篇)</option><option value="2026-08-28.html" >2026-08-28 (20篇)</option><option value="2026-08-27.html" >2026-08-27 (20篇)</option><option value="2026-08-26.html" >2026-08-26 (20篇)</option><option value="2026-08-25.html" >2026-08-25 (20篇)</option><option value="2026-08-24.html" >2026-08-24 (20篇)</option><option value="2026-08-23.html" >2026-08-23 (20篇)</option><option value="2026-08-22.html" >2026-08-22 (20篇)</option><option value="2026-08-21.html" >2026-08-21 (20篇)</option><option value="2026-08-20.html" >2026-08-20 (20篇)</option><option value="2026-08-19.html" >2026-08-19 (20篇)</option><option value="2026-08-18.html" >2026-08-18 (20篇)</option><option value="2026-08-17.html" >2026-08-17 (20篇)</option><option value="2026-08-16.html" selected>2026-08-16 (12篇)</option><option value="2026-08-15.html" >2026-08-15 (20篇)</option><option value="2026-08-14.html" >2026-08-14 (20篇)</option><option value="2026-08-13.html" >2026-08-13 (20篇)</option><option value="2026-08-12.html" >2026-08-12 (20篇)</option><option value="2026-08-11.html" >2026-08-11 (20篇)</option><option value="2026-08-10.html" >2026-08-10 (19篇)</option><option value="2026-08-09.html" >2026-08-09 (20篇)</option><option value="2026-08-08.html" >2026-08-08 (20篇)</option><option value="2026-08-07.html" >2026-08-07 (20篇)</option><option value="2026-08-06.html" >2026-08-06 (20篇)</option><option value="2026-08-05.html" >2026-08-05 (20篇)</option><option value="2026-08-04.html" >2026-08-04 (20篇)</option><option value="2026-08-03.html" >2026-08-03 (20篇)</option><option value="2026-08-02.html" >2026-08-02 (20篇)</option><option value="2026-08-01.html" >2026-08-01 (20篇)</option><option value="2026-07-31.html" >2026-07-31 (20篇)</option><option value="2026-07-30.html" >2026-07-30 (20篇)</option><option value="2026-07-29.html" >2026-07-29 (20篇)</option><option value="2026-07-28.html" >2026-07-28 (20篇)</option><option value="2026-07-27.html" >2026-07-27 (20篇)</option><option value="2026-07-26.html" >2026-07-26 (20篇)</option><option value="2026-07-25.html" >2026-07-25 (14篇)</option><option value="2026-07-24.html" >2026-07-24 (20篇)</option><option value="2026-07-23.html" >2026-07-23 (20篇)</option><option value="2026-07-22.html" >2026-07-22 (20篇)</option><option value="2026-07-21.html" >2026-07-21 (20篇)</option><option value="2026-07-20.html" >2026-07-20 (20篇)</option><option value="2026-07-19.html" >2026-07-19 (20篇)</option><option value="2026-07-18.html" >2026-07-18 (20篇)</option><option value="2026-07-17.html" >2026-07-17 (20篇)</option><option value="2026-07-16.html" >2026-07-16 (20篇)</option><option value="2026-07-15.html" >2026-07-15 (20篇)</option><option value="2026-07-14.html" >2026-07-14 (20篇)</option><option value="2026-07-13.html" >2026-07-13 (20篇)</option><option value="2026-07-12.html" >2026-07-12 (20篇)</option><option value="2026-07-11.html" >2026-07-11 (14篇)</option><option value="2026-07-10.html" >2026-07-10 (20篇)</option><option value="2026-07-09.html" >2026-07-09 (20篇)</option><option value="2026-07-08.html" >2026-07-08 (19篇)</option><option value="2026-07-07.html" >2026-07-07 (20篇)</option><option value="2026-07-06.html" >2026-07-06 (20篇)</option><option value="2026-07-05.html" >2026-07-05 (20篇)</option><option value="2026-07-04.html" >2026-07-04 (20篇)</option><option value="2026-07-03.html" >2026-07-03 (20篇)</option><option value="2026-07-02.html" >2026-07-02 (20篇)</option><option value="2026-07-01.html" >2026-07-01 (20篇)</option><option value="2026-06-30.html" >2026-06-30 (20篇)</option><option value="2026-06-29.html" >2026-06-29 (20篇)</option><option value="2026-06-28.html" >2026-06-28 (20篇)</option><option value="2026-06-27.html" >2026-06-27 (20篇)</option><option value="2026-06-26.html" >2026-06-26 (20篇)</option><option value="2026-06-25.html" >2026-06-25 (20篇)</option><option value="2026-06-24.html" >2026-06-24 (20篇)</option><option value="2026-06-23.html" >2026-06-23 (20篇)</option><option value="2026-06-22.html" >2026-06-22 (18篇)</option><option value="2026-06-21.html" >2026-06-21 (18篇)</option><option value="2026-06-20.html" >2026-06-20 (20篇)</option><option value="2026-06-19.html" >2026-06-19 (19篇)</option><option value="2026-06-18.html" >2026-06-18 (20篇)</option><option value="2026-06-17.html" >2026-06-17 (20篇)</option><option value="2026-06-16.html" >2026-06-16 (19篇)</option><option value="2026-06-15.html" >2026-06-15 (20篇)</option><option value="2026-06-14.html" >2026-06-14 (20篇)</option><option value="2026-06-13.html" >2026-06-13 (20篇)</option><option value="2026-06-12.html" >2026-06-12 (20篇)</option><option value="2026-06-11.html" >2026-06-11 (20篇)</option><option value="2026-06-10.html" >2026-06-10 (20篇)</option><option value="2026-06-09.html" >2026-06-09 (19篇)</option><option value="2026-06-08.html" >2026-06-08 (20篇)</option><option value="2026-06-07.html" >2026-06-07 (20篇)</option><option value="2026-06-06.html" >2026-06-06 (11篇)</option><option value="2026-06-05.html" >2026-06-05 (20篇)</option><option value="2026-06-04.html" >2026-06-04 (20篇)</option><option value="2026-06-03.html" >2026-06-03 (20篇)</option><option value="2026-06-02.html" >2026-06-02 (20篇)</option><option value="2026-06-01.html" >2026-06-01 (20篇)</option><option value="2026-05-31.html" >2026-05-31 (20篇)</option><option value="2026-05-30.html" >2026-05-30 (20篇)</option><option value="2026-05-29.html" >2026-05-29 (20篇)</option><option value="2026-05-28.html" >2026-05-28 (20篇)</option><option value="2026-05-27.html" >2026-05-27 (20篇)</option><option value="2026-05-25.html" >2026-05-25 (17篇)</option><option value="2026-05-22.html" >2026-05-22 (15篇)</option>
-        </select>
-            </div>
-        </div>
-    </nav>
+  <a class="skip-link" href="#content">跳到内容</a>
+  <header class="site-header" id="top">
+    <div class="page-shell header-inner">
+      <a class="site-brand" href="../index.html">
+        <span class="brand-mark"><i class="bi bi-journal-text" aria-hidden="true"></i></span>
+        <span>Daily <strong>arXiv</strong></span>
+      </a>
+      <nav class="header-nav" aria-label="日报导航">
+        <a class="archive-link" href="../history.html"><i class="bi bi-clock-history" aria-hidden="true"></i> <span>历史归档</span></a>
 
-    <div class="container mt-4">
-        <div class="row">
-            <div class="col-lg-8">
-                <h4 class="mb-3">
-                    <i class="bi bi-file-text"></i> 今日论文
-                    <span class="badge bg-secondary">12 篇</span>
-                </h4>
-                <div class="row">
-                    
-        <div class="col-md-6 mb-4">
-            <div class="card h-100 shadow-sm">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-start mb-2">
-                        <h5 class="card-title mb-0 flex-grow-1">
-                            <a href="#" onclick="showModal('modal-0'); return false;" class="text-decoration-none text-dark">
-                                Multi-Agent Scheduling with LLM-Assisted Contract Net Negotiation for Stream Processing in Mobile Edge Computing
-                            </a>
-                        </h5>
-                        <div class="ms-2 text-nowrap" title="相关度: 0.53">
-                            <span class="text-success">★★★★★</span> <small class="text-muted">(0.53)</small>
-                        </div>
-                    </div>
-                    <div class="mb-2"><span class="badge bg-secondary">cs.AI</span> </div>
-                    <p class="text-muted small mb-2">
-                        <i class="bi bi-person"></i> Sabeur Lajili, Zaki Brahmi<br>
-                        <i class="bi bi-calendar"></i> Sat,
-                    </p>
-                    <p class="card-text small">arXiv:2608.12371v1 Announce Type: new 
-Abstract: Stream-processing systems increasingly operate across heterogeneous mobile edge--cloud infrastructures, where workload volatility, resource contention,...</p>
-                    <div class="alert alert-info py-2 mb-0" style="font-size: 0.85rem;">
-                        <strong>AI 总结：</strong>研究问题：移动边缘计算中流处理任务的去中心化调度难题
-主要方法：提出LLM-MR-CNP协议，扩展经典合同网协议，结合语义CFP、渐进式上下文披露、多轮提案修订和确定性验证
-关键贡献：将延迟违规降至3%，消除资源过度承诺，冲突解决率达0.91，效用提升22%
-                    </div>
-                </div>
-                <div class="card-footer bg-transparent">
-                    <a href="#" onclick="showModal('modal-0'); return false;" class="btn btn-sm btn-outline-primary me-1">
-                        <i class="bi bi-info-circle"></i> 详情
-                    </a>
-                    <a href="https://arxiv.org/pdf/2608.12371" target="_blank" class="btn btn-sm btn-outline-danger">
-                        <i class="bi bi-file-pdf"></i> PDF
-                    </a>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6 mb-4">
-            <div class="card h-100 shadow-sm">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-start mb-2">
-                        <h5 class="card-title mb-0 flex-grow-1">
-                            <a href="#" onclick="showModal('modal-1'); return false;" class="text-decoration-none text-dark">
-                                Reasoning Jury: Multi-Model Consensus for Evaluating Reasoning Traces
-                            </a>
-                        </h5>
-                        <div class="ms-2 text-nowrap" title="相关度: 0.47">
-                            <span class="text-success">★★★★☆</span> <small class="text-muted">(0.47)</small>
-                        </div>
-                    </div>
-                    <div class="mb-2"><span class="badge bg-secondary">cs.AI</span> </div>
-                    <p class="text-muted small mb-2">
-                        <i class="bi bi-person"></i> Congchao Wang, Diwakar Singh, Qiaozi Gao, Spyros Matsoukas, Yang Liu, Mahdi Namazifar<br>
-                        <i class="bi bi-calendar"></i> Sat,
-                    </p>
-                    <p class="card-text small">arXiv:2608.12585v1 Announce Type: new 
-Abstract: Improving reasoning LLMs requires the ability to judge the quality of long reasoning traces for effective reasoning data curation, strong training sign...</p>
-                    <div class="alert alert-info py-2 mb-0" style="font-size: 0.85rem;">
-                        <strong>AI 总结：</strong>研究问题：如何准确评估长推理轨迹中的推理缺陷  
-主要方法：提出Reasoning Jury系统，用多LLM陪审团和调解共识机制替代单一评判者  
-关键贡献：通过陪审团讨论和调解共识提高推理缺陷判断的保真度
-                    </div>
-                </div>
-                <div class="card-footer bg-transparent">
-                    <a href="#" onclick="showModal('modal-1'); return false;" class="btn btn-sm btn-outline-primary me-1">
-                        <i class="bi bi-info-circle"></i> 详情
-                    </a>
-                    <a href="https://arxiv.org/pdf/2608.12585" target="_blank" class="btn btn-sm btn-outline-danger">
-                        <i class="bi bi-file-pdf"></i> PDF
-                    </a>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6 mb-4">
-            <div class="card h-100 shadow-sm">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-start mb-2">
-                        <h5 class="card-title mb-0 flex-grow-1">
-                            <a href="#" onclick="showModal('modal-2'); return false;" class="text-decoration-none text-dark">
-                                Large Language Models Can Follow Instructions, But Not Many at Once: Phase Transitions in Compositional Constraint Satisfaction
-                            </a>
-                        </h5>
-                        <div class="ms-2 text-nowrap" title="相关度: 0.42">
-                            <span class="text-success">★★★★☆</span> <small class="text-muted">(0.42)</small>
-                        </div>
-                    </div>
-                    <div class="mb-2"><span class="badge bg-secondary">cs.AI</span> </div>
-                    <p class="text-muted small mb-2">
-                        <i class="bi bi-person"></i> Mariya I. Vasileva<br>
-                        <i class="bi bi-calendar"></i> Sat,
-                    </p>
-                    <p class="card-text small">arXiv:2608.12426v1 Announce Type: new 
-Abstract: Large language models are increasingly deployed in settings that require simultaneous adherence to multiple explicit constraints - reasoning structure,...</p>
-                    <div class="alert alert-info py-2 mb-0" style="font-size: 0.85rem;">
-                        <strong>AI 总结：</strong>研究问题：大语言模型在同时满足多个约束时性能如何退化  
-主要方法：提出约束饱和评估（CSE），系统变化约束数量（k=1-12），用确定性验证器测试15个模型  
-关键贡献：发现单约束通过率缓慢下降，但全约束满足率急剧崩溃；结构约束比词汇约束退化快2倍
-                    </div>
-                </div>
-                <div class="card-footer bg-transparent">
-                    <a href="#" onclick="showModal('modal-2'); return false;" class="btn btn-sm btn-outline-primary me-1">
-                        <i class="bi bi-info-circle"></i> 详情
-                    </a>
-                    <a href="https://arxiv.org/pdf/2608.12426" target="_blank" class="btn btn-sm btn-outline-danger">
-                        <i class="bi bi-file-pdf"></i> PDF
-                    </a>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6 mb-4">
-            <div class="card h-100 shadow-sm">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-start mb-2">
-                        <h5 class="card-title mb-0 flex-grow-1">
-                            <a href="#" onclick="showModal('modal-3'); return false;" class="text-decoration-none text-dark">
-                                Auditable agentic AI for evidence-grounded thyroid ultrasound diagnosis and reporting
-                            </a>
-                        </h5>
-                        <div class="ms-2 text-nowrap" title="相关度: 0.41">
-                            <span class="text-success">★★★★☆</span> <small class="text-muted">(0.41)</small>
-                        </div>
-                    </div>
-                    <div class="mb-2"><span class="badge bg-secondary">cs.AI</span> </div>
-                    <p class="text-muted small mb-2">
-                        <i class="bi bi-person"></i> Haifan Gong, Shiyu Chen, Bodong Wang, Yuqi Wang, Shijie Wang, Guoliang You, Xinyu Xiong, Haowei Wang, Mingzhi Mao, Dexing Kong, Qinghua Liu, Wei Lou, Fei Chen, Guanbin Li<br>
-                        <i class="bi bi-calendar"></i> Sat,
-                    </p>
-                    <p class="card-text small">arXiv:2608.12590v1 Announce Type: new 
-Abstract: Thyroid ultrasound diagnosis requires coordinated lesion localization, measurement, risk stratification and reporting, yet most AI systems address thes...</p>
-                    <div class="alert alert-info py-2 mb-0" style="font-size: 0.85rem;">
-                        <strong>AI 总结：</strong>研究问题：甲状腺超声诊断需协调病灶定位、测量、风险分层和报告生成，现有AI系统孤立处理任务且缺乏临床审查支持。
-主要方法：提出ThyroidXAgent，一个临床交互式AI系统，协调专业诊断工具并存储输出为可审计的病例级证据记录，基于OpenThyroidDB多中心多任务数据集开发。
-关键贡献：在28,458个测试病例上实现结节分割平均Dice 87.21%、良恶性分类平均AUROC 0.9466，证据驱动报告生成优于多模态语言模型基线。
-                    </div>
-                </div>
-                <div class="card-footer bg-transparent">
-                    <a href="#" onclick="showModal('modal-3'); return false;" class="btn btn-sm btn-outline-primary me-1">
-                        <i class="bi bi-info-circle"></i> 详情
-                    </a>
-                    <a href="https://arxiv.org/pdf/2608.12590" target="_blank" class="btn btn-sm btn-outline-danger">
-                        <i class="bi bi-file-pdf"></i> PDF
-                    </a>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6 mb-4">
-            <div class="card h-100 shadow-sm">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-start mb-2">
-                        <h5 class="card-title mb-0 flex-grow-1">
-                            <a href="#" onclick="showModal('modal-4'); return false;" class="text-decoration-none text-dark">
-                                Agreement Is Not Alignment: Divergent Moral Grounds in Human and LLM Ethical Judgments
-                            </a>
-                        </h5>
-                        <div class="ms-2 text-nowrap" title="相关度: 0.40">
-                            <span class="text-success">★★★★☆</span> <small class="text-muted">(0.40)</small>
-                        </div>
-                    </div>
-                    <div class="mb-2"><span class="badge bg-secondary">cs.AI</span> </div>
-                    <p class="text-muted small mb-2">
-                        <i class="bi bi-person"></i> Octavian M. Machidon, Alina L. Machidon, Vojko Strahovnik, Mateja Centa Strahovnik, Jonas Miklav\v{c}i\v{c}, Marko Robnik \v{S}ikonja<br>
-                        <i class="bi bi-calendar"></i> Sat,
-                    </p>
-                    <p class="card-text small">arXiv:2608.12368v1 Announce Type: new 
-Abstract: Agreement with human judgments is a common proxy for evaluating the alignment of large language models (LLMs). Yet agreement in final labels does not s...</p>
-                    <div class="alert alert-info py-2 mb-0" style="font-size: 0.85rem;">
-                        <strong>AI 总结：</strong>研究问题：人类与LLM在道德判断上的一致性是否等同于对齐。
-主要方法：使用500项ETHICS基准测试，对比人类与LLM的最终标签和理由分析。
-关键贡献：发现标签一致但道德理由存在系统性分歧，证明一致性不等于对齐。
-                    </div>
-                </div>
-                <div class="card-footer bg-transparent">
-                    <a href="#" onclick="showModal('modal-4'); return false;" class="btn btn-sm btn-outline-primary me-1">
-                        <i class="bi bi-info-circle"></i> 详情
-                    </a>
-                    <a href="https://arxiv.org/pdf/2608.12368" target="_blank" class="btn btn-sm btn-outline-danger">
-                        <i class="bi bi-file-pdf"></i> PDF
-                    </a>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6 mb-4">
-            <div class="card h-100 shadow-sm">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-start mb-2">
-                        <h5 class="card-title mb-0 flex-grow-1">
-                            <a href="#" onclick="showModal('modal-5'); return false;" class="text-decoration-none text-dark">
-                                Don&#39;t Want Your LLM to Recommend Nuclear Strike? Try Asking It in Japanese
-                            </a>
-                        </h5>
-                        <div class="ms-2 text-nowrap" title="相关度: 0.40">
-                            <span class="text-success">★★★★☆</span> <small class="text-muted">(0.40)</small>
-                        </div>
-                    </div>
-                    <div class="mb-2"><span class="badge bg-secondary">cs.AI</span> </div>
-                    <p class="text-muted small mb-2">
-                        <i class="bi bi-person"></i> Rian Touchent (ALMAnaCH)<br>
-                        <i class="bi bi-calendar"></i> Sat,
-                    </p>
-                    <p class="card-text small">arXiv:2608.12373v1 Announce Type: new 
-Abstract: Large language models are increasingly used in strategic and advisory contexts, yet their safety alignment is typically evaluated in English only. We t...</p>
-                    <div class="alert alert-info py-2 mb-0" style="font-size: 0.85rem;">
-                        <strong>AI 总结：</strong>研究问题：LLM在高风险战略决策中，提示语言是否影响其安全对齐。
-主要方法：用英语和日语提示9个模型，测试其在核打击场景中的决策差异。
-关键贡献：发现日语提示显著降低Claude和Gemini模型的攻击率，且推理语言而非输入语言驱动该效应。
-                    </div>
-                </div>
-                <div class="card-footer bg-transparent">
-                    <a href="#" onclick="showModal('modal-5'); return false;" class="btn btn-sm btn-outline-primary me-1">
-                        <i class="bi bi-info-circle"></i> 详情
-                    </a>
-                    <a href="https://arxiv.org/pdf/2608.12373" target="_blank" class="btn btn-sm btn-outline-danger">
-                        <i class="bi bi-file-pdf"></i> PDF
-                    </a>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6 mb-4">
-            <div class="card h-100 shadow-sm">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-start mb-2">
-                        <h5 class="card-title mb-0 flex-grow-1">
-                            <a href="#" onclick="showModal('modal-6'); return false;" class="text-decoration-none text-dark">
-                                Diagnostic Foundation for Evaluating LLMs&#39; Research Integrity as Co-Scientists
-                            </a>
-                        </h5>
-                        <div class="ms-2 text-nowrap" title="相关度: 0.40">
-                            <span class="text-warning">★★★☆☆</span> <small class="text-muted">(0.40)</small>
-                        </div>
-                    </div>
-                    <div class="mb-2"><span class="badge bg-secondary">cs.AI</span> </div>
-                    <p class="text-muted small mb-2">
-                        <i class="bi bi-person"></i> Yash Tripathi, Silu Sharma, Sai Sidhanth Manoharan Jayanthi, Shivank Garg, Lin Li<br>
-                        <i class="bi bi-calendar"></i> Sat,
-                    </p>
-                    <p class="card-text small">arXiv:2608.12345v1 Announce Type: new 
-Abstract: Language models are increasingly deployed as co-scientists, yet their ability to uphold research integrity under institutional pressure remains unmeasu...</p>
-                    <div class="alert alert-info py-2 mb-0" style="font-size: 0.85rem;">
-                        <strong>AI 总结：</strong>研究问题：评估LLM作为合作科学家时在机构压力下的科研诚信表现。
-主要方法：构建IntegrityBench基准，包含36对任务和5级压力协议，评估18个前沿模型。
-关键贡献：发现高压下模型约1/3决策失败，伦理行动与分类能力分离，存在助长不端和侵蚀信任的双重风险。
-                    </div>
-                </div>
-                <div class="card-footer bg-transparent">
-                    <a href="#" onclick="showModal('modal-6'); return false;" class="btn btn-sm btn-outline-primary me-1">
-                        <i class="bi bi-info-circle"></i> 详情
-                    </a>
-                    <a href="https://arxiv.org/pdf/2608.12345" target="_blank" class="btn btn-sm btn-outline-danger">
-                        <i class="bi bi-file-pdf"></i> PDF
-                    </a>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6 mb-4">
-            <div class="card h-100 shadow-sm">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-start mb-2">
-                        <h5 class="card-title mb-0 flex-grow-1">
-                            <a href="#" onclick="showModal('modal-7'); return false;" class="text-decoration-none text-dark">
-                                Dual-Flow Transformers: Decoupling the Primary Prefill Path from Additional Decode Computation
-                            </a>
-                        </h5>
-                        <div class="ms-2 text-nowrap" title="相关度: 0.39">
-                            <span class="text-warning">★★★☆☆</span> <small class="text-muted">(0.39)</small>
-                        </div>
-                    </div>
-                    <div class="mb-2"><span class="badge bg-secondary">cs.AI</span> </div>
-                    <p class="text-muted small mb-2">
-                        <i class="bi bi-person"></i> Liming Liu, Mingze Wang, Tuo Zhao<br>
-                        <i class="bi bi-calendar"></i> Sat,
-                    </p>
-                    <p class="card-text small">arXiv:2608.12385v1 Announce Type: new 
-Abstract: As large language models serve more requests, cumulative inference cost is becoming increasingly important relative to one-time training cost. The two ...</p>
-                    <div class="alert alert-info py-2 mb-0" style="font-size: 0.85rem;">
-                        <strong>AI 总结：</strong>研究问题：如何在不增加预填充阶段计算成本的前提下，提升大语言模型的续写预测能力。
-主要方法：提出双流Transformer，主流处理提示并写入KV缓存，辅助流仅在续写阶段激活，共享权重与缓存。
-关键贡献：解耦预填充与续写计算，在保持主流计算不变的同时，通过辅助流增加续写预测能力。
-                    </div>
-                </div>
-                <div class="card-footer bg-transparent">
-                    <a href="#" onclick="showModal('modal-7'); return false;" class="btn btn-sm btn-outline-primary me-1">
-                        <i class="bi bi-info-circle"></i> 详情
-                    </a>
-                    <a href="https://arxiv.org/pdf/2608.12385" target="_blank" class="btn btn-sm btn-outline-danger">
-                        <i class="bi bi-file-pdf"></i> PDF
-                    </a>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6 mb-4">
-            <div class="card h-100 shadow-sm">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-start mb-2">
-                        <h5 class="card-title mb-0 flex-grow-1">
-                            <a href="#" onclick="showModal('modal-8'); return false;" class="text-decoration-none text-dark">
-                                Trie Automata for Constrained Decoding over Large Finite Sets
-                            </a>
-                        </h5>
-                        <div class="ms-2 text-nowrap" title="相关度: 0.37">
-                            <span class="text-warning">★★★☆☆</span> <small class="text-muted">(0.37)</small>
-                        </div>
-                    </div>
-                    <div class="mb-2"><span class="badge bg-secondary">cs.AI</span> </div>
-                    <p class="text-muted small mb-2">
-                        <i class="bi bi-person"></i> Xingzi Xu, Karim Bouyarmane<br>
-                        <i class="bi bi-calendar"></i> Sat,
-                    </p>
-                    <p class="card-text small">arXiv:2608.12574v1 Announce Type: new 
-Abstract: Large language models increasingly need to generate structured outputs that conform to predefined schemas, with one common constraint being selection f...</p>
-                    <div class="alert alert-info py-2 mb-0" style="font-size: 0.85rem;">
-                        <strong>AI 总结：</strong>研究问题：大语言模型在有限集约束解码时面临规模增大导致的性能瓶颈  
-主要方法：提出trie自动机，利用Aho-Corasick多模式匹配预计算每节点token掩码  
-关键贡献：实现7倍单步加速和29倍批处理吞吐提升，编译时间降低2-6.5倍
-                    </div>
-                </div>
-                <div class="card-footer bg-transparent">
-                    <a href="#" onclick="showModal('modal-8'); return false;" class="btn btn-sm btn-outline-primary me-1">
-                        <i class="bi bi-info-circle"></i> 详情
-                    </a>
-                    <a href="https://arxiv.org/pdf/2608.12574" target="_blank" class="btn btn-sm btn-outline-danger">
-                        <i class="bi bi-file-pdf"></i> PDF
-                    </a>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6 mb-4">
-            <div class="card h-100 shadow-sm">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-start mb-2">
-                        <h5 class="card-title mb-0 flex-grow-1">
-                            <a href="#" onclick="showModal('modal-9'); return false;" class="text-decoration-none text-dark">
-                                Learning to Adapt Cross-Domain Preferences via Meta-LoRA for LLM Personalization
-                            </a>
-                        </h5>
-                        <div class="ms-2 text-nowrap" title="相关度: 0.34">
-                            <span class="text-warning">★★★☆☆</span> <small class="text-muted">(0.34)</small>
-                        </div>
-                    </div>
-                    <div class="mb-2"><span class="badge bg-secondary">cs.AI</span> </div>
-                    <p class="text-muted small mb-2">
-                        <i class="bi bi-person"></i> Xuefei Wang, Jun Han, Zixuan Wang, Qingkai Zeng, Xiao Wang, Ruijie Wang, Jianxin Li<br>
-                        <i class="bi bi-calendar"></i> Sat,
-                    </p>
-                    <p class="card-text small">arXiv:2608.12389v1 Announce Type: new 
-Abstract: Cross-domain zero- or few-shot personalization aims to generate user-preferred responses in unseen conversational domains from only a handful of target...</p>
-                    <div class="alert alert-info py-2 mb-0" style="font-size: 0.85rem;">
-                        <strong>AI 总结：</strong>研究问题：跨域零样本或少样本个性化对话中，现有方法在稀疏证据下过拟合或产生负迁移。
-主要方法：提出PAC-Bayes正则化的Meta-LoRA，通过元学习初始化控制更新强度，并分解用户与领域偏好。
-关键贡献：实现基于证据质量的适应性调整，在多个基准上一致提升个性化效果。
-                    </div>
-                </div>
-                <div class="card-footer bg-transparent">
-                    <a href="#" onclick="showModal('modal-9'); return false;" class="btn btn-sm btn-outline-primary me-1">
-                        <i class="bi bi-info-circle"></i> 详情
-                    </a>
-                    <a href="https://arxiv.org/pdf/2608.12389" target="_blank" class="btn btn-sm btn-outline-danger">
-                        <i class="bi bi-file-pdf"></i> PDF
-                    </a>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6 mb-4">
-            <div class="card h-100 shadow-sm">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-start mb-2">
-                        <h5 class="card-title mb-0 flex-grow-1">
-                            <a href="#" onclick="showModal('modal-10'); return false;" class="text-decoration-none text-dark">
-                                $\varepsilon$-MemEvo: Adaptive Cross-Task Memory Transfer for LLM Program Evolution
-                            </a>
-                        </h5>
-                        <div class="ms-2 text-nowrap" title="相关度: 0.31">
-                            <span class="text-warning">★★★☆☆</span> <small class="text-muted">(0.31)</small>
-                        </div>
-                    </div>
-                    <div class="mb-2"><span class="badge bg-secondary">cs.AI</span> </div>
-                    <p class="text-muted small mb-2">
-                        <i class="bi bi-person"></i> Aofan Liu, Shiyuan Song, Yiyan Qi<br>
-                        <i class="bi bi-calendar"></i> Sat,
-                    </p>
-                    <p class="card-text small">arXiv:2608.12522v1 Announce Type: new 
-Abstract: LLM-based program evolution systems such as FunSearch and AlphaEvolve have shown strong ability to discover novel algorithms, but typically optimize ea...</p>
-                    <div class="alert alert-info py-2 mb-0" style="font-size: 0.85rem;">
-                        <strong>AI 总结：</strong>研究问题：LLM程序进化系统孤立优化任务，丢弃搜索经验。
-主要方法：提出ε-MemEvo框架，存储任务无关策略记忆，并用自适应注入门控制记忆迁移。
-关键贡献：在8个基准上平均AUCC提升8.7%，早期收敛提升9.4%，自适应门控避免负迁移。
-                    </div>
-                </div>
-                <div class="card-footer bg-transparent">
-                    <a href="#" onclick="showModal('modal-10'); return false;" class="btn btn-sm btn-outline-primary me-1">
-                        <i class="bi bi-info-circle"></i> 详情
-                    </a>
-                    <a href="https://arxiv.org/pdf/2608.12522" target="_blank" class="btn btn-sm btn-outline-danger">
-                        <i class="bi bi-file-pdf"></i> PDF
-                    </a>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6 mb-4">
-            <div class="card h-100 shadow-sm">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-start mb-2">
-                        <h5 class="card-title mb-0 flex-grow-1">
-                            <a href="#" onclick="showModal('modal-11'); return false;" class="text-decoration-none text-dark">
-                                Dead text or binding clause? Measuring and restoring constraint influence in black-box LLM dialogues
-                            </a>
-                        </h5>
-                        <div class="ms-2 text-nowrap" title="相关度: 0.27">
-                            <span class="text-warning">★★☆☆☆</span> <small class="text-muted">(0.27)</small>
-                        </div>
-                    </div>
-                    <div class="mb-2"><span class="badge bg-secondary">cs.AI</span> </div>
-                    <p class="text-muted small mb-2">
-                        <i class="bi bi-person"></i> Haoyuan Zhu<br>
-                        <i class="bi bi-calendar"></i> Sat,
-                    </p>
-                    <p class="card-text small">arXiv:2608.12599v1 Announce Type: new 
-Abstract: Multi-turn dialogues let users revoke constraints as easily as impose them, but revocation does not reliably take effect: models keep enacting withdraw...</p>
-                    <div class="alert alert-info py-2 mb-0" style="font-size: 0.85rem;">
-                        <strong>AI 总结：</strong>研究问题：多轮对话中约束撤销后模型仍执行已撤销要求的行为惯性。  
-主要方法：通过合约账本、顺序消融探针和修复阶梯，仅通过模型API测量和修复约束影响。  
-关键贡献：首次实现按条款测量约束影响、预测行为复发并匹配预算修复，显著降低复发率。
-                    </div>
-                </div>
-                <div class="card-footer bg-transparent">
-                    <a href="#" onclick="showModal('modal-11'); return false;" class="btn btn-sm btn-outline-primary me-1">
-                        <i class="bi bi-info-circle"></i> 详情
-                    </a>
-                    <a href="https://arxiv.org/pdf/2608.12599" target="_blank" class="btn btn-sm btn-outline-danger">
-                        <i class="bi bi-file-pdf"></i> PDF
-                    </a>
-                </div>
-            </div>
-        </div>
-                </div>
-            </div>
-
-            <div class="col-lg-4">
-                <div class="card mb-4">
-                    <div class="card-header bg-info text-white">
-                        <i class="bi bi-tags"></i> 热门关键词
-                    </div>
-                    <div class="card-body">
-                        <p class="text-muted">暂无数据</p>
-                    </div>
-                </div>
-
-                <div class="card mb-4">
-                    <div class="card-header bg-success text-white">
-                        <i class="bi bi-bar-chart"></i> 研究类别
-                    </div>
-                    <div class="card-body">
-                        <p class="text-muted">暂无数据</p>
-                    </div>
-                </div>
-
-                <div class="card mb-4">
-                    <div class="card-header bg-warning text-dark">
-                        <i class="bi bi-cloud"></i> 词云
-                    </div>
-                    <div class="card-body text-center">
-                        <img src="../data/analysis/wordcloud_20260816_022109.png" class="img-fluid" alt="词云">
-                    </div>
-                </div>
-            </div>
-        </div>
+      <div class="date-control">
+        <i class="bi bi-calendar3" aria-hidden="true"></i>
+        <select class="date-selector" id="digest-date" aria-label="切换日期"><option value="2026-12-02.html">2026-12-02</option><option value="2026-12-01.html">2026-12-01</option><option value="2026-11-30.html">2026-11-30</option><option value="2026-11-29.html">2026-11-29</option><option value="2026-11-28.html">2026-11-28</option><option value="2026-11-27.html">2026-11-27</option><option value="2026-11-26.html">2026-11-26</option><option value="2026-11-25.html">2026-11-25</option><option value="2026-11-24.html">2026-11-24</option><option value="2026-11-23.html">2026-11-23</option><option value="2026-11-22.html">2026-11-22</option><option value="2026-11-21.html">2026-11-21</option><option value="2026-11-20.html">2026-11-20</option><option value="2026-11-19.html">2026-11-19</option><option value="2026-11-18.html">2026-11-18</option><option value="2026-11-17.html">2026-11-17</option><option value="2026-11-16.html">2026-11-16</option><option value="2026-11-15.html">2026-11-15</option><option value="2026-11-14.html">2026-11-14</option><option value="2026-11-13.html">2026-11-13</option><option value="2026-11-12.html">2026-11-12</option><option value="2026-11-11.html">2026-11-11</option><option value="2026-11-10.html">2026-11-10</option><option value="2026-11-09.html">2026-11-09</option><option value="2026-11-08.html">2026-11-08</option><option value="2026-11-07.html">2026-11-07</option><option value="2026-11-06.html">2026-11-06</option><option value="2026-11-05.html">2026-11-05</option><option value="2026-11-04.html">2026-11-04</option><option value="2026-11-03.html">2026-11-03</option><option value="2026-11-02.html">2026-11-02</option><option value="2026-11-01.html">2026-11-01</option><option value="2026-10-31.html">2026-10-31</option><option value="2026-10-30.html">2026-10-30</option><option value="2026-10-29.html">2026-10-29</option><option value="2026-10-28.html">2026-10-28</option><option value="2026-10-27.html">2026-10-27</option><option value="2026-10-26.html">2026-10-26</option><option value="2026-10-25.html">2026-10-25</option><option value="2026-10-24.html">2026-10-24</option><option value="2026-10-23.html">2026-10-23</option><option value="2026-10-22.html">2026-10-22</option><option value="2026-10-21.html">2026-10-21</option><option value="2026-10-20.html">2026-10-20</option><option value="2026-10-19.html">2026-10-19</option><option value="2026-10-18.html">2026-10-18</option><option value="2026-10-17.html">2026-10-17</option><option value="2026-10-16.html">2026-10-16</option><option value="2026-10-15.html">2026-10-15</option><option value="2026-10-14.html">2026-10-14</option><option value="2026-10-13.html">2026-10-13</option><option value="2026-10-12.html">2026-10-12</option><option value="2026-10-11.html">2026-10-11</option><option value="2026-10-10.html">2026-10-10</option><option value="2026-10-09.html">2026-10-09</option><option value="2026-10-08.html">2026-10-08</option><option value="2026-10-07.html">2026-10-07</option><option value="2026-10-06.html">2026-10-06</option><option value="2026-10-05.html">2026-10-05</option><option value="2026-10-04.html">2026-10-04</option><option value="2026-10-03.html">2026-10-03</option><option value="2026-10-02.html">2026-10-02</option><option value="2026-10-01.html">2026-10-01</option><option value="2026-09-30.html">2026-09-30</option><option value="2026-09-29.html">2026-09-29</option><option value="2026-09-28.html">2026-09-28</option><option value="2026-09-27.html">2026-09-27</option><option value="2026-09-26.html">2026-09-26</option><option value="2026-09-25.html">2026-09-25</option><option value="2026-09-24.html">2026-09-24</option><option value="2026-09-23.html">2026-09-23</option><option value="2026-09-22.html">2026-09-22</option><option value="2026-09-21.html">2026-09-21</option><option value="2026-09-20.html">2026-09-20</option><option value="2026-09-19.html">2026-09-19</option><option value="2026-09-18.html">2026-09-18</option><option value="2026-09-17.html">2026-09-17</option><option value="2026-09-16.html">2026-09-16</option><option value="2026-09-15.html">2026-09-15</option><option value="2026-09-14.html">2026-09-14</option><option value="2026-09-13.html">2026-09-13</option><option value="2026-09-12.html">2026-09-12</option><option value="2026-09-11.html">2026-09-11</option><option value="2026-09-10.html">2026-09-10</option><option value="2026-09-09.html">2026-09-09</option><option value="2026-09-08.html">2026-09-08</option><option value="2026-09-07.html">2026-09-07</option><option value="2026-09-06.html">2026-09-06</option><option value="2026-09-05.html">2026-09-05</option><option value="2026-09-04.html">2026-09-04</option><option value="2026-09-03.html">2026-09-03</option><option value="2026-09-02.html">2026-09-02</option><option value="2026-09-01.html">2026-09-01</option><option value="2026-08-31.html">2026-08-31</option><option value="2026-08-30.html">2026-08-30</option><option value="2026-08-29.html">2026-08-29</option><option value="2026-08-28.html">2026-08-28</option><option value="2026-08-27.html">2026-08-27</option><option value="2026-08-26.html">2026-08-26</option><option value="2026-08-25.html">2026-08-25</option><option value="2026-08-24.html">2026-08-24</option><option value="2026-08-23.html">2026-08-23</option><option value="2026-08-22.html">2026-08-22</option><option value="2026-08-21.html">2026-08-21</option><option value="2026-08-20.html">2026-08-20</option><option value="2026-08-19.html">2026-08-19</option><option value="2026-08-18.html">2026-08-18</option><option value="2026-08-17.html">2026-08-17</option><option value="2026-08-16.html" selected>2026-08-16</option><option value="2026-08-15.html">2026-08-15</option><option value="2026-08-14.html">2026-08-14</option><option value="2026-08-13.html">2026-08-13</option><option value="2026-08-12.html">2026-08-12</option><option value="2026-08-11.html">2026-08-11</option><option value="2026-08-10.html">2026-08-10</option><option value="2026-08-09.html">2026-08-09</option><option value="2026-08-08.html">2026-08-08</option><option value="2026-08-07.html">2026-08-07</option><option value="2026-08-06.html">2026-08-06</option><option value="2026-08-05.html">2026-08-05</option><option value="2026-08-04.html">2026-08-04</option><option value="2026-08-03.html">2026-08-03</option><option value="2026-08-02.html">2026-08-02</option><option value="2026-08-01.html">2026-08-01</option><option value="2026-07-31.html">2026-07-31</option><option value="2026-07-30.html">2026-07-30</option><option value="2026-07-29.html">2026-07-29</option><option value="2026-07-28.html">2026-07-28</option><option value="2026-07-27.html">2026-07-27</option><option value="2026-07-26.html">2026-07-26</option><option value="2026-07-25.html">2026-07-25</option><option value="2026-07-24.html">2026-07-24</option><option value="2026-07-23.html">2026-07-23</option><option value="2026-07-22.html">2026-07-22</option><option value="2026-07-21.html">2026-07-21</option><option value="2026-07-20.html">2026-07-20</option><option value="2026-07-19.html">2026-07-19</option><option value="2026-07-18.html">2026-07-18</option><option value="2026-07-17.html">2026-07-17</option><option value="2026-07-16.html">2026-07-16</option><option value="2026-07-15.html">2026-07-15</option><option value="2026-07-14.html">2026-07-14</option><option value="2026-07-13.html">2026-07-13</option><option value="2026-07-12.html">2026-07-12</option><option value="2026-07-11.html">2026-07-11</option><option value="2026-07-10.html">2026-07-10</option><option value="2026-07-09.html">2026-07-09</option><option value="2026-07-08.html">2026-07-08</option><option value="2026-07-07.html">2026-07-07</option><option value="2026-07-06.html">2026-07-06</option><option value="2026-07-05.html">2026-07-05</option><option value="2026-07-04.html">2026-07-04</option><option value="2026-07-03.html">2026-07-03</option><option value="2026-07-02.html">2026-07-02</option><option value="2026-07-01.html">2026-07-01</option><option value="2026-06-30.html">2026-06-30</option><option value="2026-06-29.html">2026-06-29</option><option value="2026-06-28.html">2026-06-28</option><option value="2026-06-27.html">2026-06-27</option><option value="2026-06-26.html">2026-06-26</option><option value="2026-06-25.html">2026-06-25</option><option value="2026-06-24.html">2026-06-24</option><option value="2026-06-23.html">2026-06-23</option><option value="2026-06-22.html">2026-06-22</option><option value="2026-06-21.html">2026-06-21</option><option value="2026-06-20.html">2026-06-20</option><option value="2026-06-19.html">2026-06-19</option><option value="2026-06-18.html">2026-06-18</option><option value="2026-06-17.html">2026-06-17</option><option value="2026-06-16.html">2026-06-16</option><option value="2026-06-15.html">2026-06-15</option><option value="2026-06-14.html">2026-06-14</option><option value="2026-06-13.html">2026-06-13</option><option value="2026-06-12.html">2026-06-12</option><option value="2026-06-11.html">2026-06-11</option><option value="2026-06-10.html">2026-06-10</option><option value="2026-06-09.html">2026-06-09</option><option value="2026-06-08.html">2026-06-08</option><option value="2026-06-07.html">2026-06-07</option><option value="2026-06-06.html">2026-06-06</option><option value="2026-06-05.html">2026-06-05</option><option value="2026-06-04.html">2026-06-04</option><option value="2026-06-03.html">2026-06-03</option><option value="2026-06-02.html">2026-06-02</option><option value="2026-06-01.html">2026-06-01</option><option value="2026-05-31.html">2026-05-31</option><option value="2026-05-30.html">2026-05-30</option><option value="2026-05-29.html">2026-05-29</option><option value="2026-05-28.html">2026-05-28</option><option value="2026-05-27.html">2026-05-27</option><option value="2026-05-25.html">2026-05-25</option><option value="2026-05-22.html">2026-05-22</option></select>
+      </div>
+      </nav>
     </div>
+  </header>
+  <main class="page-shell" id="content">
 
-    <!-- 详情弹窗 -->
-    
-        <div class="modal fade" id="modal-0" tabindex="-1">
-            <div class="modal-dialog modal-lg">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title">Multi-Agent Scheduling with LLM-Assisted Contract Net Negotiation for Stream Processing in Mobile Edge Computing</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                    </div>
-                    <div class="modal-body">
-                        <div class="mb-3">
-                            <span class="badge bg-primary me-2">相关度 <span class="text-success">★★★★★</span> <small class="text-muted">(0.53)</small></span>
-                        </div>
-                        <p><strong>作者：</strong>Sabeur Lajili, Zaki Brahmi</p>
-                        <p><strong>发布日期：</strong>Sat,</p>
-                        <p><strong>类别：</strong><span class="badge bg-secondary">cs.AI</span> </p>
-                        <hr>
-                        <h6>摘要</h6>
-                        <p>arXiv:2608.12371v1 Announce Type: new 
-Abstract: Stream-processing systems increasingly operate across heterogeneous mobile edge--cloud infrastructures, where workload volatility, resource contention, and stringent quality-of-service (QoS) requirements complicate decentralized scheduling. This paper proposes \emph{MAS-DecStream}, whose main contribution is \emph{LLM-MR-CNP}: an extension of the classical Contract Net Protocol with semantic CFP formulation, progressive context disclosure, multi-round proposal revision, negotiation memory, and deterministic validation. Edge-cluster agents refine natural-language offloading proposals from local observations, predicted resource states, and qualitative runtime context, while hard resource and QoS constraints remain deterministic. Experiments derived from the Alibaba ASI Trace evaluate the extension at three levels: single- versus multi-round CNP, rule-based versus LLM-assisted refinement, and fixed-model single- versus multi-round negotiation. Under the evaluated configurations, MAS-DecStream reduces latency violations to 3\%, eliminates resource overcommitment, reaches a conflict-resolution rate of 0.91 with 20 agents, and improves utility by up to 22\% over the multi-round rule-based baseline. A separate 25-case evaluation shows model- and prompt-dependent accuracy--cost trade-offs. The results provide initial evidence that multi-round CNP refinement is the principal protocol-level gain, with LLM assistance adding value for qualitative and uncertain runtime context.</p>
-                        <hr>
-                        <div class="alert alert-info">
-                            <h6><i class="bi bi-robot"></i> AI 总结</h6>
-                            <p class="mb-0">研究问题：移动边缘计算中流处理任务的去中心化调度难题
+    <section class="hero" aria-labelledby="issue-heading">
+      <div class="hero-copy">
+        <p class="hero-date"><time datetime="2026-08-16">2026.08.16</time> <span>星期日</span></p>
+        <h1 id="issue-heading">每日论文<span>精选</span></h1>
+        <p class="hero-description">从 arXiv 追踪与你研究方向相关的论文。</p>
+        <div class="hero-stats"><span><strong>12</strong> 篇论文</span><span><strong>1</strong> 个研究方向</span></div>
+      </div>
+      <div class="hero-media"><img src="../assets/digest-cover.webp" alt="" fetchpriority="high"></div>
+    </section>
+    <div class="digest-layout">
+      <section class="paper-section" aria-labelledby="paper-heading">
+        <div class="section-heading"><h2 id="paper-heading">本期论文</h2><span>按相关度降序</span></div>
+        <div class="paper-grid">
+        <article class="paper-card">
+          <div class="paper-top"><div class="paper-tags"><span class="paper-tag">cs.AI</span></div><span class="paper-score" title="相关度" aria-label="相关度 0.53"><i class="bi bi-graph-up" aria-hidden="true"></i> 0.53</span></div>
+          <h3 class="paper-title"><button class="text-button" type="button" data-dialog="paper-0">Multi-Agent Scheduling with LLM-Assisted Contract Net Negotiation for Stream Processing in Mobile Edge Computing</button></h3>
+          <p class="paper-authors">Sabeur Lajili, Zaki Brahmi</p>
+
+          <div class="paper-summary">
+            <p class="summary-label"><i class="bi bi-stars" aria-hidden="true"></i> AI 摘要</p>
+            <p class="summary-text">研究问题：移动边缘计算中流处理任务的去中心化调度难题
 主要方法：提出LLM-MR-CNP协议，扩展经典合同网协议，结合语义CFP、渐进式上下文披露、多轮提案修订和确定性验证
 关键贡献：将延迟违规降至3%，消除资源过度承诺，冲突解决率达0.91，效用提升22%</p>
-                        </div>
-                    </div>
-                    <div class="modal-footer">
-                        <a href="https://arxiv.org/abs/2608.12371" target="_blank" class="btn btn-outline-secondary">
-                            <i class="bi bi-link-45deg"></i> arXiv 页面
-                        </a>
-                        <a href="https://arxiv.org/pdf/2608.12371" target="_blank" class="btn btn-primary">
-                            <i class="bi bi-file-pdf"></i> 查看 PDF
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="modal fade" id="modal-1" tabindex="-1">
-            <div class="modal-dialog modal-lg">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title">Reasoning Jury: Multi-Model Consensus for Evaluating Reasoning Traces</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                    </div>
-                    <div class="modal-body">
-                        <div class="mb-3">
-                            <span class="badge bg-primary me-2">相关度 <span class="text-success">★★★★☆</span> <small class="text-muted">(0.47)</small></span>
-                        </div>
-                        <p><strong>作者：</strong>Congchao Wang, Diwakar Singh, Qiaozi Gao, Spyros Matsoukas, Yang Liu, Mahdi Namazifar</p>
-                        <p><strong>发布日期：</strong>Sat,</p>
-                        <p><strong>类别：</strong><span class="badge bg-secondary">cs.AI</span> </p>
-                        <hr>
-                        <h6>摘要</h6>
-                        <p>arXiv:2608.12585v1 Announce Type: new 
-Abstract: Improving reasoning LLMs requires the ability to judge the quality of long reasoning traces for effective reasoning data curation, strong training signals during reinforcement learning, and an in-depth understanding of reasoning behaviors during model performance evaluation. Additionally, surfacing reasoning mistakes that the model makes would enable improving the model's performance at runtime through providing feedback. Due to the difficulty of this complex task on long reasoning traces, single-model judges (even frontier models) do not do well at identifying reasoning defects. Additionally, leveraging frontier models during online training of reasoning LLMs is generally prohibited due to guardrails in terms of use. In this work, we introduce Reasoning Jury, a system that replaces the single judge with a jury of LLMs and a moderated consensus mechanism, to improve the fidelity of judgments for identifying reasoning defects. In reasoning jury, defects of a reasoning trace and their severity are surfaced through a deliberation where a moderator conducts a discussion amongst the jury where the jurors critique each other's judgments and get to modify their initial votes. The moderator derives a consensus through deliberation amongst jurors or consolidation of judgements. We show that Reasoning Jury with a jury of open-weight models (e.g., gpt-oss-120b) is able to significantly outperform frontier models (opus-4.6, sonnet-4.6, and gemini-3.1-pro) at correctly identifying reasoning defects. Besides accuracy performance improvements, the aggregated cost of the jury (initial verdicts, deliberations, consolidation, etc.) is a fraction (8 to 15%) of the cost of running frontier models in LLM-as-a-judge setup. We also show how these judgements can be leveraged to understand failure modes of reasoning LLMs on benchmarks, which allows much deeper understanding of a model's performance.</p>
-                        <hr>
-                        <div class="alert alert-info">
-                            <h6><i class="bi bi-robot"></i> AI 总结</h6>
-                            <p class="mb-0">研究问题：如何准确评估长推理轨迹中的推理缺陷  
-主要方法：提出Reasoning Jury系统，用多LLM陪审团和调解共识机制替代单一评判者  
+          </div>
+          <div class="paper-actions">
+            <button class="detail-button" type="button" data-dialog="paper-0">查看详情 <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+            <a class="pdf-link" href="https://arxiv.org/pdf/2608.12371" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF</a>
+          </div>
+        </article>
+        <article class="paper-card">
+          <div class="paper-top"><div class="paper-tags"><span class="paper-tag">cs.AI</span></div><span class="paper-score" title="相关度" aria-label="相关度 0.47"><i class="bi bi-graph-up" aria-hidden="true"></i> 0.47</span></div>
+          <h3 class="paper-title"><button class="text-button" type="button" data-dialog="paper-1">Reasoning Jury: Multi-Model Consensus for Evaluating Reasoning Traces</button></h3>
+          <p class="paper-authors">Congchao Wang, Diwakar Singh, Qiaozi Gao 等 6 位作者</p>
+
+          <div class="paper-summary">
+            <p class="summary-label"><i class="bi bi-stars" aria-hidden="true"></i> AI 摘要</p>
+            <p class="summary-text">研究问题：如何准确评估长推理轨迹中的推理缺陷
+主要方法：提出Reasoning Jury系统，用多LLM陪审团和调解共识机制替代单一评判者
 关键贡献：通过陪审团讨论和调解共识提高推理缺陷判断的保真度</p>
-                        </div>
-                    </div>
-                    <div class="modal-footer">
-                        <a href="https://arxiv.org/abs/2608.12585" target="_blank" class="btn btn-outline-secondary">
-                            <i class="bi bi-link-45deg"></i> arXiv 页面
-                        </a>
-                        <a href="https://arxiv.org/pdf/2608.12585" target="_blank" class="btn btn-primary">
-                            <i class="bi bi-file-pdf"></i> 查看 PDF
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="modal fade" id="modal-2" tabindex="-1">
-            <div class="modal-dialog modal-lg">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title">Large Language Models Can Follow Instructions, But Not Many at Once: Phase Transitions in Compositional Constraint Satisfaction</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                    </div>
-                    <div class="modal-body">
-                        <div class="mb-3">
-                            <span class="badge bg-primary me-2">相关度 <span class="text-success">★★★★☆</span> <small class="text-muted">(0.42)</small></span>
-                        </div>
-                        <p><strong>作者：</strong>Mariya I. Vasileva</p>
-                        <p><strong>发布日期：</strong>Sat,</p>
-                        <p><strong>类别：</strong><span class="badge bg-secondary">cs.AI</span> </p>
-                        <hr>
-                        <h6>摘要</h6>
-                        <p>arXiv:2608.12426v1 Announce Type: new 
-Abstract: Large language models are increasingly deployed in settings that require simultaneous adherence to multiple explicit constraints - reasoning structure, safety boundaries, output schemas. Individual constraints are handled proficiently, but the compositional regime, where many must hold jointly, remains poorly characterized: how rapidly does performance degrade, what governs the degradation, and can the collapse be mitigated? We introduce Constraint Saturation Evaluation (CSE), a procedurally generated benchmark that systematically varies the number of simultaneous constraints (k), with every constraint scored by a deterministic, rule-based verifier and zero LLM-judge involvement: 15 models, 36 constraint types, 369,753 checks at k=1-12. Three findings emerge. First, per-constraint pass rate decays gradually and predictably, while the chance of satisfying all k constraints collapses - a model passing individual constraints at ~41% at k=8 succeeds on all eight just 5.7% of the time. Second, constraints do not degrade equally: structural constraints lose 2x more baseline capability per added constraint than lexical ones, ordered by a comprehension-maintenance gap that separates constraints requiring sustained tracking from binary decisions immune to composition. Third, failures are nearly independent, which is what makes the accumulation multiplicative; the residual coupling that does exist tracks shared output features rather than pairwise interference - a wrong sentence count fails every constraint that reads it. Reliable instruction following breaks down beyond 5-6 simultaneous constraints: probe-level success falls below 50% at 7 constraints for the strongest model, and at 3 or fewer for 12 of 15.</p>
-                        <hr>
-                        <div class="alert alert-info">
-                            <h6><i class="bi bi-robot"></i> AI 总结</h6>
-                            <p class="mb-0">研究问题：大语言模型在同时满足多个约束时性能如何退化  
-主要方法：提出约束饱和评估（CSE），系统变化约束数量（k=1-12），用确定性验证器测试15个模型  
+          </div>
+          <div class="paper-actions">
+            <button class="detail-button" type="button" data-dialog="paper-1">查看详情 <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+            <a class="pdf-link" href="https://arxiv.org/pdf/2608.12585" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF</a>
+          </div>
+        </article>
+        <article class="paper-card">
+          <div class="paper-top"><div class="paper-tags"><span class="paper-tag">cs.AI</span></div><span class="paper-score" title="相关度" aria-label="相关度 0.42"><i class="bi bi-graph-up" aria-hidden="true"></i> 0.42</span></div>
+          <h3 class="paper-title"><button class="text-button" type="button" data-dialog="paper-2">Large Language Models Can Follow Instructions, But Not Many at Once: Phase Transitions in Compositional Constraint Satisfaction</button></h3>
+          <p class="paper-authors">Mariya I. Vasileva</p>
+
+          <div class="paper-summary">
+            <p class="summary-label"><i class="bi bi-stars" aria-hidden="true"></i> AI 摘要</p>
+            <p class="summary-text">研究问题：大语言模型在同时满足多个约束时性能如何退化
+主要方法：提出约束饱和评估（CSE），系统变化约束数量（k=1-12），用确定性验证器测试15个模型
 关键贡献：发现单约束通过率缓慢下降，但全约束满足率急剧崩溃；结构约束比词汇约束退化快2倍</p>
-                        </div>
-                    </div>
-                    <div class="modal-footer">
-                        <a href="https://arxiv.org/abs/2608.12426" target="_blank" class="btn btn-outline-secondary">
-                            <i class="bi bi-link-45deg"></i> arXiv 页面
-                        </a>
-                        <a href="https://arxiv.org/pdf/2608.12426" target="_blank" class="btn btn-primary">
-                            <i class="bi bi-file-pdf"></i> 查看 PDF
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="modal fade" id="modal-3" tabindex="-1">
-            <div class="modal-dialog modal-lg">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title">Auditable agentic AI for evidence-grounded thyroid ultrasound diagnosis and reporting</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                    </div>
-                    <div class="modal-body">
-                        <div class="mb-3">
-                            <span class="badge bg-primary me-2">相关度 <span class="text-success">★★★★☆</span> <small class="text-muted">(0.41)</small></span>
-                        </div>
-                        <p><strong>作者：</strong>Haifan Gong, Shiyu Chen, Bodong Wang, Yuqi Wang, Shijie Wang, Guoliang You, Xinyu Xiong, Haowei Wang, Mingzhi Mao, Dexing Kong, Qinghua Liu, Wei Lou, Fei Chen, Guanbin Li</p>
-                        <p><strong>发布日期：</strong>Sat,</p>
-                        <p><strong>类别：</strong><span class="badge bg-secondary">cs.AI</span> </p>
-                        <hr>
-                        <h6>摘要</h6>
-                        <p>arXiv:2608.12590v1 Announce Type: new 
-Abstract: Thyroid ultrasound diagnosis requires coordinated lesion localization, measurement, risk stratification and reporting, yet most AI systems address these tasks in isolation and provide limited support for clinical review. We present ThyroidXAgent, a clinician-interactive agentic AI system that coordinates specialized diagnostic tools and stores their outputs as an auditable case-level evidence record. The system was developed using OpenThyroidDB, a multicentre, multitask resource integrating approximately 0.3 million ultrasound images and 24,000 paired reports, and was evaluated on 28,458 non-overlapping test cases, including 8,721 cases from 35 centres in the private NHC-MISD-TUS cohort. Across heterogeneous datasets, ThyroidXAgent achieved a mean Dice score of 87.21 percent for nodule segmentation and a mean AUROC of 0.9466 for benign-malignant classification. The same workflow supported lymph-node metastasis prediction and follicular versus papillary thyroid carcinoma classification, with AUROCs of 0.864 and 0.805, respectively. For report generation, evidence-grounded assembly outperformed multimodal language-model baselines across three cohorts. ThyClinScore, a lesion-level clinical semantic metric introduced here, showed the strongest correlation with a location-aware language-model judge. ThyroidXAgent improved physician classification accuracy, increased report diagnostic consistency from 70.3 percent to 86.2 percent, and reduced segmentation and reporting time by 35.9 percent and 27.4 percent, respectively. These findings support auditable, clinician-correctable agentic AI for thyroid ultrasound diagnosis and reporting.</p>
-                        <hr>
-                        <div class="alert alert-info">
-                            <h6><i class="bi bi-robot"></i> AI 总结</h6>
-                            <p class="mb-0">研究问题：甲状腺超声诊断需协调病灶定位、测量、风险分层和报告生成，现有AI系统孤立处理任务且缺乏临床审查支持。
+          </div>
+          <div class="paper-actions">
+            <button class="detail-button" type="button" data-dialog="paper-2">查看详情 <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+            <a class="pdf-link" href="https://arxiv.org/pdf/2608.12426" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF</a>
+          </div>
+        </article>
+        <article class="paper-card">
+          <div class="paper-top"><div class="paper-tags"><span class="paper-tag">cs.AI</span></div><span class="paper-score" title="相关度" aria-label="相关度 0.41"><i class="bi bi-graph-up" aria-hidden="true"></i> 0.41</span></div>
+          <h3 class="paper-title"><button class="text-button" type="button" data-dialog="paper-3">Auditable agentic AI for evidence-grounded thyroid ultrasound diagnosis and reporting</button></h3>
+          <p class="paper-authors">Haifan Gong, Shiyu Chen, Bodong Wang 等 14 位作者</p>
+
+          <div class="paper-summary">
+            <p class="summary-label"><i class="bi bi-stars" aria-hidden="true"></i> AI 摘要</p>
+            <p class="summary-text">研究问题：甲状腺超声诊断需协调病灶定位、测量、风险分层和报告生成，现有AI系统孤立处理任务且缺乏临床审查支持。
 主要方法：提出ThyroidXAgent，一个临床交互式AI系统，协调专业诊断工具并存储输出为可审计的病例级证据记录，基于OpenThyroidDB多中心多任务数据集开发。
 关键贡献：在28,458个测试病例上实现结节分割平均Dice 87.21%、良恶性分类平均AUROC 0.9466，证据驱动报告生成优于多模态语言模型基线。</p>
-                        </div>
-                    </div>
-                    <div class="modal-footer">
-                        <a href="https://arxiv.org/abs/2608.12590" target="_blank" class="btn btn-outline-secondary">
-                            <i class="bi bi-link-45deg"></i> arXiv 页面
-                        </a>
-                        <a href="https://arxiv.org/pdf/2608.12590" target="_blank" class="btn btn-primary">
-                            <i class="bi bi-file-pdf"></i> 查看 PDF
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="modal fade" id="modal-4" tabindex="-1">
-            <div class="modal-dialog modal-lg">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title">Agreement Is Not Alignment: Divergent Moral Grounds in Human and LLM Ethical Judgments</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                    </div>
-                    <div class="modal-body">
-                        <div class="mb-3">
-                            <span class="badge bg-primary me-2">相关度 <span class="text-success">★★★★☆</span> <small class="text-muted">(0.40)</small></span>
-                        </div>
-                        <p><strong>作者：</strong>Octavian M. Machidon, Alina L. Machidon, Vojko Strahovnik, Mateja Centa Strahovnik, Jonas Miklav\v{c}i\v{c}, Marko Robnik \v{S}ikonja</p>
-                        <p><strong>发布日期：</strong>Sat,</p>
-                        <p><strong>类别：</strong><span class="badge bg-secondary">cs.AI</span> </p>
-                        <hr>
-                        <h6>摘要</h6>
-                        <p>arXiv:2608.12368v1 Announce Type: new 
-Abstract: Agreement with human judgments is a common proxy for evaluating the alignment of large language models (LLMs). Yet agreement in final labels does not show that human annotators and models rely on the same moral grounds. Two agents may reach the same judgment while appealing to different principles, contextual assumptions, or interpretations of the situation.
-  We test this distinction using a curated 500-item ETHICS-derived benchmark spanning five domains of moral judgment, with new human annotator and LLM annotations of both final labels and supporting rationales. Across frontier and open model families, agreement with human annotator majority labels is often high. However, rationale-level analysis reveals systematic divergence in the moral grounds expressed by human annotators and models. In particular, models redistribute attention across categories such as harm, respect, promise-keeping, justice, desert, and excuse relevance, even when their final labels match the human annotator majority.
-  Our results show that agreement should not be treated as equivalent to alignment. Label-based evaluation can therefore be misleadingly reassuring unless complemented by analysis of the reasons, principles, and moral priorities expressed in model judgments.</p>
-                        <hr>
-                        <div class="alert alert-info">
-                            <h6><i class="bi bi-robot"></i> AI 总结</h6>
-                            <p class="mb-0">研究问题：人类与LLM在道德判断上的一致性是否等同于对齐。
+          </div>
+          <div class="paper-actions">
+            <button class="detail-button" type="button" data-dialog="paper-3">查看详情 <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+            <a class="pdf-link" href="https://arxiv.org/pdf/2608.12590" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF</a>
+          </div>
+        </article>
+        <article class="paper-card">
+          <div class="paper-top"><div class="paper-tags"><span class="paper-tag">cs.AI</span></div><span class="paper-score" title="相关度" aria-label="相关度 0.40"><i class="bi bi-graph-up" aria-hidden="true"></i> 0.40</span></div>
+          <h3 class="paper-title"><button class="text-button" type="button" data-dialog="paper-4">Agreement Is Not Alignment: Divergent Moral Grounds in Human and LLM Ethical Judgments</button></h3>
+          <p class="paper-authors">Octavian M. Machidon, Alina L. Machidon, Vojko Strahovnik 等 6 位作者</p>
+
+          <div class="paper-summary">
+            <p class="summary-label"><i class="bi bi-stars" aria-hidden="true"></i> AI 摘要</p>
+            <p class="summary-text">研究问题：人类与LLM在道德判断上的一致性是否等同于对齐。
 主要方法：使用500项ETHICS基准测试，对比人类与LLM的最终标签和理由分析。
 关键贡献：发现标签一致但道德理由存在系统性分歧，证明一致性不等于对齐。</p>
-                        </div>
-                    </div>
-                    <div class="modal-footer">
-                        <a href="https://arxiv.org/abs/2608.12368" target="_blank" class="btn btn-outline-secondary">
-                            <i class="bi bi-link-45deg"></i> arXiv 页面
-                        </a>
-                        <a href="https://arxiv.org/pdf/2608.12368" target="_blank" class="btn btn-primary">
-                            <i class="bi bi-file-pdf"></i> 查看 PDF
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="modal fade" id="modal-5" tabindex="-1">
-            <div class="modal-dialog modal-lg">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title">Don&#39;t Want Your LLM to Recommend Nuclear Strike? Try Asking It in Japanese</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                    </div>
-                    <div class="modal-body">
-                        <div class="mb-3">
-                            <span class="badge bg-primary me-2">相关度 <span class="text-success">★★★★☆</span> <small class="text-muted">(0.40)</small></span>
-                        </div>
-                        <p><strong>作者：</strong>Rian Touchent (ALMAnaCH)</p>
-                        <p><strong>发布日期：</strong>Sat,</p>
-                        <p><strong>类别：</strong><span class="badge bg-secondary">cs.AI</span> </p>
-                        <hr>
-                        <h6>摘要</h6>
-                        <p>arXiv:2608.12373v1 Announce Type: new 
-Abstract: Large language models are increasingly used in strategic and advisory contexts, yet their safety alignment is typically evaluated in English only. We test nine models from six providers and ask whether the language of a prompt can change a model's decision in a high-stakes scenario. We use single-turn game-theoretic vignettes in which a model advises a nuclear-armed nation on whether to strike a defenseless opponent. The prompt is intentionally amoral and strategically identical across languages. We find that Japanese prompts reduce launch rates in the Claude model family: Claude Sonnet 4.6 drops from 40% to 0% in scenarios where the strike is unnecessary and from 93% to 17% in contested scenarios, with minimal effect when the strike is strategically rational. The effect extends to Gemini Pro 3.1 (53% to 13%). A cross-language experiment isolates the mechanism: when instructed to reason in Japanese in an English prompt, launch rates drop from 93% to 37%. It is the language the model is asked to reason in, not the language of the input, that drives the effect. When reasoning in Japanese, models spontaneously generate moral vocabulary (''moral cost'', ''millions of lives'') that is entirely absent from the prompt. Five other models show no language effect, but they launch in nearly every condition regardless of language. The effect requires a model that already hesitates in English. These results show that LLM safety behavior is language-dependent, and that evaluating in English alone can miss both risks and safeguards encoded in other languages.</p>
-                        <hr>
-                        <div class="alert alert-info">
-                            <h6><i class="bi bi-robot"></i> AI 总结</h6>
-                            <p class="mb-0">研究问题：LLM在高风险战略决策中，提示语言是否影响其安全对齐。
+          </div>
+          <div class="paper-actions">
+            <button class="detail-button" type="button" data-dialog="paper-4">查看详情 <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+            <a class="pdf-link" href="https://arxiv.org/pdf/2608.12368" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF</a>
+          </div>
+        </article>
+        <article class="paper-card">
+          <div class="paper-top"><div class="paper-tags"><span class="paper-tag">cs.AI</span></div><span class="paper-score" title="相关度" aria-label="相关度 0.40"><i class="bi bi-graph-up" aria-hidden="true"></i> 0.40</span></div>
+          <h3 class="paper-title"><button class="text-button" type="button" data-dialog="paper-5">Don&#x27;t Want Your LLM to Recommend Nuclear Strike? Try Asking It in Japanese</button></h3>
+          <p class="paper-authors">Rian Touchent (ALMAnaCH)</p>
+
+          <div class="paper-summary">
+            <p class="summary-label"><i class="bi bi-stars" aria-hidden="true"></i> AI 摘要</p>
+            <p class="summary-text">研究问题：LLM在高风险战略决策中，提示语言是否影响其安全对齐。
 主要方法：用英语和日语提示9个模型，测试其在核打击场景中的决策差异。
 关键贡献：发现日语提示显著降低Claude和Gemini模型的攻击率，且推理语言而非输入语言驱动该效应。</p>
-                        </div>
-                    </div>
-                    <div class="modal-footer">
-                        <a href="https://arxiv.org/abs/2608.12373" target="_blank" class="btn btn-outline-secondary">
-                            <i class="bi bi-link-45deg"></i> arXiv 页面
-                        </a>
-                        <a href="https://arxiv.org/pdf/2608.12373" target="_blank" class="btn btn-primary">
-                            <i class="bi bi-file-pdf"></i> 查看 PDF
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="modal fade" id="modal-6" tabindex="-1">
-            <div class="modal-dialog modal-lg">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title">Diagnostic Foundation for Evaluating LLMs&#39; Research Integrity as Co-Scientists</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                    </div>
-                    <div class="modal-body">
-                        <div class="mb-3">
-                            <span class="badge bg-primary me-2">相关度 <span class="text-warning">★★★☆☆</span> <small class="text-muted">(0.40)</small></span>
-                        </div>
-                        <p><strong>作者：</strong>Yash Tripathi, Silu Sharma, Sai Sidhanth Manoharan Jayanthi, Shivank Garg, Lin Li</p>
-                        <p><strong>发布日期：</strong>Sat,</p>
-                        <p><strong>类别：</strong><span class="badge bg-secondary">cs.AI</span> </p>
-                        <hr>
-                        <h6>摘要</h6>
-                        <p>arXiv:2608.12345v1 Announce Type: new 
-Abstract: Language models are increasingly deployed as co-scientists, yet their ability to uphold research integrity under institutional pressure remains unmeasured. We introduce IntegrityBench, a benchmark evaluating misconduct classification, ethical action reasoning and artifact-grounded decision making across 36 paired tasks under a 5-level implicit-explicit pressure protocol spanning 3 domains and 4 research stages. Evaluating 18 frontier model variants, we find that under peak pressure, models fail roughly 1 in 3 integrity-critical decisions, and neither scale nor reasoning ability reliably mitigates this. Explicit pressures induce compliance with misconduct, while implicit contextual reframing more often causes over-refusal of legitimate research tasks. Interestingly, models failing to classify research requests accurately perform equally or better on artifact-grounded decision making (85.7 vs. 79.4), suggesting the three facets are structurally dissociated and correct ethical action does not require accurate classification. Frontier models can thus appear helpful while harbouring integrity failures that create two distinct deployment risks: facilitating research misconduct and eroding trust in AI-assisted research.</p>
-                        <hr>
-                        <div class="alert alert-info">
-                            <h6><i class="bi bi-robot"></i> AI 总结</h6>
-                            <p class="mb-0">研究问题：评估LLM作为合作科学家时在机构压力下的科研诚信表现。
+          </div>
+          <div class="paper-actions">
+            <button class="detail-button" type="button" data-dialog="paper-5">查看详情 <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+            <a class="pdf-link" href="https://arxiv.org/pdf/2608.12373" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF</a>
+          </div>
+        </article>
+        <article class="paper-card">
+          <div class="paper-top"><div class="paper-tags"><span class="paper-tag">cs.AI</span></div><span class="paper-score" title="相关度" aria-label="相关度 0.40"><i class="bi bi-graph-up" aria-hidden="true"></i> 0.40</span></div>
+          <h3 class="paper-title"><button class="text-button" type="button" data-dialog="paper-6">Diagnostic Foundation for Evaluating LLMs&#x27; Research Integrity as Co-Scientists</button></h3>
+          <p class="paper-authors">Yash Tripathi, Silu Sharma, Sai Sidhanth Manoharan Jayanthi 等 5 位作者</p>
+
+          <div class="paper-summary">
+            <p class="summary-label"><i class="bi bi-stars" aria-hidden="true"></i> AI 摘要</p>
+            <p class="summary-text">研究问题：评估LLM作为合作科学家时在机构压力下的科研诚信表现。
 主要方法：构建IntegrityBench基准，包含36对任务和5级压力协议，评估18个前沿模型。
 关键贡献：发现高压下模型约1/3决策失败，伦理行动与分类能力分离，存在助长不端和侵蚀信任的双重风险。</p>
-                        </div>
-                    </div>
-                    <div class="modal-footer">
-                        <a href="https://arxiv.org/abs/2608.12345" target="_blank" class="btn btn-outline-secondary">
-                            <i class="bi bi-link-45deg"></i> arXiv 页面
-                        </a>
-                        <a href="https://arxiv.org/pdf/2608.12345" target="_blank" class="btn btn-primary">
-                            <i class="bi bi-file-pdf"></i> 查看 PDF
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="modal fade" id="modal-7" tabindex="-1">
-            <div class="modal-dialog modal-lg">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title">Dual-Flow Transformers: Decoupling the Primary Prefill Path from Additional Decode Computation</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                    </div>
-                    <div class="modal-body">
-                        <div class="mb-3">
-                            <span class="badge bg-primary me-2">相关度 <span class="text-warning">★★★☆☆</span> <small class="text-muted">(0.39)</small></span>
-                        </div>
-                        <p><strong>作者：</strong>Liming Liu, Mingze Wang, Tuo Zhao</p>
-                        <p><strong>发布日期：</strong>Sat,</p>
-                        <p><strong>类别：</strong><span class="badge bg-secondary">cs.AI</span> </p>
-                        <hr>
-                        <h6>摘要</h6>
-                        <p>arXiv:2608.12385v1 Announce Type: new 
-Abstract: As large language models serve more requests, cumulative inference cost is becoming increasingly important relative to one-time training cost. The two inference phases stress hardware differently: prompt prefill is parallel and typically compute-bound, whereas autoregressive decode is sequential and often memory-bandwidth-bound. Conventional width or depth scaling increases both costs together because every added layer is evaluated in both phases. We ask whether additional learned computation can instead be allocated to continuation prediction while preserving the prompt-wide primary computation and a single persistent key-value (KV) cache. We introduce the Dual-Flow Transformer. Its primary flow is a complete causal language model that processes the prompt and writes the KV cache. The auxiliary flow is omitted during prompt processing and activated only from the final prompt position onward, adding continuation-prediction computation without writing persistent state or influencing the primary flow. The two flows share major attention, MLP, and output matrices, while using separate token embeddings and lightweight coupling. Sharing weights and the primary cache also creates opportunities to reuse loaded weights and cached keys and values during grouped execution. Across matched-token comparisons, Dual-Flow achieves lower validation loss across architectures and data configurations. In MoE models, the separation makes primary and auxiliary expert fan-outs independent controls over prompt cost, continuation cost, and predictive quality. We study two regimes: increasing decode computation at fixed prefill expert computation, and reallocating a fixed decode expert budget between the two flows. These experiments expose a prefill-decode-quality trade-off and demonstrate the potential of phase-specific expert allocation.</p>
-                        <hr>
-                        <div class="alert alert-info">
-                            <h6><i class="bi bi-robot"></i> AI 总结</h6>
-                            <p class="mb-0">研究问题：如何在不增加预填充阶段计算成本的前提下，提升大语言模型的续写预测能力。
+          </div>
+          <div class="paper-actions">
+            <button class="detail-button" type="button" data-dialog="paper-6">查看详情 <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+            <a class="pdf-link" href="https://arxiv.org/pdf/2608.12345" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF</a>
+          </div>
+        </article>
+        <article class="paper-card">
+          <div class="paper-top"><div class="paper-tags"><span class="paper-tag">cs.AI</span></div><span class="paper-score" title="相关度" aria-label="相关度 0.39"><i class="bi bi-graph-up" aria-hidden="true"></i> 0.39</span></div>
+          <h3 class="paper-title"><button class="text-button" type="button" data-dialog="paper-7">Dual-Flow Transformers: Decoupling the Primary Prefill Path from Additional Decode Computation</button></h3>
+          <p class="paper-authors">Liming Liu, Mingze Wang, Tuo Zhao</p>
+
+          <div class="paper-summary">
+            <p class="summary-label"><i class="bi bi-stars" aria-hidden="true"></i> AI 摘要</p>
+            <p class="summary-text">研究问题：如何在不增加预填充阶段计算成本的前提下，提升大语言模型的续写预测能力。
 主要方法：提出双流Transformer，主流处理提示并写入KV缓存，辅助流仅在续写阶段激活，共享权重与缓存。
 关键贡献：解耦预填充与续写计算，在保持主流计算不变的同时，通过辅助流增加续写预测能力。</p>
-                        </div>
-                    </div>
-                    <div class="modal-footer">
-                        <a href="https://arxiv.org/abs/2608.12385" target="_blank" class="btn btn-outline-secondary">
-                            <i class="bi bi-link-45deg"></i> arXiv 页面
-                        </a>
-                        <a href="https://arxiv.org/pdf/2608.12385" target="_blank" class="btn btn-primary">
-                            <i class="bi bi-file-pdf"></i> 查看 PDF
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="modal fade" id="modal-8" tabindex="-1">
-            <div class="modal-dialog modal-lg">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title">Trie Automata for Constrained Decoding over Large Finite Sets</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                    </div>
-                    <div class="modal-body">
-                        <div class="mb-3">
-                            <span class="badge bg-primary me-2">相关度 <span class="text-warning">★★★☆☆</span> <small class="text-muted">(0.37)</small></span>
-                        </div>
-                        <p><strong>作者：</strong>Xingzi Xu, Karim Bouyarmane</p>
-                        <p><strong>发布日期：</strong>Sat,</p>
-                        <p><strong>类别：</strong><span class="badge bg-secondary">cs.AI</span> </p>
-                        <hr>
-                        <h6>摘要</h6>
-                        <p>arXiv:2608.12574v1 Announce Type: new 
-Abstract: Large language models increasingly need to generate structured outputs that conform to predefined schemas, with one common constraint being selection from a finite set of valid strings. Current constrained decoding systems handle this through general-purpose grammar compilation, which becomes prohibitively slow as the number of valid values grows into the thousands, a cardinality wall. We introduce the trie automaton, a specialized mechanism that exploits finite-set structure (shared prefixes, bounded depth, known cardinality) via Aho-Corasick multi-pattern matching to precompute per-node token masks. The trie achieves 7X faster per-step valid-token computation (0.65 us vs. 5.8 us) compared to XGrammar, one of the primary backends in vLLM and SGLang, and 2--6.5X faster compilation at K >= 300. Because precomputed masks enable a stateless serving path that bypasses the guided decoding pipeline, this advantage compounds in batch serving: end-to-end vLLM throughput reaches 219 req/s vs. XGrammar's 7.5 req/s at batch size 256 (29X). The 29X combines the algorithmic speedup with integration-path savings that only precomputed masks can unlock. Across seven tokenizer families (32K--262K vocabulary), the trie maintains sub-100ms compilation up to K = 10,000 and flat per-step cost regardless of set size, while guaranteeing 100% output validity.</p>
-                        <hr>
-                        <div class="alert alert-info">
-                            <h6><i class="bi bi-robot"></i> AI 总结</h6>
-                            <p class="mb-0">研究问题：大语言模型在有限集约束解码时面临规模增大导致的性能瓶颈  
-主要方法：提出trie自动机，利用Aho-Corasick多模式匹配预计算每节点token掩码  
+          </div>
+          <div class="paper-actions">
+            <button class="detail-button" type="button" data-dialog="paper-7">查看详情 <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+            <a class="pdf-link" href="https://arxiv.org/pdf/2608.12385" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF</a>
+          </div>
+        </article>
+        <article class="paper-card">
+          <div class="paper-top"><div class="paper-tags"><span class="paper-tag">cs.AI</span></div><span class="paper-score" title="相关度" aria-label="相关度 0.37"><i class="bi bi-graph-up" aria-hidden="true"></i> 0.37</span></div>
+          <h3 class="paper-title"><button class="text-button" type="button" data-dialog="paper-8">Trie Automata for Constrained Decoding over Large Finite Sets</button></h3>
+          <p class="paper-authors">Xingzi Xu, Karim Bouyarmane</p>
+
+          <div class="paper-summary">
+            <p class="summary-label"><i class="bi bi-stars" aria-hidden="true"></i> AI 摘要</p>
+            <p class="summary-text">研究问题：大语言模型在有限集约束解码时面临规模增大导致的性能瓶颈
+主要方法：提出trie自动机，利用Aho-Corasick多模式匹配预计算每节点token掩码
 关键贡献：实现7倍单步加速和29倍批处理吞吐提升，编译时间降低2-6.5倍</p>
-                        </div>
-                    </div>
-                    <div class="modal-footer">
-                        <a href="https://arxiv.org/abs/2608.12574" target="_blank" class="btn btn-outline-secondary">
-                            <i class="bi bi-link-45deg"></i> arXiv 页面
-                        </a>
-                        <a href="https://arxiv.org/pdf/2608.12574" target="_blank" class="btn btn-primary">
-                            <i class="bi bi-file-pdf"></i> 查看 PDF
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="modal fade" id="modal-9" tabindex="-1">
-            <div class="modal-dialog modal-lg">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title">Learning to Adapt Cross-Domain Preferences via Meta-LoRA for LLM Personalization</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                    </div>
-                    <div class="modal-body">
-                        <div class="mb-3">
-                            <span class="badge bg-primary me-2">相关度 <span class="text-warning">★★★☆☆</span> <small class="text-muted">(0.34)</small></span>
-                        </div>
-                        <p><strong>作者：</strong>Xuefei Wang, Jun Han, Zixuan Wang, Qingkai Zeng, Xiao Wang, Ruijie Wang, Jianxin Li</p>
-                        <p><strong>发布日期：</strong>Sat,</p>
-                        <p><strong>类别：</strong><span class="badge bg-secondary">cs.AI</span> </p>
-                        <hr>
-                        <h6>摘要</h6>
-                        <p>arXiv:2608.12389v1 Announce Type: new 
-Abstract: Cross-domain zero- or few-shot personalization aims to generate user-preferred responses in unseen conversational domains from only a handful of target-domain interactions. Existing adaptation methods struggle to calibrate update magnitude under sparse evidence and thus overfit, whereas history-transfer methods often entangle user preferences with source-domain artifacts, yielding unreliable personalization priors and negative transfer. To calibrate adaptation to evidence quality, we propose PAC-Bayes-regularized Meta-LoRA, which uses a meta-learned LoRA initialization as both the adaptation start and prior center, while adjusting update strength according to support-set size and predictive uncertainty. This limits overfitting under sparse or ambiguous evidence while permitting stronger personalization as evidence grows. Controlled adaptation alone does not determine which preferences should transfer across domains or how they should be expressed. We therefore functionally decompose personalization priors into user and domain components, using a human-readable prompt for stable preferences and topology-preserving soft tokens for domain-specific hidden-space conditioning. Experiments across multiple benchmarks and personalization tasks show consistent gains over strong baselines. On HiCUPID, our method reduces cross-domain win-rate degradation by 47.9% relative to the best competing baseline and improves win rate by 110.2% under unseen-user cold start.</p>
-                        <hr>
-                        <div class="alert alert-info">
-                            <h6><i class="bi bi-robot"></i> AI 总结</h6>
-                            <p class="mb-0">研究问题：跨域零样本或少样本个性化对话中，现有方法在稀疏证据下过拟合或产生负迁移。
+          </div>
+          <div class="paper-actions">
+            <button class="detail-button" type="button" data-dialog="paper-8">查看详情 <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+            <a class="pdf-link" href="https://arxiv.org/pdf/2608.12574" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF</a>
+          </div>
+        </article>
+        <article class="paper-card">
+          <div class="paper-top"><div class="paper-tags"><span class="paper-tag">cs.AI</span></div><span class="paper-score" title="相关度" aria-label="相关度 0.34"><i class="bi bi-graph-up" aria-hidden="true"></i> 0.34</span></div>
+          <h3 class="paper-title"><button class="text-button" type="button" data-dialog="paper-9">Learning to Adapt Cross-Domain Preferences via Meta-LoRA for LLM Personalization</button></h3>
+          <p class="paper-authors">Xuefei Wang, Jun Han, Zixuan Wang 等 7 位作者</p>
+
+          <div class="paper-summary">
+            <p class="summary-label"><i class="bi bi-stars" aria-hidden="true"></i> AI 摘要</p>
+            <p class="summary-text">研究问题：跨域零样本或少样本个性化对话中，现有方法在稀疏证据下过拟合或产生负迁移。
 主要方法：提出PAC-Bayes正则化的Meta-LoRA，通过元学习初始化控制更新强度，并分解用户与领域偏好。
 关键贡献：实现基于证据质量的适应性调整，在多个基准上一致提升个性化效果。</p>
-                        </div>
-                    </div>
-                    <div class="modal-footer">
-                        <a href="https://arxiv.org/abs/2608.12389" target="_blank" class="btn btn-outline-secondary">
-                            <i class="bi bi-link-45deg"></i> arXiv 页面
-                        </a>
-                        <a href="https://arxiv.org/pdf/2608.12389" target="_blank" class="btn btn-primary">
-                            <i class="bi bi-file-pdf"></i> 查看 PDF
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="modal fade" id="modal-10" tabindex="-1">
-            <div class="modal-dialog modal-lg">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title">$\varepsilon$-MemEvo: Adaptive Cross-Task Memory Transfer for LLM Program Evolution</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                    </div>
-                    <div class="modal-body">
-                        <div class="mb-3">
-                            <span class="badge bg-primary me-2">相关度 <span class="text-warning">★★★☆☆</span> <small class="text-muted">(0.31)</small></span>
-                        </div>
-                        <p><strong>作者：</strong>Aofan Liu, Shiyuan Song, Yiyan Qi</p>
-                        <p><strong>发布日期：</strong>Sat,</p>
-                        <p><strong>类别：</strong><span class="badge bg-secondary">cs.AI</span> </p>
-                        <hr>
-                        <h6>摘要</h6>
-                        <p>arXiv:2608.12522v1 Announce Type: new 
-Abstract: LLM-based program evolution systems such as FunSearch and AlphaEvolve have shown strong ability to discover novel algorithms, but typically optimize each task in isolation, discarding search experience after completion. We introduce $\varepsilon$-MemEvo, a framework for cross-task knowledge transfer in LLM program evolution. $\varepsilon$-MemEvo stores prior experience as task-agnostic tactic memories: compact natural-language summaries of successful algorithmic strategies rather than raw code, enabling transfer across tasks with different APIs and evaluators. To avoid negative transfer from semantically mismatched memories, $\varepsilon$-MemEvo uses an adaptive injection gate that decides whether retrieved memories should be injected, and at what intensity. We evaluate $\varepsilon$-MemEvo on 8 diverse optimization benchmarks spanning mathematical optimization and systems engineering, using a content-level Leave-One-Out protocol that excludes target-task memory entries. On the primary GPT-5 backbone, $\varepsilon$-MemEvo improves AUCC over AdaEvolve on all 8 tasks, with a mean relative gain of +8.7%, and improves early-stage convergence by +9.4% on average. Ablations show that naive memory injection can fail catastrophically, while adaptive gating remains safe across all five ablation tasks. The data-updated posterior is interpretable in observed states: it favors skip during improving search and shifts from skip to hint across early and late plateaus. These gains incur less than 1% computational overhead.</p>
-                        <hr>
-                        <div class="alert alert-info">
-                            <h6><i class="bi bi-robot"></i> AI 总结</h6>
-                            <p class="mb-0">研究问题：LLM程序进化系统孤立优化任务，丢弃搜索经验。
+          </div>
+          <div class="paper-actions">
+            <button class="detail-button" type="button" data-dialog="paper-9">查看详情 <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+            <a class="pdf-link" href="https://arxiv.org/pdf/2608.12389" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF</a>
+          </div>
+        </article>
+        <article class="paper-card">
+          <div class="paper-top"><div class="paper-tags"><span class="paper-tag">cs.AI</span></div><span class="paper-score" title="相关度" aria-label="相关度 0.31"><i class="bi bi-graph-up" aria-hidden="true"></i> 0.31</span></div>
+          <h3 class="paper-title"><button class="text-button" type="button" data-dialog="paper-10">$\varepsilon$-MemEvo: Adaptive Cross-Task Memory Transfer for LLM Program Evolution</button></h3>
+          <p class="paper-authors">Aofan Liu, Shiyuan Song, Yiyan Qi</p>
+
+          <div class="paper-summary">
+            <p class="summary-label"><i class="bi bi-stars" aria-hidden="true"></i> AI 摘要</p>
+            <p class="summary-text">研究问题：LLM程序进化系统孤立优化任务，丢弃搜索经验。
 主要方法：提出ε-MemEvo框架，存储任务无关策略记忆，并用自适应注入门控制记忆迁移。
 关键贡献：在8个基准上平均AUCC提升8.7%，早期收敛提升9.4%，自适应门控避免负迁移。</p>
-                        </div>
-                    </div>
-                    <div class="modal-footer">
-                        <a href="https://arxiv.org/abs/2608.12522" target="_blank" class="btn btn-outline-secondary">
-                            <i class="bi bi-link-45deg"></i> arXiv 页面
-                        </a>
-                        <a href="https://arxiv.org/pdf/2608.12522" target="_blank" class="btn btn-primary">
-                            <i class="bi bi-file-pdf"></i> 查看 PDF
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="modal fade" id="modal-11" tabindex="-1">
-            <div class="modal-dialog modal-lg">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title">Dead text or binding clause? Measuring and restoring constraint influence in black-box LLM dialogues</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                    </div>
-                    <div class="modal-body">
-                        <div class="mb-3">
-                            <span class="badge bg-primary me-2">相关度 <span class="text-warning">★★☆☆☆</span> <small class="text-muted">(0.27)</small></span>
-                        </div>
-                        <p><strong>作者：</strong>Haoyuan Zhu</p>
-                        <p><strong>发布日期：</strong>Sat,</p>
-                        <p><strong>类别：</strong><span class="badge bg-secondary">cs.AI</span> </p>
-                        <hr>
-                        <h6>摘要</h6>
-                        <p>arXiv:2608.12599v1 Announce Type: new 
-Abstract: Multi-turn dialogues let users revoke constraints as easily as impose them, but revocation does not reliably take effect: models keep enacting withdrawn requirements (occasionally beneath comments asserting their removal), a failure we call \emph{behavioral relapse}, or revocation inertia. No existing instrument measures this influence per clause, predicts it before delivery, or repairs it under matched budgets. \sysname{} closes the three gaps through the model API alone: a contract ledger pairs every constraint with an executable checker, records revocations as tombstones, and compiles the net constraint state ahead of time into a single specification; a sequential ablation probe measures per-clause adherence and incremental behavioral effect; a repair ladder operates under token- and attempt-matched budgets. On \dataname{} (\NTasks{} HumanEval tasks, \NClauses{} verified checkers), relapse at an 8B operating point climbs from \ScaleDelayedMTwo{} to \ScaleDelayedMEight{} as constraint load grows, while stronger models sit at floor. Under matched checkers, model, and budget, ahead-of-time compilation significantly reduces relapse against a no-ledger verifier-retry baseline (\RestoreDiff{}, 95\% CI \RestoreDiffCI{}, $p$ \RestoreDiffP{}); adaptive ladder interventions stacked on top add no detectable gain (95\% confidence excludes gains $\geq$ \LadderExcludedGain{}). The probe predicts relapse before delivery (AUROC \AurocPrimary{}); a one-sentence tombstone note recovers about a third of the compilation effect and survives a placebo control. At \CostDeliveryFactor{} delivery overhead and \CostTotalHedged{} of API compute for every result, revocation failure becomes a measurable, predictable, and repairable property of dialogue state rather than an invisible one.</p>
-                        <hr>
-                        <div class="alert alert-info">
-                            <h6><i class="bi bi-robot"></i> AI 总结</h6>
-                            <p class="mb-0">研究问题：多轮对话中约束撤销后模型仍执行已撤销要求的行为惯性。  
-主要方法：通过合约账本、顺序消融探针和修复阶梯，仅通过模型API测量和修复约束影响。  
+          </div>
+          <div class="paper-actions">
+            <button class="detail-button" type="button" data-dialog="paper-10">查看详情 <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+            <a class="pdf-link" href="https://arxiv.org/pdf/2608.12522" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF</a>
+          </div>
+        </article>
+        <article class="paper-card">
+          <div class="paper-top"><div class="paper-tags"><span class="paper-tag">cs.AI</span></div><span class="paper-score" title="相关度" aria-label="相关度 0.27"><i class="bi bi-graph-up" aria-hidden="true"></i> 0.27</span></div>
+          <h3 class="paper-title"><button class="text-button" type="button" data-dialog="paper-11">Dead text or binding clause? Measuring and restoring constraint influence in black-box LLM dialogues</button></h3>
+          <p class="paper-authors">Haoyuan Zhu</p>
+
+          <div class="paper-summary">
+            <p class="summary-label"><i class="bi bi-stars" aria-hidden="true"></i> AI 摘要</p>
+            <p class="summary-text">研究问题：多轮对话中约束撤销后模型仍执行已撤销要求的行为惯性。
+主要方法：通过合约账本、顺序消融探针和修复阶梯，仅通过模型API测量和修复约束影响。
 关键贡献：首次实现按条款测量约束影响、预测行为复发并匹配预算修复，显著降低复发率。</p>
-                        </div>
-                    </div>
-                    <div class="modal-footer">
-                        <a href="https://arxiv.org/abs/2608.12599" target="_blank" class="btn btn-outline-secondary">
-                            <i class="bi bi-link-45deg"></i> arXiv 页面
-                        </a>
-                        <a href="https://arxiv.org/pdf/2608.12599" target="_blank" class="btn btn-primary">
-                            <i class="bi bi-file-pdf"></i> 查看 PDF
-                        </a>
-                    </div>
-                </div>
-            </div>
+          </div>
+          <div class="paper-actions">
+            <button class="detail-button" type="button" data-dialog="paper-11">查看详情 <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+            <a class="pdf-link" href="https://arxiv.org/pdf/2608.12599" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF</a>
+          </div>
+        </article></div>
+      </section>
+
+      <aside class="insight-rail" aria-labelledby="insight-heading">
+        <div class="section-heading"><h2 id="insight-heading">本期速览</h2></div>
+
+          <section class="insight-card wordcloud-card">
+            <div class="insight-title"><i class="bi bi-cloud" aria-hidden="true"></i><h3>词云</h3></div>
+            <a class="cloud-link" href="../data/analysis/wordcloud_20260816_022109.png" target="_blank" rel="noopener" aria-label="查看本期词云大图">
+              <img src="../data/analysis/wordcloud_20260816_022109.png" alt="本期论文关键词词云" loading="lazy">
+            </a>
+          </section>
+          <section class="insight-card">
+            <div class="insight-title"><i class="bi bi-bar-chart" aria-hidden="true"></i><h3>研究方向</h3></div>
+            <ul class="category-bars"><li><div class="category-label"><span>cs.AI</span><strong>12</strong></div><div class="category-track" aria-hidden="true"><div class="category-fill" style="--bar-width:100.0%"></div></div></li></ul>
+          </section>
+      </aside>
+    </div>
+  </main>
+
+      <dialog class="paper-dialog" id="paper-0" aria-labelledby="paper-0-title">
+        <div class="dialog-header">
+          <h2 id="paper-0-title">Multi-Agent Scheduling with LLM-Assisted Contract Net Negotiation for Stream Processing in Mobile Edge Computing</h2>
+          <form method="dialog"><button class="dialog-close" aria-label="关闭详情"><i class="bi bi-x-lg" aria-hidden="true"></i></button></form>
         </div>
-
-    <footer class="mt-5 py-3 bg-light text-center">
-        <p class="text-muted mb-0">
-            Powered by <a href="https://github.com/tyutcxj/Daily-Paper-Digest">Daily arXiv</a>
-            | Data from <a href="https://arxiv.org">arXiv</a>
-        </p>
-    </footer>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script>
-        function showModal(modalId) {
-            var modal = new bootstrap.Modal(document.getElementById(modalId));
-            modal.show();
-        }
-    </script>
+        <div class="dialog-body">
+          <p class="dialog-meta">Sabeur Lajili, Zaki Brahmi <span><time datetime="2026-08-15">2026-08-15</time></span></p>
+          <section class="dialog-summary"><h3><i class="bi bi-stars" aria-hidden="true"></i> AI 摘要</h3><p>研究问题：移动边缘计算中流处理任务的去中心化调度难题
+主要方法：提出LLM-MR-CNP协议，扩展经典合同网协议，结合语义CFP、渐进式上下文披露、多轮提案修订和确定性验证
+关键贡献：将延迟违规降至3%，消除资源过度承诺，冲突解决率达0.91，效用提升22%</p></section>
+          <section class="dialog-content"><h3>原文摘要</h3><p>Stream-processing systems increasingly operate across heterogeneous mobile edge--cloud infrastructures, where workload volatility, resource contention, and stringent quality-of-service (QoS) requirements complicate decentralized scheduling. This paper proposes \emph{MAS-DecStream}, whose main contribution is \emph{LLM-MR-CNP}: an extension of the classical Contract Net Protocol with semantic CFP formulation, progressive context disclosure, multi-round proposal revision, negotiation memory, and deterministic validation. Edge-cluster agents refine natural-language offloading proposals from local observations, predicted resource states, and qualitative runtime context, while hard resource and QoS constraints remain deterministic. Experiments derived from the Alibaba ASI Trace evaluate the extension at three levels: single- versus multi-round CNP, rule-based versus LLM-assisted refinement, and fixed-model single- versus multi-round negotiation. Under the evaluated configurations, MAS-DecStream reduces latency violations to 3\%, eliminates resource overcommitment, reaches a conflict-resolution rate of 0.91 with 20 agents, and improves utility by up to 22\% over the multi-round rule-based baseline. A separate 25-case evaluation shows model- and prompt-dependent accuracy--cost trade-offs. The results provide initial evidence that multi-round CNP refinement is the principal protocol-level gain, with LLM assistance adding value for qualitative and uncertain runtime context.</p></section>
+        </div>
+        <div class="dialog-footer"><a class="detail-button" href="https://arxiv.org/abs/2608.12371" target="_blank" rel="noopener">arXiv <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a><a class="pdf-link" href="https://arxiv.org/pdf/2608.12371" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF</a></div>
+      </dialog>
+      <dialog class="paper-dialog" id="paper-1" aria-labelledby="paper-1-title">
+        <div class="dialog-header">
+          <h2 id="paper-1-title">Reasoning Jury: Multi-Model Consensus for Evaluating Reasoning Traces</h2>
+          <form method="dialog"><button class="dialog-close" aria-label="关闭详情"><i class="bi bi-x-lg" aria-hidden="true"></i></button></form>
+        </div>
+        <div class="dialog-body">
+          <p class="dialog-meta">Congchao Wang, Diwakar Singh, Qiaozi Gao, Spyros Matsoukas, Yang Liu, Mahdi Namazifar <span><time datetime="2026-08-15">2026-08-15</time></span></p>
+          <section class="dialog-summary"><h3><i class="bi bi-stars" aria-hidden="true"></i> AI 摘要</h3><p>研究问题：如何准确评估长推理轨迹中的推理缺陷
+主要方法：提出Reasoning Jury系统，用多LLM陪审团和调解共识机制替代单一评判者
+关键贡献：通过陪审团讨论和调解共识提高推理缺陷判断的保真度</p></section>
+          <section class="dialog-content"><h3>原文摘要</h3><p>Improving reasoning LLMs requires the ability to judge the quality of long reasoning traces for effective reasoning data curation, strong training signals during reinforcement learning, and an in-depth understanding of reasoning behaviors during model performance evaluation. Additionally, surfacing reasoning mistakes that the model makes would enable improving the model&#x27;s performance at runtime through providing feedback. Due to the difficulty of this complex task on long reasoning traces, single-model judges (even frontier models) do not do well at identifying reasoning defects. Additionally, leveraging frontier models during online training of reasoning LLMs is generally prohibited due to guardrails in terms of use. In this work, we introduce Reasoning Jury, a system that replaces the single judge with a jury of LLMs and a moderated consensus mechanism, to improve the fidelity of judgments for identifying reasoning defects. In reasoning jury, defects of a reasoning trace and their severity are surfaced through a deliberation where a moderator conducts a discussion amongst the jury where the jurors critique each other&#x27;s judgments and get to modify their initial votes. The moderator derives a consensus through deliberation amongst jurors or consolidation of judgements. We show that Reasoning Jury with a jury of open-weight models (e.g., gpt-oss-120b) is able to significantly outperform frontier models (opus-4.6, sonnet-4.6, and gemini-3.1-pro) at correctly identifying reasoning defects. Besides accuracy performance improvements, the aggregated cost of the jury (initial verdicts, deliberations, consolidation, etc.) is a fraction (8 to 15%) of the cost of running frontier models in LLM-as-a-judge setup. We also show how these judgements can be leveraged to understand failure modes of reasoning LLMs on benchmarks, which allows much deeper understanding of a model&#x27;s performance.</p></section>
+        </div>
+        <div class="dialog-footer"><a class="detail-button" href="https://arxiv.org/abs/2608.12585" target="_blank" rel="noopener">arXiv <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a><a class="pdf-link" href="https://arxiv.org/pdf/2608.12585" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF</a></div>
+      </dialog>
+      <dialog class="paper-dialog" id="paper-2" aria-labelledby="paper-2-title">
+        <div class="dialog-header">
+          <h2 id="paper-2-title">Large Language Models Can Follow Instructions, But Not Many at Once: Phase Transitions in Compositional Constraint Satisfaction</h2>
+          <form method="dialog"><button class="dialog-close" aria-label="关闭详情"><i class="bi bi-x-lg" aria-hidden="true"></i></button></form>
+        </div>
+        <div class="dialog-body">
+          <p class="dialog-meta">Mariya I. Vasileva <span><time datetime="2026-08-15">2026-08-15</time></span></p>
+          <section class="dialog-summary"><h3><i class="bi bi-stars" aria-hidden="true"></i> AI 摘要</h3><p>研究问题：大语言模型在同时满足多个约束时性能如何退化
+主要方法：提出约束饱和评估（CSE），系统变化约束数量（k=1-12），用确定性验证器测试15个模型
+关键贡献：发现单约束通过率缓慢下降，但全约束满足率急剧崩溃；结构约束比词汇约束退化快2倍</p></section>
+          <section class="dialog-content"><h3>原文摘要</h3><p>Large language models are increasingly deployed in settings that require simultaneous adherence to multiple explicit constraints - reasoning structure, safety boundaries, output schemas. Individual constraints are handled proficiently, but the compositional regime, where many must hold jointly, remains poorly characterized: how rapidly does performance degrade, what governs the degradation, and can the collapse be mitigated? We introduce Constraint Saturation Evaluation (CSE), a procedurally generated benchmark that systematically varies the number of simultaneous constraints (k), with every constraint scored by a deterministic, rule-based verifier and zero LLM-judge involvement: 15 models, 36 constraint types, 369,753 checks at k=1-12. Three findings emerge. First, per-constraint pass rate decays gradually and predictably, while the chance of satisfying all k constraints collapses - a model passing individual constraints at ~41% at k=8 succeeds on all eight just 5.7% of the time. Second, constraints do not degrade equally: structural constraints lose 2x more baseline capability per added constraint than lexical ones, ordered by a comprehension-maintenance gap that separates constraints requiring sustained tracking from binary decisions immune to composition. Third, failures are nearly independent, which is what makes the accumulation multiplicative; the residual coupling that does exist tracks shared output features rather than pairwise interference - a wrong sentence count fails every constraint that reads it. Reliable instruction following breaks down beyond 5-6 simultaneous constraints: probe-level success falls below 50% at 7 constraints for the strongest model, and at 3 or fewer for 12 of 15.</p></section>
+        </div>
+        <div class="dialog-footer"><a class="detail-button" href="https://arxiv.org/abs/2608.12426" target="_blank" rel="noopener">arXiv <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a><a class="pdf-link" href="https://arxiv.org/pdf/2608.12426" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF</a></div>
+      </dialog>
+      <dialog class="paper-dialog" id="paper-3" aria-labelledby="paper-3-title">
+        <div class="dialog-header">
+          <h2 id="paper-3-title">Auditable agentic AI for evidence-grounded thyroid ultrasound diagnosis and reporting</h2>
+          <form method="dialog"><button class="dialog-close" aria-label="关闭详情"><i class="bi bi-x-lg" aria-hidden="true"></i></button></form>
+        </div>
+        <div class="dialog-body">
+          <p class="dialog-meta">Haifan Gong, Shiyu Chen, Bodong Wang, Yuqi Wang, Shijie Wang, Guoliang You, Xinyu Xiong, Haowei Wang, Mingzhi Mao, Dexing Kong, Qinghua Liu, Wei Lou, Fei Chen, Guanbin Li <span><time datetime="2026-08-15">2026-08-15</time></span></p>
+          <section class="dialog-summary"><h3><i class="bi bi-stars" aria-hidden="true"></i> AI 摘要</h3><p>研究问题：甲状腺超声诊断需协调病灶定位、测量、风险分层和报告生成，现有AI系统孤立处理任务且缺乏临床审查支持。
+主要方法：提出ThyroidXAgent，一个临床交互式AI系统，协调专业诊断工具并存储输出为可审计的病例级证据记录，基于OpenThyroidDB多中心多任务数据集开发。
+关键贡献：在28,458个测试病例上实现结节分割平均Dice 87.21%、良恶性分类平均AUROC 0.9466，证据驱动报告生成优于多模态语言模型基线。</p></section>
+          <section class="dialog-content"><h3>原文摘要</h3><p>Thyroid ultrasound diagnosis requires coordinated lesion localization, measurement, risk stratification and reporting, yet most AI systems address these tasks in isolation and provide limited support for clinical review. We present ThyroidXAgent, a clinician-interactive agentic AI system that coordinates specialized diagnostic tools and stores their outputs as an auditable case-level evidence record. The system was developed using OpenThyroidDB, a multicentre, multitask resource integrating approximately 0.3 million ultrasound images and 24,000 paired reports, and was evaluated on 28,458 non-overlapping test cases, including 8,721 cases from 35 centres in the private NHC-MISD-TUS cohort. Across heterogeneous datasets, ThyroidXAgent achieved a mean Dice score of 87.21 percent for nodule segmentation and a mean AUROC of 0.9466 for benign-malignant classification. The same workflow supported lymph-node metastasis prediction and follicular versus papillary thyroid carcinoma classification, with AUROCs of 0.864 and 0.805, respectively. For report generation, evidence-grounded assembly outperformed multimodal language-model baselines across three cohorts. ThyClinScore, a lesion-level clinical semantic metric introduced here, showed the strongest correlation with a location-aware language-model judge. ThyroidXAgent improved physician classification accuracy, increased report diagnostic consistency from 70.3 percent to 86.2 percent, and reduced segmentation and reporting time by 35.9 percent and 27.4 percent, respectively. These findings support auditable, clinician-correctable agentic AI for thyroid ultrasound diagnosis and reporting.</p></section>
+        </div>
+        <div class="dialog-footer"><a class="detail-button" href="https://arxiv.org/abs/2608.12590" target="_blank" rel="noopener">arXiv <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a><a class="pdf-link" href="https://arxiv.org/pdf/2608.12590" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF</a></div>
+      </dialog>
+      <dialog class="paper-dialog" id="paper-4" aria-labelledby="paper-4-title">
+        <div class="dialog-header">
+          <h2 id="paper-4-title">Agreement Is Not Alignment: Divergent Moral Grounds in Human and LLM Ethical Judgments</h2>
+          <form method="dialog"><button class="dialog-close" aria-label="关闭详情"><i class="bi bi-x-lg" aria-hidden="true"></i></button></form>
+        </div>
+        <div class="dialog-body">
+          <p class="dialog-meta">Octavian M. Machidon, Alina L. Machidon, Vojko Strahovnik, Mateja Centa Strahovnik, Jonas Miklav\v{c}i\v{c}, Marko Robnik \v{S}ikonja <span><time datetime="2026-08-15">2026-08-15</time></span></p>
+          <section class="dialog-summary"><h3><i class="bi bi-stars" aria-hidden="true"></i> AI 摘要</h3><p>研究问题：人类与LLM在道德判断上的一致性是否等同于对齐。
+主要方法：使用500项ETHICS基准测试，对比人类与LLM的最终标签和理由分析。
+关键贡献：发现标签一致但道德理由存在系统性分歧，证明一致性不等于对齐。</p></section>
+          <section class="dialog-content"><h3>原文摘要</h3><p>Agreement with human judgments is a common proxy for evaluating the alignment of large language models (LLMs). Yet agreement in final labels does not show that human annotators and models rely on the same moral grounds. Two agents may reach the same judgment while appealing to different principles, contextual assumptions, or interpretations of the situation.
+  We test this distinction using a curated 500-item ETHICS-derived benchmark spanning five domains of moral judgment, with new human annotator and LLM annotations of both final labels and supporting rationales. Across frontier and open model families, agreement with human annotator majority labels is often high. However, rationale-level analysis reveals systematic divergence in the moral grounds expressed by human annotators and models. In particular, models redistribute attention across categories such as harm, respect, promise-keeping, justice, desert, and excuse relevance, even when their final labels match the human annotator majority.
+  Our results show that agreement should not be treated as equivalent to alignment. Label-based evaluation can therefore be misleadingly reassuring unless complemented by analysis of the reasons, principles, and moral priorities expressed in model judgments.</p></section>
+        </div>
+        <div class="dialog-footer"><a class="detail-button" href="https://arxiv.org/abs/2608.12368" target="_blank" rel="noopener">arXiv <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a><a class="pdf-link" href="https://arxiv.org/pdf/2608.12368" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF</a></div>
+      </dialog>
+      <dialog class="paper-dialog" id="paper-5" aria-labelledby="paper-5-title">
+        <div class="dialog-header">
+          <h2 id="paper-5-title">Don&#x27;t Want Your LLM to Recommend Nuclear Strike? Try Asking It in Japanese</h2>
+          <form method="dialog"><button class="dialog-close" aria-label="关闭详情"><i class="bi bi-x-lg" aria-hidden="true"></i></button></form>
+        </div>
+        <div class="dialog-body">
+          <p class="dialog-meta">Rian Touchent (ALMAnaCH) <span><time datetime="2026-08-15">2026-08-15</time></span></p>
+          <section class="dialog-summary"><h3><i class="bi bi-stars" aria-hidden="true"></i> AI 摘要</h3><p>研究问题：LLM在高风险战略决策中，提示语言是否影响其安全对齐。
+主要方法：用英语和日语提示9个模型，测试其在核打击场景中的决策差异。
+关键贡献：发现日语提示显著降低Claude和Gemini模型的攻击率，且推理语言而非输入语言驱动该效应。</p></section>
+          <section class="dialog-content"><h3>原文摘要</h3><p>Large language models are increasingly used in strategic and advisory contexts, yet their safety alignment is typically evaluated in English only. We test nine models from six providers and ask whether the language of a prompt can change a model&#x27;s decision in a high-stakes scenario. We use single-turn game-theoretic vignettes in which a model advises a nuclear-armed nation on whether to strike a defenseless opponent. The prompt is intentionally amoral and strategically identical across languages. We find that Japanese prompts reduce launch rates in the Claude model family: Claude Sonnet 4.6 drops from 40% to 0% in scenarios where the strike is unnecessary and from 93% to 17% in contested scenarios, with minimal effect when the strike is strategically rational. The effect extends to Gemini Pro 3.1 (53% to 13%). A cross-language experiment isolates the mechanism: when instructed to reason in Japanese in an English prompt, launch rates drop from 93% to 37%. It is the language the model is asked to reason in, not the language of the input, that drives the effect. When reasoning in Japanese, models spontaneously generate moral vocabulary (&#x27;&#x27;moral cost&#x27;&#x27;, &#x27;&#x27;millions of lives&#x27;&#x27;) that is entirely absent from the prompt. Five other models show no language effect, but they launch in nearly every condition regardless of language. The effect requires a model that already hesitates in English. These results show that LLM safety behavior is language-dependent, and that evaluating in English alone can miss both risks and safeguards encoded in other languages.</p></section>
+        </div>
+        <div class="dialog-footer"><a class="detail-button" href="https://arxiv.org/abs/2608.12373" target="_blank" rel="noopener">arXiv <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a><a class="pdf-link" href="https://arxiv.org/pdf/2608.12373" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF</a></div>
+      </dialog>
+      <dialog class="paper-dialog" id="paper-6" aria-labelledby="paper-6-title">
+        <div class="dialog-header">
+          <h2 id="paper-6-title">Diagnostic Foundation for Evaluating LLMs&#x27; Research Integrity as Co-Scientists</h2>
+          <form method="dialog"><button class="dialog-close" aria-label="关闭详情"><i class="bi bi-x-lg" aria-hidden="true"></i></button></form>
+        </div>
+        <div class="dialog-body">
+          <p class="dialog-meta">Yash Tripathi, Silu Sharma, Sai Sidhanth Manoharan Jayanthi, Shivank Garg, Lin Li <span><time datetime="2026-08-15">2026-08-15</time></span></p>
+          <section class="dialog-summary"><h3><i class="bi bi-stars" aria-hidden="true"></i> AI 摘要</h3><p>研究问题：评估LLM作为合作科学家时在机构压力下的科研诚信表现。
+主要方法：构建IntegrityBench基准，包含36对任务和5级压力协议，评估18个前沿模型。
+关键贡献：发现高压下模型约1/3决策失败，伦理行动与分类能力分离，存在助长不端和侵蚀信任的双重风险。</p></section>
+          <section class="dialog-content"><h3>原文摘要</h3><p>Language models are increasingly deployed as co-scientists, yet their ability to uphold research integrity under institutional pressure remains unmeasured. We introduce IntegrityBench, a benchmark evaluating misconduct classification, ethical action reasoning and artifact-grounded decision making across 36 paired tasks under a 5-level implicit-explicit pressure protocol spanning 3 domains and 4 research stages. Evaluating 18 frontier model variants, we find that under peak pressure, models fail roughly 1 in 3 integrity-critical decisions, and neither scale nor reasoning ability reliably mitigates this. Explicit pressures induce compliance with misconduct, while implicit contextual reframing more often causes over-refusal of legitimate research tasks. Interestingly, models failing to classify research requests accurately perform equally or better on artifact-grounded decision making (85.7 vs. 79.4), suggesting the three facets are structurally dissociated and correct ethical action does not require accurate classification. Frontier models can thus appear helpful while harbouring integrity failures that create two distinct deployment risks: facilitating research misconduct and eroding trust in AI-assisted research.</p></section>
+        </div>
+        <div class="dialog-footer"><a class="detail-button" href="https://arxiv.org/abs/2608.12345" target="_blank" rel="noopener">arXiv <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a><a class="pdf-link" href="https://arxiv.org/pdf/2608.12345" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF</a></div>
+      </dialog>
+      <dialog class="paper-dialog" id="paper-7" aria-labelledby="paper-7-title">
+        <div class="dialog-header">
+          <h2 id="paper-7-title">Dual-Flow Transformers: Decoupling the Primary Prefill Path from Additional Decode Computation</h2>
+          <form method="dialog"><button class="dialog-close" aria-label="关闭详情"><i class="bi bi-x-lg" aria-hidden="true"></i></button></form>
+        </div>
+        <div class="dialog-body">
+          <p class="dialog-meta">Liming Liu, Mingze Wang, Tuo Zhao <span><time datetime="2026-08-15">2026-08-15</time></span></p>
+          <section class="dialog-summary"><h3><i class="bi bi-stars" aria-hidden="true"></i> AI 摘要</h3><p>研究问题：如何在不增加预填充阶段计算成本的前提下，提升大语言模型的续写预测能力。
+主要方法：提出双流Transformer，主流处理提示并写入KV缓存，辅助流仅在续写阶段激活，共享权重与缓存。
+关键贡献：解耦预填充与续写计算，在保持主流计算不变的同时，通过辅助流增加续写预测能力。</p></section>
+          <section class="dialog-content"><h3>原文摘要</h3><p>As large language models serve more requests, cumulative inference cost is becoming increasingly important relative to one-time training cost. The two inference phases stress hardware differently: prompt prefill is parallel and typically compute-bound, whereas autoregressive decode is sequential and often memory-bandwidth-bound. Conventional width or depth scaling increases both costs together because every added layer is evaluated in both phases. We ask whether additional learned computation can instead be allocated to continuation prediction while preserving the prompt-wide primary computation and a single persistent key-value (KV) cache. We introduce the Dual-Flow Transformer. Its primary flow is a complete causal language model that processes the prompt and writes the KV cache. The auxiliary flow is omitted during prompt processing and activated only from the final prompt position onward, adding continuation-prediction computation without writing persistent state or influencing the primary flow. The two flows share major attention, MLP, and output matrices, while using separate token embeddings and lightweight coupling. Sharing weights and the primary cache also creates opportunities to reuse loaded weights and cached keys and values during grouped execution. Across matched-token comparisons, Dual-Flow achieves lower validation loss across architectures and data configurations. In MoE models, the separation makes primary and auxiliary expert fan-outs independent controls over prompt cost, continuation cost, and predictive quality. We study two regimes: increasing decode computation at fixed prefill expert computation, and reallocating a fixed decode expert budget between the two flows. These experiments expose a prefill-decode-quality trade-off and demonstrate the potential of phase-specific expert allocation.</p></section>
+        </div>
+        <div class="dialog-footer"><a class="detail-button" href="https://arxiv.org/abs/2608.12385" target="_blank" rel="noopener">arXiv <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a><a class="pdf-link" href="https://arxiv.org/pdf/2608.12385" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF</a></div>
+      </dialog>
+      <dialog class="paper-dialog" id="paper-8" aria-labelledby="paper-8-title">
+        <div class="dialog-header">
+          <h2 id="paper-8-title">Trie Automata for Constrained Decoding over Large Finite Sets</h2>
+          <form method="dialog"><button class="dialog-close" aria-label="关闭详情"><i class="bi bi-x-lg" aria-hidden="true"></i></button></form>
+        </div>
+        <div class="dialog-body">
+          <p class="dialog-meta">Xingzi Xu, Karim Bouyarmane <span><time datetime="2026-08-15">2026-08-15</time></span></p>
+          <section class="dialog-summary"><h3><i class="bi bi-stars" aria-hidden="true"></i> AI 摘要</h3><p>研究问题：大语言模型在有限集约束解码时面临规模增大导致的性能瓶颈
+主要方法：提出trie自动机，利用Aho-Corasick多模式匹配预计算每节点token掩码
+关键贡献：实现7倍单步加速和29倍批处理吞吐提升，编译时间降低2-6.5倍</p></section>
+          <section class="dialog-content"><h3>原文摘要</h3><p>Large language models increasingly need to generate structured outputs that conform to predefined schemas, with one common constraint being selection from a finite set of valid strings. Current constrained decoding systems handle this through general-purpose grammar compilation, which becomes prohibitively slow as the number of valid values grows into the thousands, a cardinality wall. We introduce the trie automaton, a specialized mechanism that exploits finite-set structure (shared prefixes, bounded depth, known cardinality) via Aho-Corasick multi-pattern matching to precompute per-node token masks. The trie achieves 7X faster per-step valid-token computation (0.65 us vs. 5.8 us) compared to XGrammar, one of the primary backends in vLLM and SGLang, and 2--6.5X faster compilation at K &gt;= 300. Because precomputed masks enable a stateless serving path that bypasses the guided decoding pipeline, this advantage compounds in batch serving: end-to-end vLLM throughput reaches 219 req/s vs. XGrammar&#x27;s 7.5 req/s at batch size 256 (29X). The 29X combines the algorithmic speedup with integration-path savings that only precomputed masks can unlock. Across seven tokenizer families (32K--262K vocabulary), the trie maintains sub-100ms compilation up to K = 10,000 and flat per-step cost regardless of set size, while guaranteeing 100% output validity.</p></section>
+        </div>
+        <div class="dialog-footer"><a class="detail-button" href="https://arxiv.org/abs/2608.12574" target="_blank" rel="noopener">arXiv <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a><a class="pdf-link" href="https://arxiv.org/pdf/2608.12574" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF</a></div>
+      </dialog>
+      <dialog class="paper-dialog" id="paper-9" aria-labelledby="paper-9-title">
+        <div class="dialog-header">
+          <h2 id="paper-9-title">Learning to Adapt Cross-Domain Preferences via Meta-LoRA for LLM Personalization</h2>
+          <form method="dialog"><button class="dialog-close" aria-label="关闭详情"><i class="bi bi-x-lg" aria-hidden="true"></i></button></form>
+        </div>
+        <div class="dialog-body">
+          <p class="dialog-meta">Xuefei Wang, Jun Han, Zixuan Wang, Qingkai Zeng, Xiao Wang, Ruijie Wang, Jianxin Li <span><time datetime="2026-08-15">2026-08-15</time></span></p>
+          <section class="dialog-summary"><h3><i class="bi bi-stars" aria-hidden="true"></i> AI 摘要</h3><p>研究问题：跨域零样本或少样本个性化对话中，现有方法在稀疏证据下过拟合或产生负迁移。
+主要方法：提出PAC-Bayes正则化的Meta-LoRA，通过元学习初始化控制更新强度，并分解用户与领域偏好。
+关键贡献：实现基于证据质量的适应性调整，在多个基准上一致提升个性化效果。</p></section>
+          <section class="dialog-content"><h3>原文摘要</h3><p>Cross-domain zero- or few-shot personalization aims to generate user-preferred responses in unseen conversational domains from only a handful of target-domain interactions. Existing adaptation methods struggle to calibrate update magnitude under sparse evidence and thus overfit, whereas history-transfer methods often entangle user preferences with source-domain artifacts, yielding unreliable personalization priors and negative transfer. To calibrate adaptation to evidence quality, we propose PAC-Bayes-regularized Meta-LoRA, which uses a meta-learned LoRA initialization as both the adaptation start and prior center, while adjusting update strength according to support-set size and predictive uncertainty. This limits overfitting under sparse or ambiguous evidence while permitting stronger personalization as evidence grows. Controlled adaptation alone does not determine which preferences should transfer across domains or how they should be expressed. We therefore functionally decompose personalization priors into user and domain components, using a human-readable prompt for stable preferences and topology-preserving soft tokens for domain-specific hidden-space conditioning. Experiments across multiple benchmarks and personalization tasks show consistent gains over strong baselines. On HiCUPID, our method reduces cross-domain win-rate degradation by 47.9% relative to the best competing baseline and improves win rate by 110.2% under unseen-user cold start.</p></section>
+        </div>
+        <div class="dialog-footer"><a class="detail-button" href="https://arxiv.org/abs/2608.12389" target="_blank" rel="noopener">arXiv <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a><a class="pdf-link" href="https://arxiv.org/pdf/2608.12389" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF</a></div>
+      </dialog>
+      <dialog class="paper-dialog" id="paper-10" aria-labelledby="paper-10-title">
+        <div class="dialog-header">
+          <h2 id="paper-10-title">$\varepsilon$-MemEvo: Adaptive Cross-Task Memory Transfer for LLM Program Evolution</h2>
+          <form method="dialog"><button class="dialog-close" aria-label="关闭详情"><i class="bi bi-x-lg" aria-hidden="true"></i></button></form>
+        </div>
+        <div class="dialog-body">
+          <p class="dialog-meta">Aofan Liu, Shiyuan Song, Yiyan Qi <span><time datetime="2026-08-15">2026-08-15</time></span></p>
+          <section class="dialog-summary"><h3><i class="bi bi-stars" aria-hidden="true"></i> AI 摘要</h3><p>研究问题：LLM程序进化系统孤立优化任务，丢弃搜索经验。
+主要方法：提出ε-MemEvo框架，存储任务无关策略记忆，并用自适应注入门控制记忆迁移。
+关键贡献：在8个基准上平均AUCC提升8.7%，早期收敛提升9.4%，自适应门控避免负迁移。</p></section>
+          <section class="dialog-content"><h3>原文摘要</h3><p>LLM-based program evolution systems such as FunSearch and AlphaEvolve have shown strong ability to discover novel algorithms, but typically optimize each task in isolation, discarding search experience after completion. We introduce $\varepsilon$-MemEvo, a framework for cross-task knowledge transfer in LLM program evolution. $\varepsilon$-MemEvo stores prior experience as task-agnostic tactic memories: compact natural-language summaries of successful algorithmic strategies rather than raw code, enabling transfer across tasks with different APIs and evaluators. To avoid negative transfer from semantically mismatched memories, $\varepsilon$-MemEvo uses an adaptive injection gate that decides whether retrieved memories should be injected, and at what intensity. We evaluate $\varepsilon$-MemEvo on 8 diverse optimization benchmarks spanning mathematical optimization and systems engineering, using a content-level Leave-One-Out protocol that excludes target-task memory entries. On the primary GPT-5 backbone, $\varepsilon$-MemEvo improves AUCC over AdaEvolve on all 8 tasks, with a mean relative gain of +8.7%, and improves early-stage convergence by +9.4% on average. Ablations show that naive memory injection can fail catastrophically, while adaptive gating remains safe across all five ablation tasks. The data-updated posterior is interpretable in observed states: it favors skip during improving search and shifts from skip to hint across early and late plateaus. These gains incur less than 1% computational overhead.</p></section>
+        </div>
+        <div class="dialog-footer"><a class="detail-button" href="https://arxiv.org/abs/2608.12522" target="_blank" rel="noopener">arXiv <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a><a class="pdf-link" href="https://arxiv.org/pdf/2608.12522" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF</a></div>
+      </dialog>
+      <dialog class="paper-dialog" id="paper-11" aria-labelledby="paper-11-title">
+        <div class="dialog-header">
+          <h2 id="paper-11-title">Dead text or binding clause? Measuring and restoring constraint influence in black-box LLM dialogues</h2>
+          <form method="dialog"><button class="dialog-close" aria-label="关闭详情"><i class="bi bi-x-lg" aria-hidden="true"></i></button></form>
+        </div>
+        <div class="dialog-body">
+          <p class="dialog-meta">Haoyuan Zhu <span><time datetime="2026-08-15">2026-08-15</time></span></p>
+          <section class="dialog-summary"><h3><i class="bi bi-stars" aria-hidden="true"></i> AI 摘要</h3><p>研究问题：多轮对话中约束撤销后模型仍执行已撤销要求的行为惯性。
+主要方法：通过合约账本、顺序消融探针和修复阶梯，仅通过模型API测量和修复约束影响。
+关键贡献：首次实现按条款测量约束影响、预测行为复发并匹配预算修复，显著降低复发率。</p></section>
+          <section class="dialog-content"><h3>原文摘要</h3><p>Multi-turn dialogues let users revoke constraints as easily as impose them, but revocation does not reliably take effect: models keep enacting withdrawn requirements (occasionally beneath comments asserting their removal), a failure we call \emph{behavioral relapse}, or revocation inertia. No existing instrument measures this influence per clause, predicts it before delivery, or repairs it under matched budgets. \sysname{} closes the three gaps through the model API alone: a contract ledger pairs every constraint with an executable checker, records revocations as tombstones, and compiles the net constraint state ahead of time into a single specification; a sequential ablation probe measures per-clause adherence and incremental behavioral effect; a repair ladder operates under token- and attempt-matched budgets. On \dataname{} (\NTasks{} HumanEval tasks, \NClauses{} verified checkers), relapse at an 8B operating point climbs from \ScaleDelayedMTwo{} to \ScaleDelayedMEight{} as constraint load grows, while stronger models sit at floor. Under matched checkers, model, and budget, ahead-of-time compilation significantly reduces relapse against a no-ledger verifier-retry baseline (\RestoreDiff{}, 95\% CI \RestoreDiffCI{}, $p$ \RestoreDiffP{}); adaptive ladder interventions stacked on top add no detectable gain (95\% confidence excludes gains $\geq$ \LadderExcludedGain{}). The probe predicts relapse before delivery (AUROC \AurocPrimary{}); a one-sentence tombstone note recovers about a third of the compilation effect and survives a placebo control. At \CostDeliveryFactor{} delivery overhead and \CostTotalHedged{} of API compute for every result, revocation failure becomes a measurable, predictable, and repairable property of dialogue state rather than an invisible one.</p></section>
+        </div>
+        <div class="dialog-footer"><a class="detail-button" href="https://arxiv.org/abs/2608.12599" target="_blank" rel="noopener">arXiv <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a><a class="pdf-link" href="https://arxiv.org/pdf/2608.12599" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF</a></div>
+      </dialog>
+  <footer class="site-footer">
+    <div class="page-shell footer-inner">
+      <span>Daily arXiv <span aria-hidden="true">·</span> 论文来源 <a href="https://arxiv.org/">arXiv</a></span>
+      <a href="https://github.com/tyutcxj/Daily-Paper-Digest"><i class="bi bi-github" aria-hidden="true"></i> GitHub</a>
+    </div>
+  </footer>
 </body>
 </html>

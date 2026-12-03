@@ -1,690 +1,310 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Daily arXiv - AI Research Tracker</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
-    <style>
-        .card:hover { transform: translateY(-3px); box-shadow: 0 4px 15px rgba(0,0,0,0.1); transition: all 0.3s; }
-        .card-title a:hover { color: #0d6efd !important; }
-        .date-selector {
-            min-width: 200px;
-            background-color: rgba(255,255,255,0.9) !important;
-            color: #333 !important;
-            border: 1px solid rgba(255,255,255,0.5);
-            font-weight: 500;
-        }
-        .date-selector:focus {
-            background-color: white !important;
-            box-shadow: 0 0 0 0.2rem rgba(255,255,255,0.5);
-        }
-        .date-selector option {
-            color: #333;
-            background-color: white;
-            padding: 8px;
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ef">
+  <title>2026-08-29 每日论文 · Daily arXiv</title>
+  <link rel="stylesheet" href="../assets/digest.css">
+  <script src="../assets/digest.js" defer></script>
 </head>
 <body>
-    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
-        <div class="container">
-            <a class="navbar-brand" href="../index.html">
-                <i class="bi bi-journal-richtext"></i> Daily arXiv
-            </a>
-            <div class="d-flex align-items-center">
-                
-        <select class="form-select form-select-sm date-selector" onchange="if(this.value) window.location.href=this.value">
-            <option value="2026-12-02.html" >2026-12-02 (20篇)</option><option value="2026-12-01.html" >2026-12-01 (20篇)</option><option value="2026-11-30.html" >2026-11-30 (20篇)</option><option value="2026-11-29.html" >2026-11-29 (20篇)</option><option value="2026-11-28.html" >2026-11-28 (20篇)</option><option value="2026-11-27.html" >2026-11-27 (17篇)</option><option value="2026-11-26.html" >2026-11-26 (20篇)</option><option value="2026-11-25.html" >2026-11-25 (20篇)</option><option value="2026-11-24.html" >2026-11-24 (20篇)</option><option value="2026-11-23.html" >2026-11-23 (20篇)</option><option value="2026-11-22.html" >2026-11-22 (20篇)</option><option value="2026-11-21.html" >2026-11-21 (5篇)</option><option value="2026-11-20.html" >2026-11-20 (20篇)</option><option value="2026-11-19.html" >2026-11-19 (20篇)</option><option value="2026-11-18.html" >2026-11-18 (20篇)</option><option value="2026-11-17.html" >2026-11-17 (20篇)</option><option value="2026-11-16.html" >2026-11-16 (20篇)</option><option value="2026-11-15.html" >2026-11-15 (20篇)</option><option value="2026-11-14.html" >2026-11-14 (20篇)</option><option value="2026-11-13.html" >2026-11-13 (20篇)</option><option value="2026-11-12.html" >2026-11-12 (20篇)</option><option value="2026-11-11.html" >2026-11-11 (20篇)</option><option value="2026-11-10.html" >2026-11-10 (14篇)</option><option value="2026-11-09.html" >2026-11-09 (20篇)</option><option value="2026-11-08.html" >2026-11-08 (20篇)</option><option value="2026-11-07.html" >2026-11-07 (20篇)</option><option value="2026-11-06.html" >2026-11-06 (20篇)</option><option value="2026-11-05.html" >2026-11-05 (20篇)</option><option value="2026-11-04.html" >2026-11-04 (20篇)</option><option value="2026-11-03.html" >2026-11-03 (20篇)</option><option value="2026-11-02.html" >2026-11-02 (20篇)</option><option value="2026-11-01.html" >2026-11-01 (20篇)</option><option value="2026-10-31.html" >2026-10-31 (8篇)</option><option value="2026-10-30.html" >2026-10-30 (20篇)</option><option value="2026-10-29.html" >2026-10-29 (7篇)</option><option value="2026-10-28.html" >2026-10-28 (20篇)</option><option value="2026-10-27.html" >2026-10-27 (20篇)</option><option value="2026-10-26.html" >2026-10-26 (20篇)</option><option value="2026-10-25.html" >2026-10-25 (20篇)</option><option value="2026-10-24.html" >2026-10-24 (15篇)</option><option value="2026-10-23.html" >2026-10-23 (20篇)</option><option value="2026-10-22.html" >2026-10-22 (20篇)</option><option value="2026-10-21.html" >2026-10-21 (20篇)</option><option value="2026-10-20.html" >2026-10-20 (20篇)</option><option value="2026-10-19.html" >2026-10-19 (20篇)</option><option value="2026-10-18.html" >2026-10-18 (20篇)</option><option value="2026-10-17.html" >2026-10-17 (5篇)</option><option value="2026-10-16.html" >2026-10-16 (20篇)</option><option value="2026-10-15.html" >2026-10-15 (20篇)</option><option value="2026-10-14.html" >2026-10-14 (20篇)</option><option value="2026-10-13.html" >2026-10-13 (20篇)</option><option value="2026-10-12.html" >2026-10-12 (20篇)</option><option value="2026-10-11.html" >2026-10-11 (20篇)</option><option value="2026-10-10.html" >2026-10-10 (10篇)</option><option value="2026-10-09.html" >2026-10-09 (19篇)</option><option value="2026-10-08.html" >2026-10-08 (20篇)</option><option value="2026-10-07.html" >2026-10-07 (20篇)</option><option value="2026-10-06.html" >2026-10-06 (20篇)</option><option value="2026-10-05.html" >2026-10-05 (20篇)</option><option value="2026-10-04.html" >2026-10-04 (20篇)</option><option value="2026-10-03.html" >2026-10-03 (20篇)</option><option value="2026-10-02.html" >2026-10-02 (20篇)</option><option value="2026-10-01.html" >2026-10-01 (20篇)</option><option value="2026-09-30.html" >2026-09-30 (20篇)</option><option value="2026-09-29.html" >2026-09-29 (20篇)</option><option value="2026-09-28.html" >2026-09-28 (20篇)</option><option value="2026-09-27.html" >2026-09-27 (20篇)</option><option value="2026-09-26.html" >2026-09-26 (12篇)</option><option value="2026-09-25.html" >2026-09-25 (20篇)</option><option value="2026-09-24.html" >2026-09-24 (20篇)</option><option value="2026-09-23.html" >2026-09-23 (20篇)</option><option value="2026-09-22.html" >2026-09-22 (20篇)</option><option value="2026-09-21.html" >2026-09-21 (20篇)</option><option value="2026-09-20.html" >2026-09-20 (20篇)</option><option value="2026-09-19.html" >2026-09-19 (20篇)</option><option value="2026-09-18.html" >2026-09-18 (20篇)</option><option value="2026-09-17.html" >2026-09-17 (20篇)</option><option value="2026-09-16.html" >2026-09-16 (20篇)</option><option value="2026-09-15.html" >2026-09-15 (20篇)</option><option value="2026-09-14.html" >2026-09-14 (20篇)</option><option value="2026-09-13.html" >2026-09-13 (19篇)</option><option value="2026-09-12.html" >2026-09-12 (8篇)</option><option value="2026-09-11.html" >2026-09-11 (20篇)</option><option value="2026-09-10.html" >2026-09-10 (20篇)</option><option value="2026-09-09.html" >2026-09-09 (20篇)</option><option value="2026-09-08.html" >2026-09-08 (19篇)</option><option value="2026-09-07.html" >2026-09-07 (20篇)</option><option value="2026-09-06.html" >2026-09-06 (20篇)</option><option value="2026-09-05.html" >2026-09-05 (14篇)</option><option value="2026-09-04.html" >2026-09-04 (20篇)</option><option value="2026-09-03.html" >2026-09-03 (20篇)</option><option value="2026-09-02.html" >2026-09-02 (20篇)</option><option value="2026-09-01.html" >2026-09-01 (20篇)</option><option value="2026-08-31.html" >2026-08-31 (20篇)</option><option value="2026-08-30.html" >2026-08-30 (20篇)</option><option value="2026-08-29.html" selected>2026-08-29 (8篇)</option><option value="2026-08-28.html" >2026-08-28 (20篇)</option><option value="2026-08-27.html" >2026-08-27 (20篇)</option><option value="2026-08-26.html" >2026-08-26 (20篇)</option><option value="2026-08-25.html" >2026-08-25 (20篇)</option><option value="2026-08-24.html" >2026-08-24 (20篇)</option><option value="2026-08-23.html" >2026-08-23 (20篇)</option><option value="2026-08-22.html" >2026-08-22 (20篇)</option><option value="2026-08-21.html" >2026-08-21 (20篇)</option><option value="2026-08-20.html" >2026-08-20 (20篇)</option><option value="2026-08-19.html" >2026-08-19 (20篇)</option><option value="2026-08-18.html" >2026-08-18 (20篇)</option><option value="2026-08-17.html" >2026-08-17 (20篇)</option><option value="2026-08-16.html" >2026-08-16 (12篇)</option><option value="2026-08-15.html" >2026-08-15 (20篇)</option><option value="2026-08-14.html" >2026-08-14 (20篇)</option><option value="2026-08-13.html" >2026-08-13 (20篇)</option><option value="2026-08-12.html" >2026-08-12 (20篇)</option><option value="2026-08-11.html" >2026-08-11 (20篇)</option><option value="2026-08-10.html" >2026-08-10 (19篇)</option><option value="2026-08-09.html" >2026-08-09 (20篇)</option><option value="2026-08-08.html" >2026-08-08 (20篇)</option><option value="2026-08-07.html" >2026-08-07 (20篇)</option><option value="2026-08-06.html" >2026-08-06 (20篇)</option><option value="2026-08-05.html" >2026-08-05 (20篇)</option><option value="2026-08-04.html" >2026-08-04 (20篇)</option><option value="2026-08-03.html" >2026-08-03 (20篇)</option><option value="2026-08-02.html" >2026-08-02 (20篇)</option><option value="2026-08-01.html" >2026-08-01 (20篇)</option><option value="2026-07-31.html" >2026-07-31 (20篇)</option><option value="2026-07-30.html" >2026-07-30 (20篇)</option><option value="2026-07-29.html" >2026-07-29 (20篇)</option><option value="2026-07-28.html" >2026-07-28 (20篇)</option><option value="2026-07-27.html" >2026-07-27 (20篇)</option><option value="2026-07-26.html" >2026-07-26 (20篇)</option><option value="2026-07-25.html" >2026-07-25 (14篇)</option><option value="2026-07-24.html" >2026-07-24 (20篇)</option><option value="2026-07-23.html" >2026-07-23 (20篇)</option><option value="2026-07-22.html" >2026-07-22 (20篇)</option><option value="2026-07-21.html" >2026-07-21 (20篇)</option><option value="2026-07-20.html" >2026-07-20 (20篇)</option><option value="2026-07-19.html" >2026-07-19 (20篇)</option><option value="2026-07-18.html" >2026-07-18 (20篇)</option><option value="2026-07-17.html" >2026-07-17 (20篇)</option><option value="2026-07-16.html" >2026-07-16 (20篇)</option><option value="2026-07-15.html" >2026-07-15 (20篇)</option><option value="2026-07-14.html" >2026-07-14 (20篇)</option><option value="2026-07-13.html" >2026-07-13 (20篇)</option><option value="2026-07-12.html" >2026-07-12 (20篇)</option><option value="2026-07-11.html" >2026-07-11 (14篇)</option><option value="2026-07-10.html" >2026-07-10 (20篇)</option><option value="2026-07-09.html" >2026-07-09 (20篇)</option><option value="2026-07-08.html" >2026-07-08 (19篇)</option><option value="2026-07-07.html" >2026-07-07 (20篇)</option><option value="2026-07-06.html" >2026-07-06 (20篇)</option><option value="2026-07-05.html" >2026-07-05 (20篇)</option><option value="2026-07-04.html" >2026-07-04 (20篇)</option><option value="2026-07-03.html" >2026-07-03 (20篇)</option><option value="2026-07-02.html" >2026-07-02 (20篇)</option><option value="2026-07-01.html" >2026-07-01 (20篇)</option><option value="2026-06-30.html" >2026-06-30 (20篇)</option><option value="2026-06-29.html" >2026-06-29 (20篇)</option><option value="2026-06-28.html" >2026-06-28 (20篇)</option><option value="2026-06-27.html" >2026-06-27 (20篇)</option><option value="2026-06-26.html" >2026-06-26 (20篇)</option><option value="2026-06-25.html" >2026-06-25 (20篇)</option><option value="2026-06-24.html" >2026-06-24 (20篇)</option><option value="2026-06-23.html" >2026-06-23 (20篇)</option><option value="2026-06-22.html" >2026-06-22 (18篇)</option><option value="2026-06-21.html" >2026-06-21 (18篇)</option><option value="2026-06-20.html" >2026-06-20 (20篇)</option><option value="2026-06-19.html" >2026-06-19 (19篇)</option><option value="2026-06-18.html" >2026-06-18 (20篇)</option><option value="2026-06-17.html" >2026-06-17 (20篇)</option><option value="2026-06-16.html" >2026-06-16 (19篇)</option><option value="2026-06-15.html" >2026-06-15 (20篇)</option><option value="2026-06-14.html" >2026-06-14 (20篇)</option><option value="2026-06-13.html" >2026-06-13 (20篇)</option><option value="2026-06-12.html" >2026-06-12 (20篇)</option><option value="2026-06-11.html" >2026-06-11 (20篇)</option><option value="2026-06-10.html" >2026-06-10 (20篇)</option><option value="2026-06-09.html" >2026-06-09 (19篇)</option><option value="2026-06-08.html" >2026-06-08 (20篇)</option><option value="2026-06-07.html" >2026-06-07 (20篇)</option><option value="2026-06-06.html" >2026-06-06 (11篇)</option><option value="2026-06-05.html" >2026-06-05 (20篇)</option><option value="2026-06-04.html" >2026-06-04 (20篇)</option><option value="2026-06-03.html" >2026-06-03 (20篇)</option><option value="2026-06-02.html" >2026-06-02 (20篇)</option><option value="2026-06-01.html" >2026-06-01 (20篇)</option><option value="2026-05-31.html" >2026-05-31 (20篇)</option><option value="2026-05-30.html" >2026-05-30 (20篇)</option><option value="2026-05-29.html" >2026-05-29 (20篇)</option><option value="2026-05-28.html" >2026-05-28 (20篇)</option><option value="2026-05-27.html" >2026-05-27 (20篇)</option><option value="2026-05-25.html" >2026-05-25 (17篇)</option><option value="2026-05-22.html" >2026-05-22 (15篇)</option>
-        </select>
-            </div>
-        </div>
-    </nav>
+  <a class="skip-link" href="#content">跳到内容</a>
+  <header class="site-header" id="top">
+    <div class="page-shell header-inner">
+      <a class="site-brand" href="../index.html">
+        <span class="brand-mark"><i class="bi bi-journal-text" aria-hidden="true"></i></span>
+        <span>Daily <strong>arXiv</strong></span>
+      </a>
+      <nav class="header-nav" aria-label="日报导航">
+        <a class="archive-link" href="../history.html"><i class="bi bi-clock-history" aria-hidden="true"></i> <span>历史归档</span></a>
 
-    <div class="container mt-4">
-        <div class="row">
-            <div class="col-lg-8">
-                <h4 class="mb-3">
-                    <i class="bi bi-file-text"></i> 今日论文
-                    <span class="badge bg-secondary">8 篇</span>
-                </h4>
-                <div class="row">
-                    
-        <div class="col-md-6 mb-4">
-            <div class="card h-100 shadow-sm">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-start mb-2">
-                        <h5 class="card-title mb-0 flex-grow-1">
-                            <a href="#" onclick="showModal('modal-0'); return false;" class="text-decoration-none text-dark">
-                                Modality Maturity Index: A benchmark for assessing multimodal capabilities of omni models
-                            </a>
-                        </h5>
-                        <div class="ms-2 text-nowrap" title="相关度: 0.51">
-                            <span class="text-success">★★★★★</span> <small class="text-muted">(0.51)</small>
-                        </div>
-                    </div>
-                    <div class="mb-2"><span class="badge bg-secondary">cs.CV</span> </div>
-                    <p class="text-muted small mb-2">
-                        <i class="bi bi-person"></i> Rohit Patel, Dieuwke Hupkes, Sloan Strader<br>
-                        <i class="bi bi-calendar"></i> Sat,
-                    </p>
-                    <p class="card-text small">arXiv:2608.26317v1 Announce Type: new 
-Abstract: Frontier language models are increasingly marketed as omni systems that can perceive and respond across modalities. Existing evaluation frameworks, how...</p>
-                    <div class="alert alert-info py-2 mb-0" style="font-size: 0.85rem;">
-                        <strong>AI 总结：</strong>研究问题：评估全模态模型的多模态能力。  
-主要方法：提出MMI基准，包含893个问题，覆盖五种模态及多模态输入输出组合。  
-关键贡献：引入MMI值和MPS分数，分别衡量模态生成质量和内容正确性。
-                    </div>
-                </div>
-                <div class="card-footer bg-transparent">
-                    <a href="#" onclick="showModal('modal-0'); return false;" class="btn btn-sm btn-outline-primary me-1">
-                        <i class="bi bi-info-circle"></i> 详情
-                    </a>
-                    <a href="https://arxiv.org/pdf/2608.26317" target="_blank" class="btn btn-sm btn-outline-danger">
-                        <i class="bi bi-file-pdf"></i> PDF
-                    </a>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6 mb-4">
-            <div class="card h-100 shadow-sm">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-start mb-2">
-                        <h5 class="card-title mb-0 flex-grow-1">
-                            <a href="#" onclick="showModal('modal-1'); return false;" class="text-decoration-none text-dark">
-                                Procedura: Agentic 3D Modeling with Procedural Control
-                            </a>
-                        </h5>
-                        <div class="ms-2 text-nowrap" title="相关度: 0.51">
-                            <span class="text-success">★★★★★</span> <small class="text-muted">(0.51)</small>
-                        </div>
-                    </div>
-                    <div class="mb-2"><span class="badge bg-secondary">cs.CV</span> </div>
-                    <p class="text-muted small mb-2">
-                        <i class="bi bi-person"></i> Youtian Lin, Yikang Yang, Zhanpeng Hu, Mengqi Zhou, Feihu Zhang, Xun Cao, Jiaheng Liu, Yao Yao<br>
-                        <i class="bi bi-calendar"></i> Sat,
-                    </p>
-                    <p class="card-text small">arXiv:2608.26238v1 Announce Type: new 
-Abstract: Native 3D generators now recover impressive mesh geometry from a single image. However, a dense mesh stays soft where a machined object should be sharp...</p>
-                    <div class="alert alert-info py-2 mb-0" style="font-size: 0.85rem;">
-                        <strong>AI 总结：</strong>研究问题：从单张图像生成具有清晰边缘、部件分解和可编辑参数的3D模型。
-主要方法：提出Procedura框架，利用LLM将3D形状编写为程序化装配体，通过部件图规划、编译检查及视觉批评器迭代优化。
-关键贡献：在P3D-Bench和MechBench-36上优于现有方法，生成最清晰的边缘和可验证的装配结构。
-                    </div>
-                </div>
-                <div class="card-footer bg-transparent">
-                    <a href="#" onclick="showModal('modal-1'); return false;" class="btn btn-sm btn-outline-primary me-1">
-                        <i class="bi bi-info-circle"></i> 详情
-                    </a>
-                    <a href="https://arxiv.org/pdf/2608.26238" target="_blank" class="btn btn-sm btn-outline-danger">
-                        <i class="bi bi-file-pdf"></i> PDF
-                    </a>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6 mb-4">
-            <div class="card h-100 shadow-sm">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-start mb-2">
-                        <h5 class="card-title mb-0 flex-grow-1">
-                            <a href="#" onclick="showModal('modal-2'); return false;" class="text-decoration-none text-dark">
-                                Finding the Right Evidence: Factor-Guided Coarse-to-Fine Reasoning for Long Videos
-                            </a>
-                        </h5>
-                        <div class="ms-2 text-nowrap" title="相关度: 0.49">
-                            <span class="text-success">★★★★☆</span> <small class="text-muted">(0.49)</small>
-                        </div>
-                    </div>
-                    <div class="mb-2"><span class="badge bg-secondary">cs.CV</span> </div>
-                    <p class="text-muted small mb-2">
-                        <i class="bi bi-person"></i> Baixuan Xu, Yinyui Xu, Tianshi Zheng, Zhaowei Wang, Weiqi Wang, Haochen Shi, Jiayu Liu, Qing Zong, Xiyu Ren, Xinyu Geng, Zhitao He, Yangqiu Song<br>
-                        <i class="bi bi-calendar"></i> Sat,
-                    </p>
-                    <p class="card-text small">arXiv:2608.26355v1 Announce Type: new 
-Abstract: While LVLMs rapidly improve, long-video question answering still remains challenging: relevant evidence is sparse, and question-relevant context often ...</p>
-                    <div class="alert alert-info py-2 mb-0" style="font-size: 0.85rem;">
-                        <strong>AI 总结：</strong>研究问题：长视频问答中证据稀疏且难以区分正确选项。  
-主要方法：提出PACE框架，分两阶段进行因子引导的粗到细推理，先索引片段描述，再对比候选答案获取验证线索。  
-关键贡献：在MMR-V上以Qwen3-VL为骨干达到42.6%准确率，恢复66.9%标注线索，优于直接推理和现有智能体系统。
-                    </div>
-                </div>
-                <div class="card-footer bg-transparent">
-                    <a href="#" onclick="showModal('modal-2'); return false;" class="btn btn-sm btn-outline-primary me-1">
-                        <i class="bi bi-info-circle"></i> 详情
-                    </a>
-                    <a href="https://arxiv.org/pdf/2608.26355" target="_blank" class="btn btn-sm btn-outline-danger">
-                        <i class="bi bi-file-pdf"></i> PDF
-                    </a>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6 mb-4">
-            <div class="card h-100 shadow-sm">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-start mb-2">
-                        <h5 class="card-title mb-0 flex-grow-1">
-                            <a href="#" onclick="showModal('modal-3'); return false;" class="text-decoration-none text-dark">
-                                HUG-VIS: A Multimodal Benchmark for Human-centered Understanding and Generation in Visual Intelligence
-                            </a>
-                        </h5>
-                        <div class="ms-2 text-nowrap" title="相关度: 0.46">
-                            <span class="text-success">★★★★☆</span> <small class="text-muted">(0.46)</small>
-                        </div>
-                    </div>
-                    <div class="mb-2"><span class="badge bg-secondary">cs.CV</span> </div>
-                    <p class="text-muted small mb-2">
-                        <i class="bi bi-person"></i> Fei Ma, Zebang Cheng, Minghui Li, Hongbo Xu, Yuyong Tan, Yihua Shao, Hanling Wang, Zhou Liu, Yuqing Gao, Dong Wang, Long Ma, Laizhong Cui, Nicu Sebe, Qi Tian<br>
-                        <i class="bi bi-calendar"></i> Sat,
-                    </p>
-                    <p class="card-text small">arXiv:2608.26517v1 Announce Type: new 
-Abstract: Visual intelligence seeks to perceive, interpret, and synthesize the visual world and is central to modern computer vision. Human-centered visual intel...</p>
-                    <div class="alert alert-info py-2 mb-0" style="font-size: 0.85rem;">
-                        <strong>AI 总结：</strong>研究问题：现有资源任务特定，缺乏统一基准支持人类中心的视觉理解与生成。  
-主要方法：构建HUG-VIS基准，包含8400段半身视频，同步视频、音频、文本和alpha遮罩。  
-关键贡献：提供统一多模态基准，覆盖情感识别、视频生成、语音克隆和视频抠图四任务。
-                    </div>
-                </div>
-                <div class="card-footer bg-transparent">
-                    <a href="#" onclick="showModal('modal-3'); return false;" class="btn btn-sm btn-outline-primary me-1">
-                        <i class="bi bi-info-circle"></i> 详情
-                    </a>
-                    <a href="https://arxiv.org/pdf/2608.26517" target="_blank" class="btn btn-sm btn-outline-danger">
-                        <i class="bi bi-file-pdf"></i> PDF
-                    </a>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6 mb-4">
-            <div class="card h-100 shadow-sm">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-start mb-2">
-                        <h5 class="card-title mb-0 flex-grow-1">
-                            <a href="#" onclick="showModal('modal-4'); return false;" class="text-decoration-none text-dark">
-                                Video-FLAIR: Not Whether to Reason, But How
-                            </a>
-                        </h5>
-                        <div class="ms-2 text-nowrap" title="相关度: 0.46">
-                            <span class="text-success">★★★★☆</span> <small class="text-muted">(0.46)</small>
-                        </div>
-                    </div>
-                    <div class="mb-2"><span class="badge bg-secondary">cs.CV</span> </div>
-                    <p class="text-muted small mb-2">
-                        <i class="bi bi-person"></i> Yogesh Kulkarni, Pooyan Fazli<br>
-                        <i class="bi bi-calendar"></i> Sat,
-                    </p>
-                    <p class="card-text small">arXiv:2608.26495v1 Announce Type: new 
-Abstract: Multimodal queries can require different types of reasoning. Some can be answered via perceptual reasoning, extracting information directly from the vi...</p>
-                    <div class="alert alert-info py-2 mb-0" style="font-size: 0.85rem;">
-                        <strong>AI 总结：</strong>研究问题：多模态查询需不同推理类型，现有方法统一策略导致低效。
-主要方法：提出Video-FLAIR框架，用强化学习为每个查询选择最佳推理模式。
-关键贡献：准确率提升5.4%，平均token使用降至95，显著优于基线。
-                    </div>
-                </div>
-                <div class="card-footer bg-transparent">
-                    <a href="#" onclick="showModal('modal-4'); return false;" class="btn btn-sm btn-outline-primary me-1">
-                        <i class="bi bi-info-circle"></i> 详情
-                    </a>
-                    <a href="https://arxiv.org/pdf/2608.26495" target="_blank" class="btn btn-sm btn-outline-danger">
-                        <i class="bi bi-file-pdf"></i> PDF
-                    </a>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6 mb-4">
-            <div class="card h-100 shadow-sm">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-start mb-2">
-                        <h5 class="card-title mb-0 flex-grow-1">
-                            <a href="#" onclick="showModal('modal-5'); return false;" class="text-decoration-none text-dark">
-                                Systematic Literature Review of Machine Learning Models and Applications for Text Recognition
-                            </a>
-                        </h5>
-                        <div class="ms-2 text-nowrap" title="相关度: 0.45">
-                            <span class="text-success">★★★★☆</span> <small class="text-muted">(0.45)</small>
-                        </div>
-                    </div>
-                    <div class="mb-2"><span class="badge bg-secondary">cs.CV</span> </div>
-                    <p class="text-muted small mb-2">
-                        <i class="bi bi-person"></i> Nuzhat Khan, Ab Al-Hadi Ab Rahman, Shahriyar Masud Rizvi, Ibrahim Yousef Alshareef, Muhammad Nadzir Marsono, Muhammad Paend Bakht, Mohd Shahrizal Rusli, Shahidatul Sadiah<br>
-                        <i class="bi bi-calendar"></i> Sat,
-                    </p>
-                    <p class="card-text small">arXiv:2608.26500v1 Announce Type: new 
-Abstract: Optical Character Recognition (OCR) for text recognition using machine vision has significantly improved, particularly when handling heterogeneous text...</p>
-                    <div class="alert alert-info py-2 mb-0" style="font-size: 0.85rem;">
-                        <strong>AI 总结：</strong>研究问题：OCR技术十年演进评估
-主要方法：基于PRISMA指南系统综述97篇研究
-关键贡献：揭示AI模型从传统到现代的过渡及多语言处理进展
-                    </div>
-                </div>
-                <div class="card-footer bg-transparent">
-                    <a href="#" onclick="showModal('modal-5'); return false;" class="btn btn-sm btn-outline-primary me-1">
-                        <i class="bi bi-info-circle"></i> 详情
-                    </a>
-                    <a href="https://arxiv.org/pdf/2608.26500" target="_blank" class="btn btn-sm btn-outline-danger">
-                        <i class="bi bi-file-pdf"></i> PDF
-                    </a>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6 mb-4">
-            <div class="card h-100 shadow-sm">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-start mb-2">
-                        <h5 class="card-title mb-0 flex-grow-1">
-                            <a href="#" onclick="showModal('modal-6'); return false;" class="text-decoration-none text-dark">
-                                Visual Information-Guided Parallel Decoding for Diffusion Multimodal Large Language Models
-                            </a>
-                        </h5>
-                        <div class="ms-2 text-nowrap" title="相关度: 0.43">
-                            <span class="text-success">★★★★☆</span> <small class="text-muted">(0.43)</small>
-                        </div>
-                    </div>
-                    <div class="mb-2"><span class="badge bg-secondary">cs.CV</span> </div>
-                    <p class="text-muted small mb-2">
-                        <i class="bi bi-person"></i> Insu Lee, Wooje Park, Wonseok Shin, Jinwoo Son, Byonghyo Shim<br>
-                        <i class="bi bi-calendar"></i> Sat,
-                    </p>
-                    <p class="card-text small">arXiv:2608.26580v1 Announce Type: new 
-Abstract: Diffusion multimodal large language models (dMLLMs) have recently emerged as a new decoding paradigm for multimodal generation. Starting from a fully m...</p>
-                    <div class="alert alert-info py-2 mb-0" style="font-size: 0.85rem;">
-                        <strong>AI 总结：</strong>研究问题：提升扩散多模态大语言模型解码质量
-主要方法：提出VIG-Sampler，根据令牌对图像令牌的注意力优先解码，并惩罚与已选令牌图像注意力分布相似的候选令牌
-关键贡献：在7个基准测试上平均提升19.3 CIDEr点
-                    </div>
-                </div>
-                <div class="card-footer bg-transparent">
-                    <a href="#" onclick="showModal('modal-6'); return false;" class="btn btn-sm btn-outline-primary me-1">
-                        <i class="bi bi-info-circle"></i> 详情
-                    </a>
-                    <a href="https://arxiv.org/pdf/2608.26580" target="_blank" class="btn btn-sm btn-outline-danger">
-                        <i class="bi bi-file-pdf"></i> PDF
-                    </a>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6 mb-4">
-            <div class="card h-100 shadow-sm">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-start mb-2">
-                        <h5 class="card-title mb-0 flex-grow-1">
-                            <a href="#" onclick="showModal('modal-7'); return false;" class="text-decoration-none text-dark">
-                                Who Remains, What Changes: Identity Anchored Composed Gait Retrieval
-                            </a>
-                        </h5>
-                        <div class="ms-2 text-nowrap" title="相关度: 0.42">
-                            <span class="text-success">★★★★☆</span> <small class="text-muted">(0.42)</small>
-                        </div>
-                    </div>
-                    <div class="mb-2"><span class="badge bg-secondary">cs.CV</span> </div>
-                    <p class="text-muted small mb-2">
-                        <i class="bi bi-person"></i> Jingchen Fei, Zengbin Wang, Yukun Liu, Muyi Sun, Shibiao Xu, Man Zhang<br>
-                        <i class="bi bi-calendar"></i> Sat,
-                    </p>
-                    <p class="card-text small">arXiv:2608.26632v1 Announce Type: new 
-Abstract: Gait recognition has achieved remarkable progress, yet existing methods remain confined to rigid visual matching and often overlook the potential of na...</p>
-                    <div class="alert alert-info py-2 mb-0" style="font-size: 0.85rem;">
-                        <strong>AI 总结：</strong>研究问题：基于自然语言指令的步态检索任务（CoGR）  
-主要方法：提出ComposeGait框架，包含身份锚定和部件感知身份适配器（PIA）  
-关键贡献：构建首个步态语言数据集，实现身份保持的跨模态步态检索
-                    </div>
-                </div>
-                <div class="card-footer bg-transparent">
-                    <a href="#" onclick="showModal('modal-7'); return false;" class="btn btn-sm btn-outline-primary me-1">
-                        <i class="bi bi-info-circle"></i> 详情
-                    </a>
-                    <a href="https://arxiv.org/pdf/2608.26632" target="_blank" class="btn btn-sm btn-outline-danger">
-                        <i class="bi bi-file-pdf"></i> PDF
-                    </a>
-                </div>
-            </div>
-        </div>
-                </div>
-            </div>
-
-            <div class="col-lg-4">
-                <div class="card mb-4">
-                    <div class="card-header bg-info text-white">
-                        <i class="bi bi-tags"></i> 热门关键词
-                    </div>
-                    <div class="card-body">
-                        <p class="text-muted">暂无数据</p>
-                    </div>
-                </div>
-
-                <div class="card mb-4">
-                    <div class="card-header bg-success text-white">
-                        <i class="bi bi-bar-chart"></i> 研究类别
-                    </div>
-                    <div class="card-body">
-                        <p class="text-muted">暂无数据</p>
-                    </div>
-                </div>
-
-                <div class="card mb-4">
-                    <div class="card-header bg-warning text-dark">
-                        <i class="bi bi-cloud"></i> 词云
-                    </div>
-                    <div class="card-body text-center">
-                        <img src="../data/analysis/wordcloud_20260829_073933.png" class="img-fluid" alt="词云">
-                    </div>
-                </div>
-            </div>
-        </div>
+      <div class="date-control">
+        <i class="bi bi-calendar3" aria-hidden="true"></i>
+        <select class="date-selector" id="digest-date" aria-label="切换日期"><option value="2026-12-02.html">2026-12-02</option><option value="2026-12-01.html">2026-12-01</option><option value="2026-11-30.html">2026-11-30</option><option value="2026-11-29.html">2026-11-29</option><option value="2026-11-28.html">2026-11-28</option><option value="2026-11-27.html">2026-11-27</option><option value="2026-11-26.html">2026-11-26</option><option value="2026-11-25.html">2026-11-25</option><option value="2026-11-24.html">2026-11-24</option><option value="2026-11-23.html">2026-11-23</option><option value="2026-11-22.html">2026-11-22</option><option value="2026-11-21.html">2026-11-21</option><option value="2026-11-20.html">2026-11-20</option><option value="2026-11-19.html">2026-11-19</option><option value="2026-11-18.html">2026-11-18</option><option value="2026-11-17.html">2026-11-17</option><option value="2026-11-16.html">2026-11-16</option><option value="2026-11-15.html">2026-11-15</option><option value="2026-11-14.html">2026-11-14</option><option value="2026-11-13.html">2026-11-13</option><option value="2026-11-12.html">2026-11-12</option><option value="2026-11-11.html">2026-11-11</option><option value="2026-11-10.html">2026-11-10</option><option value="2026-11-09.html">2026-11-09</option><option value="2026-11-08.html">2026-11-08</option><option value="2026-11-07.html">2026-11-07</option><option value="2026-11-06.html">2026-11-06</option><option value="2026-11-05.html">2026-11-05</option><option value="2026-11-04.html">2026-11-04</option><option value="2026-11-03.html">2026-11-03</option><option value="2026-11-02.html">2026-11-02</option><option value="2026-11-01.html">2026-11-01</option><option value="2026-10-31.html">2026-10-31</option><option value="2026-10-30.html">2026-10-30</option><option value="2026-10-29.html">2026-10-29</option><option value="2026-10-28.html">2026-10-28</option><option value="2026-10-27.html">2026-10-27</option><option value="2026-10-26.html">2026-10-26</option><option value="2026-10-25.html">2026-10-25</option><option value="2026-10-24.html">2026-10-24</option><option value="2026-10-23.html">2026-10-23</option><option value="2026-10-22.html">2026-10-22</option><option value="2026-10-21.html">2026-10-21</option><option value="2026-10-20.html">2026-10-20</option><option value="2026-10-19.html">2026-10-19</option><option value="2026-10-18.html">2026-10-18</option><option value="2026-10-17.html">2026-10-17</option><option value="2026-10-16.html">2026-10-16</option><option value="2026-10-15.html">2026-10-15</option><option value="2026-10-14.html">2026-10-14</option><option value="2026-10-13.html">2026-10-13</option><option value="2026-10-12.html">2026-10-12</option><option value="2026-10-11.html">2026-10-11</option><option value="2026-10-10.html">2026-10-10</option><option value="2026-10-09.html">2026-10-09</option><option value="2026-10-08.html">2026-10-08</option><option value="2026-10-07.html">2026-10-07</option><option value="2026-10-06.html">2026-10-06</option><option value="2026-10-05.html">2026-10-05</option><option value="2026-10-04.html">2026-10-04</option><option value="2026-10-03.html">2026-10-03</option><option value="2026-10-02.html">2026-10-02</option><option value="2026-10-01.html">2026-10-01</option><option value="2026-09-30.html">2026-09-30</option><option value="2026-09-29.html">2026-09-29</option><option value="2026-09-28.html">2026-09-28</option><option value="2026-09-27.html">2026-09-27</option><option value="2026-09-26.html">2026-09-26</option><option value="2026-09-25.html">2026-09-25</option><option value="2026-09-24.html">2026-09-24</option><option value="2026-09-23.html">2026-09-23</option><option value="2026-09-22.html">2026-09-22</option><option value="2026-09-21.html">2026-09-21</option><option value="2026-09-20.html">2026-09-20</option><option value="2026-09-19.html">2026-09-19</option><option value="2026-09-18.html">2026-09-18</option><option value="2026-09-17.html">2026-09-17</option><option value="2026-09-16.html">2026-09-16</option><option value="2026-09-15.html">2026-09-15</option><option value="2026-09-14.html">2026-09-14</option><option value="2026-09-13.html">2026-09-13</option><option value="2026-09-12.html">2026-09-12</option><option value="2026-09-11.html">2026-09-11</option><option value="2026-09-10.html">2026-09-10</option><option value="2026-09-09.html">2026-09-09</option><option value="2026-09-08.html">2026-09-08</option><option value="2026-09-07.html">2026-09-07</option><option value="2026-09-06.html">2026-09-06</option><option value="2026-09-05.html">2026-09-05</option><option value="2026-09-04.html">2026-09-04</option><option value="2026-09-03.html">2026-09-03</option><option value="2026-09-02.html">2026-09-02</option><option value="2026-09-01.html">2026-09-01</option><option value="2026-08-31.html">2026-08-31</option><option value="2026-08-30.html">2026-08-30</option><option value="2026-08-29.html" selected>2026-08-29</option><option value="2026-08-28.html">2026-08-28</option><option value="2026-08-27.html">2026-08-27</option><option value="2026-08-26.html">2026-08-26</option><option value="2026-08-25.html">2026-08-25</option><option value="2026-08-24.html">2026-08-24</option><option value="2026-08-23.html">2026-08-23</option><option value="2026-08-22.html">2026-08-22</option><option value="2026-08-21.html">2026-08-21</option><option value="2026-08-20.html">2026-08-20</option><option value="2026-08-19.html">2026-08-19</option><option value="2026-08-18.html">2026-08-18</option><option value="2026-08-17.html">2026-08-17</option><option value="2026-08-16.html">2026-08-16</option><option value="2026-08-15.html">2026-08-15</option><option value="2026-08-14.html">2026-08-14</option><option value="2026-08-13.html">2026-08-13</option><option value="2026-08-12.html">2026-08-12</option><option value="2026-08-11.html">2026-08-11</option><option value="2026-08-10.html">2026-08-10</option><option value="2026-08-09.html">2026-08-09</option><option value="2026-08-08.html">2026-08-08</option><option value="2026-08-07.html">2026-08-07</option><option value="2026-08-06.html">2026-08-06</option><option value="2026-08-05.html">2026-08-05</option><option value="2026-08-04.html">2026-08-04</option><option value="2026-08-03.html">2026-08-03</option><option value="2026-08-02.html">2026-08-02</option><option value="2026-08-01.html">2026-08-01</option><option value="2026-07-31.html">2026-07-31</option><option value="2026-07-30.html">2026-07-30</option><option value="2026-07-29.html">2026-07-29</option><option value="2026-07-28.html">2026-07-28</option><option value="2026-07-27.html">2026-07-27</option><option value="2026-07-26.html">2026-07-26</option><option value="2026-07-25.html">2026-07-25</option><option value="2026-07-24.html">2026-07-24</option><option value="2026-07-23.html">2026-07-23</option><option value="2026-07-22.html">2026-07-22</option><option value="2026-07-21.html">2026-07-21</option><option value="2026-07-20.html">2026-07-20</option><option value="2026-07-19.html">2026-07-19</option><option value="2026-07-18.html">2026-07-18</option><option value="2026-07-17.html">2026-07-17</option><option value="2026-07-16.html">2026-07-16</option><option value="2026-07-15.html">2026-07-15</option><option value="2026-07-14.html">2026-07-14</option><option value="2026-07-13.html">2026-07-13</option><option value="2026-07-12.html">2026-07-12</option><option value="2026-07-11.html">2026-07-11</option><option value="2026-07-10.html">2026-07-10</option><option value="2026-07-09.html">2026-07-09</option><option value="2026-07-08.html">2026-07-08</option><option value="2026-07-07.html">2026-07-07</option><option value="2026-07-06.html">2026-07-06</option><option value="2026-07-05.html">2026-07-05</option><option value="2026-07-04.html">2026-07-04</option><option value="2026-07-03.html">2026-07-03</option><option value="2026-07-02.html">2026-07-02</option><option value="2026-07-01.html">2026-07-01</option><option value="2026-06-30.html">2026-06-30</option><option value="2026-06-29.html">2026-06-29</option><option value="2026-06-28.html">2026-06-28</option><option value="2026-06-27.html">2026-06-27</option><option value="2026-06-26.html">2026-06-26</option><option value="2026-06-25.html">2026-06-25</option><option value="2026-06-24.html">2026-06-24</option><option value="2026-06-23.html">2026-06-23</option><option value="2026-06-22.html">2026-06-22</option><option value="2026-06-21.html">2026-06-21</option><option value="2026-06-20.html">2026-06-20</option><option value="2026-06-19.html">2026-06-19</option><option value="2026-06-18.html">2026-06-18</option><option value="2026-06-17.html">2026-06-17</option><option value="2026-06-16.html">2026-06-16</option><option value="2026-06-15.html">2026-06-15</option><option value="2026-06-14.html">2026-06-14</option><option value="2026-06-13.html">2026-06-13</option><option value="2026-06-12.html">2026-06-12</option><option value="2026-06-11.html">2026-06-11</option><option value="2026-06-10.html">2026-06-10</option><option value="2026-06-09.html">2026-06-09</option><option value="2026-06-08.html">2026-06-08</option><option value="2026-06-07.html">2026-06-07</option><option value="2026-06-06.html">2026-06-06</option><option value="2026-06-05.html">2026-06-05</option><option value="2026-06-04.html">2026-06-04</option><option value="2026-06-03.html">2026-06-03</option><option value="2026-06-02.html">2026-06-02</option><option value="2026-06-01.html">2026-06-01</option><option value="2026-05-31.html">2026-05-31</option><option value="2026-05-30.html">2026-05-30</option><option value="2026-05-29.html">2026-05-29</option><option value="2026-05-28.html">2026-05-28</option><option value="2026-05-27.html">2026-05-27</option><option value="2026-05-25.html">2026-05-25</option><option value="2026-05-22.html">2026-05-22</option></select>
+      </div>
+      </nav>
     </div>
+  </header>
+  <main class="page-shell" id="content">
 
-    <!-- 详情弹窗 -->
-    
-        <div class="modal fade" id="modal-0" tabindex="-1">
-            <div class="modal-dialog modal-lg">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title">Modality Maturity Index: A benchmark for assessing multimodal capabilities of omni models</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                    </div>
-                    <div class="modal-body">
-                        <div class="mb-3">
-                            <span class="badge bg-primary me-2">相关度 <span class="text-success">★★★★★</span> <small class="text-muted">(0.51)</small></span>
-                        </div>
-                        <p><strong>作者：</strong>Rohit Patel, Dieuwke Hupkes, Sloan Strader</p>
-                        <p><strong>发布日期：</strong>Sat,</p>
-                        <p><strong>类别：</strong><span class="badge bg-secondary">cs.CV</span> </p>
-                        <hr>
-                        <h6>摘要</h6>
-                        <p>arXiv:2608.26317v1 Announce Type: new 
-Abstract: Frontier language models are increasingly marketed as omni systems that can perceive and respond across modalities. Existing evaluation frameworks, however, focus almost exclusively on bimodal understanding, typically text plus one other modality. We propose the Modality Maturity Index (MMI), a benchmark designed to evaluate the multimodal capabilities of large language models across five modalities (text, image, audio, video and document) and combinations of up to three modalities in both inputs and outputs. MMI consists of 893 questions, each carefully crafted to require the model to demonstrate its understanding of multiple input modalities and to generate responses that incorporate various output formats. The questions are designed to be self-contained, with clear expectations for the correct modality or mix of modalities required for an accurate response. Every MMI prompt carries human-authored rubric criteria for each output modality expected in the response; a model's MMI Value expresses the average of the per-modality scores for each prompt. Because low scores can reflect either failure to generate a modality (lack of presence) or failure to generate correct content, we introduce also a supplementary Modality Presence Score (MPS), a per-prompt F1 over the expected output modalities. Applying MMI to five frontier multimodal models, we find that the MPS ranges from only 15.6 (Claude Opus 4.6) to 34.9 (GPT-5.4). Given the low availability of returned modalities to even grade, we report MPS as our main result pending model improvements. To assess the viability of judging output correctness with LLM judges and rubrics, we run a separate experiment with custom generation tools. On the assets that generates, we find that an LLM judge applying the rubrics agrees with rubric-blind human annotators (who score the outputs directly and never see the criteria) on 70.8% of judgments.</p>
-                        <hr>
-                        <div class="alert alert-info">
-                            <h6><i class="bi bi-robot"></i> AI 总结</h6>
-                            <p class="mb-0">研究问题：评估全模态模型的多模态能力。  
-主要方法：提出MMI基准，包含893个问题，覆盖五种模态及多模态输入输出组合。  
+    <section class="hero" aria-labelledby="issue-heading">
+      <div class="hero-copy">
+        <p class="hero-date"><time datetime="2026-08-29">2026.08.29</time> <span>星期六</span></p>
+        <h1 id="issue-heading">每日论文<span>精选</span></h1>
+        <p class="hero-description">从 arXiv 追踪与你研究方向相关的论文。</p>
+        <div class="hero-stats"><span><strong>8</strong> 篇论文</span><span><strong>1</strong> 个研究方向</span></div>
+      </div>
+      <div class="hero-media"><img src="../assets/digest-cover.webp" alt="" fetchpriority="high"></div>
+    </section>
+    <div class="digest-layout">
+      <section class="paper-section" aria-labelledby="paper-heading">
+        <div class="section-heading"><h2 id="paper-heading">本期论文</h2><span>按相关度降序</span></div>
+        <div class="paper-grid">
+        <article class="paper-card">
+          <div class="paper-top"><div class="paper-tags"><span class="paper-tag">cs.CV</span></div><span class="paper-score" title="相关度" aria-label="相关度 0.51"><i class="bi bi-graph-up" aria-hidden="true"></i> 0.51</span></div>
+          <h3 class="paper-title"><button class="text-button" type="button" data-dialog="paper-0">Modality Maturity Index: A benchmark for assessing multimodal capabilities of omni models</button></h3>
+          <p class="paper-authors">Rohit Patel, Dieuwke Hupkes, Sloan Strader</p>
+
+          <div class="paper-summary">
+            <p class="summary-label"><i class="bi bi-stars" aria-hidden="true"></i> AI 摘要</p>
+            <p class="summary-text">研究问题：评估全模态模型的多模态能力。
+主要方法：提出MMI基准，包含893个问题，覆盖五种模态及多模态输入输出组合。
 关键贡献：引入MMI值和MPS分数，分别衡量模态生成质量和内容正确性。</p>
-                        </div>
-                    </div>
-                    <div class="modal-footer">
-                        <a href="https://arxiv.org/abs/2608.26317" target="_blank" class="btn btn-outline-secondary">
-                            <i class="bi bi-link-45deg"></i> arXiv 页面
-                        </a>
-                        <a href="https://arxiv.org/pdf/2608.26317" target="_blank" class="btn btn-primary">
-                            <i class="bi bi-file-pdf"></i> 查看 PDF
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="modal fade" id="modal-1" tabindex="-1">
-            <div class="modal-dialog modal-lg">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title">Procedura: Agentic 3D Modeling with Procedural Control</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                    </div>
-                    <div class="modal-body">
-                        <div class="mb-3">
-                            <span class="badge bg-primary me-2">相关度 <span class="text-success">★★★★★</span> <small class="text-muted">(0.51)</small></span>
-                        </div>
-                        <p><strong>作者：</strong>Youtian Lin, Yikang Yang, Zhanpeng Hu, Mengqi Zhou, Feihu Zhang, Xun Cao, Jiaheng Liu, Yao Yao</p>
-                        <p><strong>发布日期：</strong>Sat,</p>
-                        <p><strong>类别：</strong><span class="badge bg-secondary">cs.CV</span> </p>
-                        <hr>
-                        <h6>摘要</h6>
-                        <p>arXiv:2608.26238v1 Announce Type: new 
-Abstract: Native 3D generators now recover impressive mesh geometry from a single image. However, a dense mesh stays soft where a machined object should be sharp, it carries no part decomposition, and it exposes no parameter a user could edit. To address this, we explore the paradigm of 3D shape as code, leveraging and scaling the coding ability of an LLM for 3D modeling. We introduce Procedura, a novel 3D modeling agent framework that writes an object as a procedural assembly, a parametric program whose named parts are joined by typed, machine-checkable mates. From a text prompt, the agent plans the object as an assembly graph and writes the program part by part, solving each placement from the mated frames rather than guessing it, and admitting a part only once compile, mate, and connectivity checks pass. A decoupled vision critic then refines the assembly one diagnosed fix at a time. Moreover, the same graph carries per-part materials and a simulator-validated articulation. We evaluate on P3D-Bench under its assembly judge, and with the same judge on MechBench-36, our hard-surface benchmark. On both, Procedura outperforms state-of-the-art native 3D generators and every prior 3D-code agent on judged quality, produces the sharpest edges of any method we evaluate, and is the only one whose output is an editable, part-structured program.</p>
-                        <hr>
-                        <div class="alert alert-info">
-                            <h6><i class="bi bi-robot"></i> AI 总结</h6>
-                            <p class="mb-0">研究问题：从单张图像生成具有清晰边缘、部件分解和可编辑参数的3D模型。
+          </div>
+          <div class="paper-actions">
+            <button class="detail-button" type="button" data-dialog="paper-0">查看详情 <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+            <a class="pdf-link" href="https://arxiv.org/pdf/2608.26317" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF</a>
+          </div>
+        </article>
+        <article class="paper-card">
+          <div class="paper-top"><div class="paper-tags"><span class="paper-tag">cs.CV</span></div><span class="paper-score" title="相关度" aria-label="相关度 0.51"><i class="bi bi-graph-up" aria-hidden="true"></i> 0.51</span></div>
+          <h3 class="paper-title"><button class="text-button" type="button" data-dialog="paper-1">Procedura: Agentic 3D Modeling with Procedural Control</button></h3>
+          <p class="paper-authors">Youtian Lin, Yikang Yang, Zhanpeng Hu 等 8 位作者</p>
+
+          <div class="paper-summary">
+            <p class="summary-label"><i class="bi bi-stars" aria-hidden="true"></i> AI 摘要</p>
+            <p class="summary-text">研究问题：从单张图像生成具有清晰边缘、部件分解和可编辑参数的3D模型。
 主要方法：提出Procedura框架，利用LLM将3D形状编写为程序化装配体，通过部件图规划、编译检查及视觉批评器迭代优化。
 关键贡献：在P3D-Bench和MechBench-36上优于现有方法，生成最清晰的边缘和可验证的装配结构。</p>
-                        </div>
-                    </div>
-                    <div class="modal-footer">
-                        <a href="https://arxiv.org/abs/2608.26238" target="_blank" class="btn btn-outline-secondary">
-                            <i class="bi bi-link-45deg"></i> arXiv 页面
-                        </a>
-                        <a href="https://arxiv.org/pdf/2608.26238" target="_blank" class="btn btn-primary">
-                            <i class="bi bi-file-pdf"></i> 查看 PDF
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="modal fade" id="modal-2" tabindex="-1">
-            <div class="modal-dialog modal-lg">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title">Finding the Right Evidence: Factor-Guided Coarse-to-Fine Reasoning for Long Videos</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                    </div>
-                    <div class="modal-body">
-                        <div class="mb-3">
-                            <span class="badge bg-primary me-2">相关度 <span class="text-success">★★★★☆</span> <small class="text-muted">(0.49)</small></span>
-                        </div>
-                        <p><strong>作者：</strong>Baixuan Xu, Yinyui Xu, Tianshi Zheng, Zhaowei Wang, Weiqi Wang, Haochen Shi, Jiayu Liu, Qing Zong, Xiyu Ren, Xinyu Geng, Zhitao He, Yangqiu Song</p>
-                        <p><strong>发布日期：</strong>Sat,</p>
-                        <p><strong>类别：</strong><span class="badge bg-secondary">cs.CV</span> </p>
-                        <hr>
-                        <h6>摘要</h6>
-                        <p>arXiv:2608.26355v1 Announce Type: new 
-Abstract: While LVLMs rapidly improve, long-video question answering still remains challenging: relevant evidence is sparse, and question-relevant context often fails to provide cues that discriminate the correct answer from plausible alternatives. Diagnostic analysis on a manually annotated subset of MMR-V shows that prior agentic systems substantially improve cue retrieval over direct VLM inference yet fail to achieve a corresponding gain in answer accuracy, indicating that the bottleneck lies in option-discriminative evidence rather than topical relevance alone. We propose PACE (Progressive Acquisition of Critical Evidence), a factor-guided framework for long-video evidence acquisition. PACE proceeds in two stages: it first indexes clip-level descriptions guided by question-derived factors without observing the candidate answers; it then uses the candidate answers to derive contrastive cues and queries the index for verification. On MMR-V with the open-source Qwen3-VL backbone, PACE achieves 42.6% accuracy, outperforming direct inference and prior agentic baselines including Deep Video Discovery (DVD). On the same diagnostic subset, PACE recovers 66.9% of the annotated cues, providing empirical evidence that its gains are associated with improved evidence recovery rather than stronger answer-side priors alone. Consistent gains over DVD on LVBench, Video-MME, EgoSchema, and LongVideoBench suggest that option-aware evidence acquisition transfers beyond MMR-V. Code is available at https://github.com/HKUST-KnowComp/PACE.</p>
-                        <hr>
-                        <div class="alert alert-info">
-                            <h6><i class="bi bi-robot"></i> AI 总结</h6>
-                            <p class="mb-0">研究问题：长视频问答中证据稀疏且难以区分正确选项。  
-主要方法：提出PACE框架，分两阶段进行因子引导的粗到细推理，先索引片段描述，再对比候选答案获取验证线索。  
+          </div>
+          <div class="paper-actions">
+            <button class="detail-button" type="button" data-dialog="paper-1">查看详情 <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+            <a class="pdf-link" href="https://arxiv.org/pdf/2608.26238" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF</a>
+          </div>
+        </article>
+        <article class="paper-card">
+          <div class="paper-top"><div class="paper-tags"><span class="paper-tag">cs.CV</span></div><span class="paper-score" title="相关度" aria-label="相关度 0.49"><i class="bi bi-graph-up" aria-hidden="true"></i> 0.49</span></div>
+          <h3 class="paper-title"><button class="text-button" type="button" data-dialog="paper-2">Finding the Right Evidence: Factor-Guided Coarse-to-Fine Reasoning for Long Videos</button></h3>
+          <p class="paper-authors">Baixuan Xu, Yinyui Xu, Tianshi Zheng 等 12 位作者</p>
+
+          <div class="paper-summary">
+            <p class="summary-label"><i class="bi bi-stars" aria-hidden="true"></i> AI 摘要</p>
+            <p class="summary-text">研究问题：长视频问答中证据稀疏且难以区分正确选项。
+主要方法：提出PACE框架，分两阶段进行因子引导的粗到细推理，先索引片段描述，再对比候选答案获取验证线索。
 关键贡献：在MMR-V上以Qwen3-VL为骨干达到42.6%准确率，恢复66.9%标注线索，优于直接推理和现有智能体系统。</p>
-                        </div>
-                    </div>
-                    <div class="modal-footer">
-                        <a href="https://arxiv.org/abs/2608.26355" target="_blank" class="btn btn-outline-secondary">
-                            <i class="bi bi-link-45deg"></i> arXiv 页面
-                        </a>
-                        <a href="https://arxiv.org/pdf/2608.26355" target="_blank" class="btn btn-primary">
-                            <i class="bi bi-file-pdf"></i> 查看 PDF
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="modal fade" id="modal-3" tabindex="-1">
-            <div class="modal-dialog modal-lg">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title">HUG-VIS: A Multimodal Benchmark for Human-centered Understanding and Generation in Visual Intelligence</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                    </div>
-                    <div class="modal-body">
-                        <div class="mb-3">
-                            <span class="badge bg-primary me-2">相关度 <span class="text-success">★★★★☆</span> <small class="text-muted">(0.46)</small></span>
-                        </div>
-                        <p><strong>作者：</strong>Fei Ma, Zebang Cheng, Minghui Li, Hongbo Xu, Yuyong Tan, Yihua Shao, Hanling Wang, Zhou Liu, Yuqing Gao, Dong Wang, Long Ma, Laizhong Cui, Nicu Sebe, Qi Tian</p>
-                        <p><strong>发布日期：</strong>Sat,</p>
-                        <p><strong>类别：</strong><span class="badge bg-secondary">cs.CV</span> </p>
-                        <hr>
-                        <h6>摘要</h6>
-                        <p>arXiv:2608.26517v1 Announce Type: new 
-Abstract: Visual intelligence seeks to perceive, interpret, and synthesize the visual world and is central to modern computer vision. Human-centered visual intelligence is especially demanding because it studies people as expressive, socially situated subjects whose meaning is rarely conveyed by appearance alone. It couples vision with audio and language across four representative tasks: human emotion recognition, human video generation, human voice cloning, and human video matting. Yet existing resources remain task-specific, providing modalities and annotations for individual problems rather than a shared foundation coordinating understanding and generation. This limits multimodal signal use and broader research. We address this gap with HUG-VIS, a unified benchmark for Human-centered Understanding and Generation in Visual Intelligence. It contains 8,400 seated half-body videos of 30 professional actors, each performing the same 280 emotion-action-prompt assignments under a controlled Mandarin studio protocol, with synchronized video, audio, text, and alpha mattes. We evaluate diverse open- and closed-source models across the four tasks under a unified zero-shot protocol using automatic metrics, criterion-specific mean opinion scores, and multiple cross-task analyses. Results show that (i) linguistic content dominates current emotion recognition, while purely visual affect recognition is weakest; (ii) in video generation and voice cloning, automatic metrics and human judgment agree overall but differ in their top rankings, requiring joint reporting; (iii) boundary fidelity under motion is the main remaining obstacle for human matting; and (iv) task difficulty varies across emotions, models, and metrics, with notable cross-task correlations. The dataset and results are available at https://github.com/GML-MMGroup/HUG-VIS.</p>
-                        <hr>
-                        <div class="alert alert-info">
-                            <h6><i class="bi bi-robot"></i> AI 总结</h6>
-                            <p class="mb-0">研究问题：现有资源任务特定，缺乏统一基准支持人类中心的视觉理解与生成。  
-主要方法：构建HUG-VIS基准，包含8400段半身视频，同步视频、音频、文本和alpha遮罩。  
+          </div>
+          <div class="paper-actions">
+            <button class="detail-button" type="button" data-dialog="paper-2">查看详情 <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+            <a class="pdf-link" href="https://arxiv.org/pdf/2608.26355" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF</a>
+          </div>
+        </article>
+        <article class="paper-card">
+          <div class="paper-top"><div class="paper-tags"><span class="paper-tag">cs.CV</span></div><span class="paper-score" title="相关度" aria-label="相关度 0.46"><i class="bi bi-graph-up" aria-hidden="true"></i> 0.46</span></div>
+          <h3 class="paper-title"><button class="text-button" type="button" data-dialog="paper-3">HUG-VIS: A Multimodal Benchmark for Human-centered Understanding and Generation in Visual Intelligence</button></h3>
+          <p class="paper-authors">Fei Ma, Zebang Cheng, Minghui Li 等 14 位作者</p>
+
+          <div class="paper-summary">
+            <p class="summary-label"><i class="bi bi-stars" aria-hidden="true"></i> AI 摘要</p>
+            <p class="summary-text">研究问题：现有资源任务特定，缺乏统一基准支持人类中心的视觉理解与生成。
+主要方法：构建HUG-VIS基准，包含8400段半身视频，同步视频、音频、文本和alpha遮罩。
 关键贡献：提供统一多模态基准，覆盖情感识别、视频生成、语音克隆和视频抠图四任务。</p>
-                        </div>
-                    </div>
-                    <div class="modal-footer">
-                        <a href="https://arxiv.org/abs/2608.26517" target="_blank" class="btn btn-outline-secondary">
-                            <i class="bi bi-link-45deg"></i> arXiv 页面
-                        </a>
-                        <a href="https://arxiv.org/pdf/2608.26517" target="_blank" class="btn btn-primary">
-                            <i class="bi bi-file-pdf"></i> 查看 PDF
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="modal fade" id="modal-4" tabindex="-1">
-            <div class="modal-dialog modal-lg">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title">Video-FLAIR: Not Whether to Reason, But How</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                    </div>
-                    <div class="modal-body">
-                        <div class="mb-3">
-                            <span class="badge bg-primary me-2">相关度 <span class="text-success">★★★★☆</span> <small class="text-muted">(0.46)</small></span>
-                        </div>
-                        <p><strong>作者：</strong>Yogesh Kulkarni, Pooyan Fazli</p>
-                        <p><strong>发布日期：</strong>Sat,</p>
-                        <p><strong>类别：</strong><span class="badge bg-secondary">cs.CV</span> </p>
-                        <hr>
-                        <h6>摘要</h6>
-                        <p>arXiv:2608.26495v1 Announce Type: new 
-Abstract: Multimodal queries can require different types of reasoning. Some can be answered via perceptual reasoning, extracting information directly from the visual signal, while others require compositional reasoning that combines observations or deliberative reasoning that evaluates competing hypotheses. However, many existing methods apply a uniform reasoning strategy across queries, leading to unnecessary computation on simple tasks and insufficient reasoning on complex ones. We introduce Video-FLAIR, a training framework that learns to select the appropriate reasoning mode for each query using reinforcement learning. During training, the model generates responses under all three modes for the same prompt, enabling direct comparison. A composite reward compares these responses to favor the most effective one based on correctness, grounding, and cost, while discouraging unsupported or misaligned deliberation. This yields a supervision signal for learning adaptive reasoning without per-query annotations. Video-FLAIR improves accuracy over the Qwen2.5-VL base model by +5.4 on MathVista, +4.8 on Video-Holmes, and +4.8 on Video-MMMU, while reducing average token usage to 95 compared to 417 for always-thinking baselines.</p>
-                        <hr>
-                        <div class="alert alert-info">
-                            <h6><i class="bi bi-robot"></i> AI 总结</h6>
-                            <p class="mb-0">研究问题：多模态查询需不同推理类型，现有方法统一策略导致低效。
+          </div>
+          <div class="paper-actions">
+            <button class="detail-button" type="button" data-dialog="paper-3">查看详情 <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+            <a class="pdf-link" href="https://arxiv.org/pdf/2608.26517" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF</a>
+          </div>
+        </article>
+        <article class="paper-card">
+          <div class="paper-top"><div class="paper-tags"><span class="paper-tag">cs.CV</span></div><span class="paper-score" title="相关度" aria-label="相关度 0.46"><i class="bi bi-graph-up" aria-hidden="true"></i> 0.46</span></div>
+          <h3 class="paper-title"><button class="text-button" type="button" data-dialog="paper-4">Video-FLAIR: Not Whether to Reason, But How</button></h3>
+          <p class="paper-authors">Yogesh Kulkarni, Pooyan Fazli</p>
+
+          <div class="paper-summary">
+            <p class="summary-label"><i class="bi bi-stars" aria-hidden="true"></i> AI 摘要</p>
+            <p class="summary-text">研究问题：多模态查询需不同推理类型，现有方法统一策略导致低效。
 主要方法：提出Video-FLAIR框架，用强化学习为每个查询选择最佳推理模式。
 关键贡献：准确率提升5.4%，平均token使用降至95，显著优于基线。</p>
-                        </div>
-                    </div>
-                    <div class="modal-footer">
-                        <a href="https://arxiv.org/abs/2608.26495" target="_blank" class="btn btn-outline-secondary">
-                            <i class="bi bi-link-45deg"></i> arXiv 页面
-                        </a>
-                        <a href="https://arxiv.org/pdf/2608.26495" target="_blank" class="btn btn-primary">
-                            <i class="bi bi-file-pdf"></i> 查看 PDF
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="modal fade" id="modal-5" tabindex="-1">
-            <div class="modal-dialog modal-lg">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title">Systematic Literature Review of Machine Learning Models and Applications for Text Recognition</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                    </div>
-                    <div class="modal-body">
-                        <div class="mb-3">
-                            <span class="badge bg-primary me-2">相关度 <span class="text-success">★★★★☆</span> <small class="text-muted">(0.45)</small></span>
-                        </div>
-                        <p><strong>作者：</strong>Nuzhat Khan, Ab Al-Hadi Ab Rahman, Shahriyar Masud Rizvi, Ibrahim Yousef Alshareef, Muhammad Nadzir Marsono, Muhammad Paend Bakht, Mohd Shahrizal Rusli, Shahidatul Sadiah</p>
-                        <p><strong>发布日期：</strong>Sat,</p>
-                        <p><strong>类别：</strong><span class="badge bg-secondary">cs.CV</span> </p>
-                        <hr>
-                        <h6>摘要</h6>
-                        <p>arXiv:2608.26500v1 Announce Type: new 
-Abstract: Optical Character Recognition (OCR) for text recognition using machine vision has significantly improved, particularly when handling heterogeneous textual data. Traditional OCR models struggle with script variations, writing styles, and degraded documents. Advancements in technology are leading to new AI models with improved architecture for handling multiple languages and complex data formats. Despite this progress, a comprehensive evaluation of OCR advancements remains limited. Based on the established preferred reporting items for systematic reviews and meta-analysis (PRISMA) guidelines, this literature review presents an extensive assessment of OCR research to trace the evolution of AI models over the past decade. It explores the transition in AI models, application domains, data types, linguistic coverage, and challenges. Through a detailed analysis of 97 selected studies published during January 2015 - January 2025, key OCR models are identified, and their performance, strengths, and limitations are analyzed. The findings highlight how OCR technologies have evolved to address structured and unstructured text, scene text recognition, and multilingual processing. Unresolved challenges include limited resources for underrepresented languages, high variability in handwritten text, visual similarity among characters, and constraints in real-time OCR applications. To address these issues, several promising approaches are proposed. Key suggestions include self-supervised learning, multimodal AI, automated machine learning (AutoML), AI-assisted postprocessing, tiny machine learning (TinyML), and the creation of joint corpora for script matching. The future recommendations aim to enhance OCR accuracy and tackle the challenges identified for real-time industrial applications. This study will guide future research and establish a foundation for OCR field.</p>
-                        <hr>
-                        <div class="alert alert-info">
-                            <h6><i class="bi bi-robot"></i> AI 总结</h6>
-                            <p class="mb-0">研究问题：OCR技术十年演进评估
+          </div>
+          <div class="paper-actions">
+            <button class="detail-button" type="button" data-dialog="paper-4">查看详情 <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+            <a class="pdf-link" href="https://arxiv.org/pdf/2608.26495" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF</a>
+          </div>
+        </article>
+        <article class="paper-card">
+          <div class="paper-top"><div class="paper-tags"><span class="paper-tag">cs.CV</span></div><span class="paper-score" title="相关度" aria-label="相关度 0.45"><i class="bi bi-graph-up" aria-hidden="true"></i> 0.45</span></div>
+          <h3 class="paper-title"><button class="text-button" type="button" data-dialog="paper-5">Systematic Literature Review of Machine Learning Models and Applications for Text Recognition</button></h3>
+          <p class="paper-authors">Nuzhat Khan, Ab Al-Hadi Ab Rahman, Shahriyar Masud Rizvi 等 8 位作者</p>
+
+          <div class="paper-summary">
+            <p class="summary-label"><i class="bi bi-stars" aria-hidden="true"></i> AI 摘要</p>
+            <p class="summary-text">研究问题：OCR技术十年演进评估
 主要方法：基于PRISMA指南系统综述97篇研究
 关键贡献：揭示AI模型从传统到现代的过渡及多语言处理进展</p>
-                        </div>
-                    </div>
-                    <div class="modal-footer">
-                        <a href="https://arxiv.org/abs/2608.26500" target="_blank" class="btn btn-outline-secondary">
-                            <i class="bi bi-link-45deg"></i> arXiv 页面
-                        </a>
-                        <a href="https://arxiv.org/pdf/2608.26500" target="_blank" class="btn btn-primary">
-                            <i class="bi bi-file-pdf"></i> 查看 PDF
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="modal fade" id="modal-6" tabindex="-1">
-            <div class="modal-dialog modal-lg">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title">Visual Information-Guided Parallel Decoding for Diffusion Multimodal Large Language Models</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                    </div>
-                    <div class="modal-body">
-                        <div class="mb-3">
-                            <span class="badge bg-primary me-2">相关度 <span class="text-success">★★★★☆</span> <small class="text-muted">(0.43)</small></span>
-                        </div>
-                        <p><strong>作者：</strong>Insu Lee, Wooje Park, Wonseok Shin, Jinwoo Son, Byonghyo Shim</p>
-                        <p><strong>发布日期：</strong>Sat,</p>
-                        <p><strong>类别：</strong><span class="badge bg-secondary">cs.CV</span> </p>
-                        <hr>
-                        <h6>摘要</h6>
-                        <p>arXiv:2608.26580v1 Announce Type: new 
-Abstract: Diffusion multimodal large language models (dMLLMs) have recently emerged as a new decoding paradigm for multimodal generation. Starting from a fully masked sequence, dMLLMs progressively decode the sequence by unmasking a subset of the remaining masked positions at each step. Since the selected tokens serve as the prediction context for subsequent steps, deciding which tokens to decode is crucial to the quality of the final output. The most common strategy prioritizes tokens based on a certainty measure that tends to favor tokens frequently observed in the training data. Recent approaches instead order tokens according to their influence on subsequent predictions, but do not explicitly account for the input image. We propose the Visual Information-Guided Sampler (VIG-Sampler), which prioritizes tokens based on their attention to image tokens. We further impose a constraint that penalizes candidate tokens whose image-attention distributions are similar to those of previously selected tokens, thereby increasing the information gain of the decoded subset. Extensive experiments on 7 captioning and VQA benchmarks with 3 open-source dMLLMs demonstrate the effectiveness of VIG-Sampler, which outperforms the Info-Gain Sampler by an average of 19.3 CIDEr points across the captioning benchmarks and surpasses it on COCO Caption while using only half as many decoding steps.</p>
-                        <hr>
-                        <div class="alert alert-info">
-                            <h6><i class="bi bi-robot"></i> AI 总结</h6>
-                            <p class="mb-0">研究问题：提升扩散多模态大语言模型解码质量
+          </div>
+          <div class="paper-actions">
+            <button class="detail-button" type="button" data-dialog="paper-5">查看详情 <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+            <a class="pdf-link" href="https://arxiv.org/pdf/2608.26500" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF</a>
+          </div>
+        </article>
+        <article class="paper-card">
+          <div class="paper-top"><div class="paper-tags"><span class="paper-tag">cs.CV</span></div><span class="paper-score" title="相关度" aria-label="相关度 0.43"><i class="bi bi-graph-up" aria-hidden="true"></i> 0.43</span></div>
+          <h3 class="paper-title"><button class="text-button" type="button" data-dialog="paper-6">Visual Information-Guided Parallel Decoding for Diffusion Multimodal Large Language Models</button></h3>
+          <p class="paper-authors">Insu Lee, Wooje Park, Wonseok Shin 等 5 位作者</p>
+
+          <div class="paper-summary">
+            <p class="summary-label"><i class="bi bi-stars" aria-hidden="true"></i> AI 摘要</p>
+            <p class="summary-text">研究问题：提升扩散多模态大语言模型解码质量
 主要方法：提出VIG-Sampler，根据令牌对图像令牌的注意力优先解码，并惩罚与已选令牌图像注意力分布相似的候选令牌
 关键贡献：在7个基准测试上平均提升19.3 CIDEr点</p>
-                        </div>
-                    </div>
-                    <div class="modal-footer">
-                        <a href="https://arxiv.org/abs/2608.26580" target="_blank" class="btn btn-outline-secondary">
-                            <i class="bi bi-link-45deg"></i> arXiv 页面
-                        </a>
-                        <a href="https://arxiv.org/pdf/2608.26580" target="_blank" class="btn btn-primary">
-                            <i class="bi bi-file-pdf"></i> 查看 PDF
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="modal fade" id="modal-7" tabindex="-1">
-            <div class="modal-dialog modal-lg">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title">Who Remains, What Changes: Identity Anchored Composed Gait Retrieval</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                    </div>
-                    <div class="modal-body">
-                        <div class="mb-3">
-                            <span class="badge bg-primary me-2">相关度 <span class="text-success">★★★★☆</span> <small class="text-muted">(0.42)</small></span>
-                        </div>
-                        <p><strong>作者：</strong>Jingchen Fei, Zengbin Wang, Yukun Liu, Muyi Sun, Shibiao Xu, Man Zhang</p>
-                        <p><strong>发布日期：</strong>Sat,</p>
-                        <p><strong>类别：</strong><span class="badge bg-secondary">cs.CV</span> </p>
-                        <hr>
-                        <h6>摘要</h6>
-                        <p>arXiv:2608.26632v1 Announce Type: new 
-Abstract: Gait recognition has achieved remarkable progress, yet existing methods remain confined to rigid visual matching and often overlook the potential of natural language instructions for interactive retrieval. In this paper, we introduce Composed Gait Retrieval (CoGR), a novel task that retrieves a target gait sequence based on a reference sequence and a natural language modification query. To address the absence of existing datasets for this task, we design an automated annotation pipeline powered by large vision-language models (VLMs) to construct the first gait-language datasets: Language-Augmented CCPG and Language-Augmented CASIA-B. Building on this, we propose ComposeGait, an identity-anchored composition framework designed to prevent the identity drift that arises when generic composed retrieval follows the instruction but returns the wrong person. Its Part-aware Identity Adapter (PIA) aggregates multi-frame, part-aware identity evidence into a sample-specific ID token. We inject the ID tokens into both branches of a shared Q-Former to preserve identity, while excluding the ID-token outputs from the final retrieval embeddings. Joint identity and task-adapted composed-retrieval objectives optimize this space end to end. We evaluate ComposeGait on both benchmarks and show that it achieves the best R@1 among the compared methods, reaching 72.38% on Language-Augmented CCPG and 83.61% on Language-Augmented CASIA-B. These results establish ComposeGait as a strong baseline for CoGR. The datasets and code will be made publicly available.</p>
-                        <hr>
-                        <div class="alert alert-info">
-                            <h6><i class="bi bi-robot"></i> AI 总结</h6>
-                            <p class="mb-0">研究问题：基于自然语言指令的步态检索任务（CoGR）  
-主要方法：提出ComposeGait框架，包含身份锚定和部件感知身份适配器（PIA）  
+          </div>
+          <div class="paper-actions">
+            <button class="detail-button" type="button" data-dialog="paper-6">查看详情 <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+            <a class="pdf-link" href="https://arxiv.org/pdf/2608.26580" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF</a>
+          </div>
+        </article>
+        <article class="paper-card">
+          <div class="paper-top"><div class="paper-tags"><span class="paper-tag">cs.CV</span></div><span class="paper-score" title="相关度" aria-label="相关度 0.42"><i class="bi bi-graph-up" aria-hidden="true"></i> 0.42</span></div>
+          <h3 class="paper-title"><button class="text-button" type="button" data-dialog="paper-7">Who Remains, What Changes: Identity Anchored Composed Gait Retrieval</button></h3>
+          <p class="paper-authors">Jingchen Fei, Zengbin Wang, Yukun Liu 等 6 位作者</p>
+
+          <div class="paper-summary">
+            <p class="summary-label"><i class="bi bi-stars" aria-hidden="true"></i> AI 摘要</p>
+            <p class="summary-text">研究问题：基于自然语言指令的步态检索任务（CoGR）
+主要方法：提出ComposeGait框架，包含身份锚定和部件感知身份适配器（PIA）
 关键贡献：构建首个步态语言数据集，实现身份保持的跨模态步态检索</p>
-                        </div>
-                    </div>
-                    <div class="modal-footer">
-                        <a href="https://arxiv.org/abs/2608.26632" target="_blank" class="btn btn-outline-secondary">
-                            <i class="bi bi-link-45deg"></i> arXiv 页面
-                        </a>
-                        <a href="https://arxiv.org/pdf/2608.26632" target="_blank" class="btn btn-primary">
-                            <i class="bi bi-file-pdf"></i> 查看 PDF
-                        </a>
-                    </div>
-                </div>
-            </div>
+          </div>
+          <div class="paper-actions">
+            <button class="detail-button" type="button" data-dialog="paper-7">查看详情 <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+            <a class="pdf-link" href="https://arxiv.org/pdf/2608.26632" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF</a>
+          </div>
+        </article></div>
+      </section>
+
+      <aside class="insight-rail" aria-labelledby="insight-heading">
+        <div class="section-heading"><h2 id="insight-heading">本期速览</h2></div>
+
+          <section class="insight-card wordcloud-card">
+            <div class="insight-title"><i class="bi bi-cloud" aria-hidden="true"></i><h3>词云</h3></div>
+            <a class="cloud-link" href="../data/analysis/wordcloud_20260829_073933.png" target="_blank" rel="noopener" aria-label="查看本期词云大图">
+              <img src="../data/analysis/wordcloud_20260829_073933.png" alt="本期论文关键词词云" loading="lazy">
+            </a>
+          </section>
+          <section class="insight-card">
+            <div class="insight-title"><i class="bi bi-bar-chart" aria-hidden="true"></i><h3>研究方向</h3></div>
+            <ul class="category-bars"><li><div class="category-label"><span>cs.CV</span><strong>8</strong></div><div class="category-track" aria-hidden="true"><div class="category-fill" style="--bar-width:100.0%"></div></div></li></ul>
+          </section>
+      </aside>
+    </div>
+  </main>
+
+      <dialog class="paper-dialog" id="paper-0" aria-labelledby="paper-0-title">
+        <div class="dialog-header">
+          <h2 id="paper-0-title">Modality Maturity Index: A benchmark for assessing multimodal capabilities of omni models</h2>
+          <form method="dialog"><button class="dialog-close" aria-label="关闭详情"><i class="bi bi-x-lg" aria-hidden="true"></i></button></form>
         </div>
-
-    <footer class="mt-5 py-3 bg-light text-center">
-        <p class="text-muted mb-0">
-            Powered by <a href="https://github.com/tyutcxj/Daily-Paper-Digest">Daily arXiv</a>
-            | Data from <a href="https://arxiv.org">arXiv</a>
-        </p>
-    </footer>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script>
-        function showModal(modalId) {
-            var modal = new bootstrap.Modal(document.getElementById(modalId));
-            modal.show();
-        }
-    </script>
+        <div class="dialog-body">
+          <p class="dialog-meta">Rohit Patel, Dieuwke Hupkes, Sloan Strader <span><time datetime="2026-08-29">2026-08-29</time></span></p>
+          <section class="dialog-summary"><h3><i class="bi bi-stars" aria-hidden="true"></i> AI 摘要</h3><p>研究问题：评估全模态模型的多模态能力。
+主要方法：提出MMI基准，包含893个问题，覆盖五种模态及多模态输入输出组合。
+关键贡献：引入MMI值和MPS分数，分别衡量模态生成质量和内容正确性。</p></section>
+          <section class="dialog-content"><h3>原文摘要</h3><p>Frontier language models are increasingly marketed as omni systems that can perceive and respond across modalities. Existing evaluation frameworks, however, focus almost exclusively on bimodal understanding, typically text plus one other modality. We propose the Modality Maturity Index (MMI), a benchmark designed to evaluate the multimodal capabilities of large language models across five modalities (text, image, audio, video and document) and combinations of up to three modalities in both inputs and outputs. MMI consists of 893 questions, each carefully crafted to require the model to demonstrate its understanding of multiple input modalities and to generate responses that incorporate various output formats. The questions are designed to be self-contained, with clear expectations for the correct modality or mix of modalities required for an accurate response. Every MMI prompt carries human-authored rubric criteria for each output modality expected in the response; a model&#x27;s MMI Value expresses the average of the per-modality scores for each prompt. Because low scores can reflect either failure to generate a modality (lack of presence) or failure to generate correct content, we introduce also a supplementary Modality Presence Score (MPS), a per-prompt F1 over the expected output modalities. Applying MMI to five frontier multimodal models, we find that the MPS ranges from only 15.6 (Claude Opus 4.6) to 34.9 (GPT-5.4). Given the low availability of returned modalities to even grade, we report MPS as our main result pending model improvements. To assess the viability of judging output correctness with LLM judges and rubrics, we run a separate experiment with custom generation tools. On the assets that generates, we find that an LLM judge applying the rubrics agrees with rubric-blind human annotators (who score the outputs directly and never see the criteria) on 70.8% of judgments.</p></section>
+        </div>
+        <div class="dialog-footer"><a class="detail-button" href="https://arxiv.org/abs/2608.26317" target="_blank" rel="noopener">arXiv <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a><a class="pdf-link" href="https://arxiv.org/pdf/2608.26317" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF</a></div>
+      </dialog>
+      <dialog class="paper-dialog" id="paper-1" aria-labelledby="paper-1-title">
+        <div class="dialog-header">
+          <h2 id="paper-1-title">Procedura: Agentic 3D Modeling with Procedural Control</h2>
+          <form method="dialog"><button class="dialog-close" aria-label="关闭详情"><i class="bi bi-x-lg" aria-hidden="true"></i></button></form>
+        </div>
+        <div class="dialog-body">
+          <p class="dialog-meta">Youtian Lin, Yikang Yang, Zhanpeng Hu, Mengqi Zhou, Feihu Zhang, Xun Cao, Jiaheng Liu, Yao Yao <span><time datetime="2026-08-29">2026-08-29</time></span></p>
+          <section class="dialog-summary"><h3><i class="bi bi-stars" aria-hidden="true"></i> AI 摘要</h3><p>研究问题：从单张图像生成具有清晰边缘、部件分解和可编辑参数的3D模型。
+主要方法：提出Procedura框架，利用LLM将3D形状编写为程序化装配体，通过部件图规划、编译检查及视觉批评器迭代优化。
+关键贡献：在P3D-Bench和MechBench-36上优于现有方法，生成最清晰的边缘和可验证的装配结构。</p></section>
+          <section class="dialog-content"><h3>原文摘要</h3><p>Native 3D generators now recover impressive mesh geometry from a single image. However, a dense mesh stays soft where a machined object should be sharp, it carries no part decomposition, and it exposes no parameter a user could edit. To address this, we explore the paradigm of 3D shape as code, leveraging and scaling the coding ability of an LLM for 3D modeling. We introduce Procedura, a novel 3D modeling agent framework that writes an object as a procedural assembly, a parametric program whose named parts are joined by typed, machine-checkable mates. From a text prompt, the agent plans the object as an assembly graph and writes the program part by part, solving each placement from the mated frames rather than guessing it, and admitting a part only once compile, mate, and connectivity checks pass. A decoupled vision critic then refines the assembly one diagnosed fix at a time. Moreover, the same graph carries per-part materials and a simulator-validated articulation. We evaluate on P3D-Bench under its assembly judge, and with the same judge on MechBench-36, our hard-surface benchmark. On both, Procedura outperforms state-of-the-art native 3D generators and every prior 3D-code agent on judged quality, produces the sharpest edges of any method we evaluate, and is the only one whose output is an editable, part-structured program.</p></section>
+        </div>
+        <div class="dialog-footer"><a class="detail-button" href="https://arxiv.org/abs/2608.26238" target="_blank" rel="noopener">arXiv <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a><a class="pdf-link" href="https://arxiv.org/pdf/2608.26238" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF</a></div>
+      </dialog>
+      <dialog class="paper-dialog" id="paper-2" aria-labelledby="paper-2-title">
+        <div class="dialog-header">
+          <h2 id="paper-2-title">Finding the Right Evidence: Factor-Guided Coarse-to-Fine Reasoning for Long Videos</h2>
+          <form method="dialog"><button class="dialog-close" aria-label="关闭详情"><i class="bi bi-x-lg" aria-hidden="true"></i></button></form>
+        </div>
+        <div class="dialog-body">
+          <p class="dialog-meta">Baixuan Xu, Yinyui Xu, Tianshi Zheng, Zhaowei Wang, Weiqi Wang, Haochen Shi, Jiayu Liu, Qing Zong, Xiyu Ren, Xinyu Geng, Zhitao He, Yangqiu Song <span><time datetime="2026-08-29">2026-08-29</time></span></p>
+          <section class="dialog-summary"><h3><i class="bi bi-stars" aria-hidden="true"></i> AI 摘要</h3><p>研究问题：长视频问答中证据稀疏且难以区分正确选项。
+主要方法：提出PACE框架，分两阶段进行因子引导的粗到细推理，先索引片段描述，再对比候选答案获取验证线索。
+关键贡献：在MMR-V上以Qwen3-VL为骨干达到42.6%准确率，恢复66.9%标注线索，优于直接推理和现有智能体系统。</p></section>
+          <section class="dialog-content"><h3>原文摘要</h3><p>While LVLMs rapidly improve, long-video question answering still remains challenging: relevant evidence is sparse, and question-relevant context often fails to provide cues that discriminate the correct answer from plausible alternatives. Diagnostic analysis on a manually annotated subset of MMR-V shows that prior agentic systems substantially improve cue retrieval over direct VLM inference yet fail to achieve a corresponding gain in answer accuracy, indicating that the bottleneck lies in option-discriminative evidence rather than topical relevance alone. We propose PACE (Progressive Acquisition of Critical Evidence), a factor-guided framework for long-video evidence acquisition. PACE proceeds in two stages: it first indexes clip-level descriptions guided by question-derived factors without observing the candidate answers; it then uses the candidate answers to derive contrastive cues and queries the index for verification. On MMR-V with the open-source Qwen3-VL backbone, PACE achieves 42.6% accuracy, outperforming direct inference and prior agentic baselines including Deep Video Discovery (DVD). On the same diagnostic subset, PACE recovers 66.9% of the annotated cues, providing empirical evidence that its gains are associated with improved evidence recovery rather than stronger answer-side priors alone. Consistent gains over DVD on LVBench, Video-MME, EgoSchema, and LongVideoBench suggest that option-aware evidence acquisition transfers beyond MMR-V. Code is available at https://github.com/HKUST-KnowComp/PACE.</p></section>
+        </div>
+        <div class="dialog-footer"><a class="detail-button" href="https://arxiv.org/abs/2608.26355" target="_blank" rel="noopener">arXiv <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a><a class="pdf-link" href="https://arxiv.org/pdf/2608.26355" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF</a></div>
+      </dialog>
+      <dialog class="paper-dialog" id="paper-3" aria-labelledby="paper-3-title">
+        <div class="dialog-header">
+          <h2 id="paper-3-title">HUG-VIS: A Multimodal Benchmark for Human-centered Understanding and Generation in Visual Intelligence</h2>
+          <form method="dialog"><button class="dialog-close" aria-label="关闭详情"><i class="bi bi-x-lg" aria-hidden="true"></i></button></form>
+        </div>
+        <div class="dialog-body">
+          <p class="dialog-meta">Fei Ma, Zebang Cheng, Minghui Li, Hongbo Xu, Yuyong Tan, Yihua Shao, Hanling Wang, Zhou Liu, Yuqing Gao, Dong Wang, Long Ma, Laizhong Cui, Nicu Sebe, Qi Tian <span><time datetime="2026-08-29">2026-08-29</time></span></p>
+          <section class="dialog-summary"><h3><i class="bi bi-stars" aria-hidden="true"></i> AI 摘要</h3><p>研究问题：现有资源任务特定，缺乏统一基准支持人类中心的视觉理解与生成。
+主要方法：构建HUG-VIS基准，包含8400段半身视频，同步视频、音频、文本和alpha遮罩。
+关键贡献：提供统一多模态基准，覆盖情感识别、视频生成、语音克隆和视频抠图四任务。</p></section>
+          <section class="dialog-content"><h3>原文摘要</h3><p>Visual intelligence seeks to perceive, interpret, and synthesize the visual world and is central to modern computer vision. Human-centered visual intelligence is especially demanding because it studies people as expressive, socially situated subjects whose meaning is rarely conveyed by appearance alone. It couples vision with audio and language across four representative tasks: human emotion recognition, human video generation, human voice cloning, and human video matting. Yet existing resources remain task-specific, providing modalities and annotations for individual problems rather than a shared foundation coordinating understanding and generation. This limits multimodal signal use and broader research. We address this gap with HUG-VIS, a unified benchmark for Human-centered Understanding and Generation in Visual Intelligence. It contains 8,400 seated half-body videos of 30 professional actors, each performing the same 280 emotion-action-prompt assignments under a controlled Mandarin studio protocol, with synchronized video, audio, text, and alpha mattes. We evaluate diverse open- and closed-source models across the four tasks under a unified zero-shot protocol using automatic metrics, criterion-specific mean opinion scores, and multiple cross-task analyses. Results show that (i) linguistic content dominates current emotion recognition, while purely visual affect recognition is weakest; (ii) in video generation and voice cloning, automatic metrics and human judgment agree overall but differ in their top rankings, requiring joint reporting; (iii) boundary fidelity under motion is the main remaining obstacle for human matting; and (iv) task difficulty varies across emotions, models, and metrics, with notable cross-task correlations. The dataset and results are available at https://github.com/GML-MMGroup/HUG-VIS.</p></section>
+        </div>
+        <div class="dialog-footer"><a class="detail-button" href="https://arxiv.org/abs/2608.26517" target="_blank" rel="noopener">arXiv <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a><a class="pdf-link" href="https://arxiv.org/pdf/2608.26517" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF</a></div>
+      </dialog>
+      <dialog class="paper-dialog" id="paper-4" aria-labelledby="paper-4-title">
+        <div class="dialog-header">
+          <h2 id="paper-4-title">Video-FLAIR: Not Whether to Reason, But How</h2>
+          <form method="dialog"><button class="dialog-close" aria-label="关闭详情"><i class="bi bi-x-lg" aria-hidden="true"></i></button></form>
+        </div>
+        <div class="dialog-body">
+          <p class="dialog-meta">Yogesh Kulkarni, Pooyan Fazli <span><time datetime="2026-08-29">2026-08-29</time></span></p>
+          <section class="dialog-summary"><h3><i class="bi bi-stars" aria-hidden="true"></i> AI 摘要</h3><p>研究问题：多模态查询需不同推理类型，现有方法统一策略导致低效。
+主要方法：提出Video-FLAIR框架，用强化学习为每个查询选择最佳推理模式。
+关键贡献：准确率提升5.4%，平均token使用降至95，显著优于基线。</p></section>
+          <section class="dialog-content"><h3>原文摘要</h3><p>Multimodal queries can require different types of reasoning. Some can be answered via perceptual reasoning, extracting information directly from the visual signal, while others require compositional reasoning that combines observations or deliberative reasoning that evaluates competing hypotheses. However, many existing methods apply a uniform reasoning strategy across queries, leading to unnecessary computation on simple tasks and insufficient reasoning on complex ones. We introduce Video-FLAIR, a training framework that learns to select the appropriate reasoning mode for each query using reinforcement learning. During training, the model generates responses under all three modes for the same prompt, enabling direct comparison. A composite reward compares these responses to favor the most effective one based on correctness, grounding, and cost, while discouraging unsupported or misaligned deliberation. This yields a supervision signal for learning adaptive reasoning without per-query annotations. Video-FLAIR improves accuracy over the Qwen2.5-VL base model by +5.4 on MathVista, +4.8 on Video-Holmes, and +4.8 on Video-MMMU, while reducing average token usage to 95 compared to 417 for always-thinking baselines.</p></section>
+        </div>
+        <div class="dialog-footer"><a class="detail-button" href="https://arxiv.org/abs/2608.26495" target="_blank" rel="noopener">arXiv <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a><a class="pdf-link" href="https://arxiv.org/pdf/2608.26495" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF</a></div>
+      </dialog>
+      <dialog class="paper-dialog" id="paper-5" aria-labelledby="paper-5-title">
+        <div class="dialog-header">
+          <h2 id="paper-5-title">Systematic Literature Review of Machine Learning Models and Applications for Text Recognition</h2>
+          <form method="dialog"><button class="dialog-close" aria-label="关闭详情"><i class="bi bi-x-lg" aria-hidden="true"></i></button></form>
+        </div>
+        <div class="dialog-body">
+          <p class="dialog-meta">Nuzhat Khan, Ab Al-Hadi Ab Rahman, Shahriyar Masud Rizvi, Ibrahim Yousef Alshareef, Muhammad Nadzir Marsono, Muhammad Paend Bakht, Mohd Shahrizal Rusli, Shahidatul Sadiah <span><time datetime="2026-08-29">2026-08-29</time></span></p>
+          <section class="dialog-summary"><h3><i class="bi bi-stars" aria-hidden="true"></i> AI 摘要</h3><p>研究问题：OCR技术十年演进评估
+主要方法：基于PRISMA指南系统综述97篇研究
+关键贡献：揭示AI模型从传统到现代的过渡及多语言处理进展</p></section>
+          <section class="dialog-content"><h3>原文摘要</h3><p>Optical Character Recognition (OCR) for text recognition using machine vision has significantly improved, particularly when handling heterogeneous textual data. Traditional OCR models struggle with script variations, writing styles, and degraded documents. Advancements in technology are leading to new AI models with improved architecture for handling multiple languages and complex data formats. Despite this progress, a comprehensive evaluation of OCR advancements remains limited. Based on the established preferred reporting items for systematic reviews and meta-analysis (PRISMA) guidelines, this literature review presents an extensive assessment of OCR research to trace the evolution of AI models over the past decade. It explores the transition in AI models, application domains, data types, linguistic coverage, and challenges. Through a detailed analysis of 97 selected studies published during January 2015 - January 2025, key OCR models are identified, and their performance, strengths, and limitations are analyzed. The findings highlight how OCR technologies have evolved to address structured and unstructured text, scene text recognition, and multilingual processing. Unresolved challenges include limited resources for underrepresented languages, high variability in handwritten text, visual similarity among characters, and constraints in real-time OCR applications. To address these issues, several promising approaches are proposed. Key suggestions include self-supervised learning, multimodal AI, automated machine learning (AutoML), AI-assisted postprocessing, tiny machine learning (TinyML), and the creation of joint corpora for script matching. The future recommendations aim to enhance OCR accuracy and tackle the challenges identified for real-time industrial applications. This study will guide future research and establish a foundation for OCR field.</p></section>
+        </div>
+        <div class="dialog-footer"><a class="detail-button" href="https://arxiv.org/abs/2608.26500" target="_blank" rel="noopener">arXiv <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a><a class="pdf-link" href="https://arxiv.org/pdf/2608.26500" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF</a></div>
+      </dialog>
+      <dialog class="paper-dialog" id="paper-6" aria-labelledby="paper-6-title">
+        <div class="dialog-header">
+          <h2 id="paper-6-title">Visual Information-Guided Parallel Decoding for Diffusion Multimodal Large Language Models</h2>
+          <form method="dialog"><button class="dialog-close" aria-label="关闭详情"><i class="bi bi-x-lg" aria-hidden="true"></i></button></form>
+        </div>
+        <div class="dialog-body">
+          <p class="dialog-meta">Insu Lee, Wooje Park, Wonseok Shin, Jinwoo Son, Byonghyo Shim <span><time datetime="2026-08-29">2026-08-29</time></span></p>
+          <section class="dialog-summary"><h3><i class="bi bi-stars" aria-hidden="true"></i> AI 摘要</h3><p>研究问题：提升扩散多模态大语言模型解码质量
+主要方法：提出VIG-Sampler，根据令牌对图像令牌的注意力优先解码，并惩罚与已选令牌图像注意力分布相似的候选令牌
+关键贡献：在7个基准测试上平均提升19.3 CIDEr点</p></section>
+          <section class="dialog-content"><h3>原文摘要</h3><p>Diffusion multimodal large language models (dMLLMs) have recently emerged as a new decoding paradigm for multimodal generation. Starting from a fully masked sequence, dMLLMs progressively decode the sequence by unmasking a subset of the remaining masked positions at each step. Since the selected tokens serve as the prediction context for subsequent steps, deciding which tokens to decode is crucial to the quality of the final output. The most common strategy prioritizes tokens based on a certainty measure that tends to favor tokens frequently observed in the training data. Recent approaches instead order tokens according to their influence on subsequent predictions, but do not explicitly account for the input image. We propose the Visual Information-Guided Sampler (VIG-Sampler), which prioritizes tokens based on their attention to image tokens. We further impose a constraint that penalizes candidate tokens whose image-attention distributions are similar to those of previously selected tokens, thereby increasing the information gain of the decoded subset. Extensive experiments on 7 captioning and VQA benchmarks with 3 open-source dMLLMs demonstrate the effectiveness of VIG-Sampler, which outperforms the Info-Gain Sampler by an average of 19.3 CIDEr points across the captioning benchmarks and surpasses it on COCO Caption while using only half as many decoding steps.</p></section>
+        </div>
+        <div class="dialog-footer"><a class="detail-button" href="https://arxiv.org/abs/2608.26580" target="_blank" rel="noopener">arXiv <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a><a class="pdf-link" href="https://arxiv.org/pdf/2608.26580" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF</a></div>
+      </dialog>
+      <dialog class="paper-dialog" id="paper-7" aria-labelledby="paper-7-title">
+        <div class="dialog-header">
+          <h2 id="paper-7-title">Who Remains, What Changes: Identity Anchored Composed Gait Retrieval</h2>
+          <form method="dialog"><button class="dialog-close" aria-label="关闭详情"><i class="bi bi-x-lg" aria-hidden="true"></i></button></form>
+        </div>
+        <div class="dialog-body">
+          <p class="dialog-meta">Jingchen Fei, Zengbin Wang, Yukun Liu, Muyi Sun, Shibiao Xu, Man Zhang <span><time datetime="2026-08-29">2026-08-29</time></span></p>
+          <section class="dialog-summary"><h3><i class="bi bi-stars" aria-hidden="true"></i> AI 摘要</h3><p>研究问题：基于自然语言指令的步态检索任务（CoGR）
+主要方法：提出ComposeGait框架，包含身份锚定和部件感知身份适配器（PIA）
+关键贡献：构建首个步态语言数据集，实现身份保持的跨模态步态检索</p></section>
+          <section class="dialog-content"><h3>原文摘要</h3><p>Gait recognition has achieved remarkable progress, yet existing methods remain confined to rigid visual matching and often overlook the potential of natural language instructions for interactive retrieval. In this paper, we introduce Composed Gait Retrieval (CoGR), a novel task that retrieves a target gait sequence based on a reference sequence and a natural language modification query. To address the absence of existing datasets for this task, we design an automated annotation pipeline powered by large vision-language models (VLMs) to construct the first gait-language datasets: Language-Augmented CCPG and Language-Augmented CASIA-B. Building on this, we propose ComposeGait, an identity-anchored composition framework designed to prevent the identity drift that arises when generic composed retrieval follows the instruction but returns the wrong person. Its Part-aware Identity Adapter (PIA) aggregates multi-frame, part-aware identity evidence into a sample-specific ID token. We inject the ID tokens into both branches of a shared Q-Former to preserve identity, while excluding the ID-token outputs from the final retrieval embeddings. Joint identity and task-adapted composed-retrieval objectives optimize this space end to end. We evaluate ComposeGait on both benchmarks and show that it achieves the best R@1 among the compared methods, reaching 72.38% on Language-Augmented CCPG and 83.61% on Language-Augmented CASIA-B. These results establish ComposeGait as a strong baseline for CoGR. The datasets and code will be made publicly available.</p></section>
+        </div>
+        <div class="dialog-footer"><a class="detail-button" href="https://arxiv.org/abs/2608.26632" target="_blank" rel="noopener">arXiv <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a><a class="pdf-link" href="https://arxiv.org/pdf/2608.26632" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF</a></div>
+      </dialog>
+  <footer class="site-footer">
+    <div class="page-shell footer-inner">
+      <span>Daily arXiv <span aria-hidden="true">·</span> 论文来源 <a href="https://arxiv.org/">arXiv</a></span>
+      <a href="https://github.com/tyutcxj/Daily-Paper-Digest"><i class="bi bi-github" aria-hidden="true"></i> GitHub</a>
+    </div>
+  </footer>
 </body>
 </html>

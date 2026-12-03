@@ -1,840 +1,374 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Daily arXiv - AI Research Tracker</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
-    <style>
-        .card:hover { transform: translateY(-3px); box-shadow: 0 4px 15px rgba(0,0,0,0.1); transition: all 0.3s; }
-        .card-title a:hover { color: #0d6efd !important; }
-        .date-selector {
-            min-width: 200px;
-            background-color: rgba(255,255,255,0.9) !important;
-            color: #333 !important;
-            border: 1px solid rgba(255,255,255,0.5);
-            font-weight: 500;
-        }
-        .date-selector:focus {
-            background-color: white !important;
-            box-shadow: 0 0 0 0.2rem rgba(255,255,255,0.5);
-        }
-        .date-selector option {
-            color: #333;
-            background-color: white;
-            padding: 8px;
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ef">
+  <title>2026-10-10 每日论文 · Daily arXiv</title>
+  <link rel="stylesheet" href="../assets/digest.css">
+  <script src="../assets/digest.js" defer></script>
 </head>
 <body>
-    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
-        <div class="container">
-            <a class="navbar-brand" href="../index.html">
-                <i class="bi bi-journal-richtext"></i> Daily arXiv
-            </a>
-            <div class="d-flex align-items-center">
-                
-        <select class="form-select form-select-sm date-selector" onchange="if(this.value) window.location.href=this.value">
-            <option value="2026-12-02.html" >2026-12-02 (20篇)</option><option value="2026-12-01.html" >2026-12-01 (20篇)</option><option value="2026-11-30.html" >2026-11-30 (20篇)</option><option value="2026-11-29.html" >2026-11-29 (20篇)</option><option value="2026-11-28.html" >2026-11-28 (20篇)</option><option value="2026-11-27.html" >2026-11-27 (17篇)</option><option value="2026-11-26.html" >2026-11-26 (20篇)</option><option value="2026-11-25.html" >2026-11-25 (20篇)</option><option value="2026-11-24.html" >2026-11-24 (20篇)</option><option value="2026-11-23.html" >2026-11-23 (20篇)</option><option value="2026-11-22.html" >2026-11-22 (20篇)</option><option value="2026-11-21.html" >2026-11-21 (5篇)</option><option value="2026-11-20.html" >2026-11-20 (20篇)</option><option value="2026-11-19.html" >2026-11-19 (20篇)</option><option value="2026-11-18.html" >2026-11-18 (20篇)</option><option value="2026-11-17.html" >2026-11-17 (20篇)</option><option value="2026-11-16.html" >2026-11-16 (20篇)</option><option value="2026-11-15.html" >2026-11-15 (20篇)</option><option value="2026-11-14.html" >2026-11-14 (20篇)</option><option value="2026-11-13.html" >2026-11-13 (20篇)</option><option value="2026-11-12.html" >2026-11-12 (20篇)</option><option value="2026-11-11.html" >2026-11-11 (20篇)</option><option value="2026-11-10.html" >2026-11-10 (14篇)</option><option value="2026-11-09.html" >2026-11-09 (20篇)</option><option value="2026-11-08.html" >2026-11-08 (20篇)</option><option value="2026-11-07.html" >2026-11-07 (20篇)</option><option value="2026-11-06.html" >2026-11-06 (20篇)</option><option value="2026-11-05.html" >2026-11-05 (20篇)</option><option value="2026-11-04.html" >2026-11-04 (20篇)</option><option value="2026-11-03.html" >2026-11-03 (20篇)</option><option value="2026-11-02.html" >2026-11-02 (20篇)</option><option value="2026-11-01.html" >2026-11-01 (20篇)</option><option value="2026-10-31.html" >2026-10-31 (8篇)</option><option value="2026-10-30.html" >2026-10-30 (20篇)</option><option value="2026-10-29.html" >2026-10-29 (7篇)</option><option value="2026-10-28.html" >2026-10-28 (20篇)</option><option value="2026-10-27.html" >2026-10-27 (20篇)</option><option value="2026-10-26.html" >2026-10-26 (20篇)</option><option value="2026-10-25.html" >2026-10-25 (20篇)</option><option value="2026-10-24.html" >2026-10-24 (15篇)</option><option value="2026-10-23.html" >2026-10-23 (20篇)</option><option value="2026-10-22.html" >2026-10-22 (20篇)</option><option value="2026-10-21.html" >2026-10-21 (20篇)</option><option value="2026-10-20.html" >2026-10-20 (20篇)</option><option value="2026-10-19.html" >2026-10-19 (20篇)</option><option value="2026-10-18.html" >2026-10-18 (20篇)</option><option value="2026-10-17.html" >2026-10-17 (5篇)</option><option value="2026-10-16.html" >2026-10-16 (20篇)</option><option value="2026-10-15.html" >2026-10-15 (20篇)</option><option value="2026-10-14.html" >2026-10-14 (20篇)</option><option value="2026-10-13.html" >2026-10-13 (20篇)</option><option value="2026-10-12.html" >2026-10-12 (20篇)</option><option value="2026-10-11.html" >2026-10-11 (20篇)</option><option value="2026-10-10.html" selected>2026-10-10 (10篇)</option><option value="2026-10-09.html" >2026-10-09 (19篇)</option><option value="2026-10-08.html" >2026-10-08 (20篇)</option><option value="2026-10-07.html" >2026-10-07 (20篇)</option><option value="2026-10-06.html" >2026-10-06 (20篇)</option><option value="2026-10-05.html" >2026-10-05 (20篇)</option><option value="2026-10-04.html" >2026-10-04 (20篇)</option><option value="2026-10-03.html" >2026-10-03 (20篇)</option><option value="2026-10-02.html" >2026-10-02 (20篇)</option><option value="2026-10-01.html" >2026-10-01 (20篇)</option><option value="2026-09-30.html" >2026-09-30 (20篇)</option><option value="2026-09-29.html" >2026-09-29 (20篇)</option><option value="2026-09-28.html" >2026-09-28 (20篇)</option><option value="2026-09-27.html" >2026-09-27 (20篇)</option><option value="2026-09-26.html" >2026-09-26 (12篇)</option><option value="2026-09-25.html" >2026-09-25 (20篇)</option><option value="2026-09-24.html" >2026-09-24 (20篇)</option><option value="2026-09-23.html" >2026-09-23 (20篇)</option><option value="2026-09-22.html" >2026-09-22 (20篇)</option><option value="2026-09-21.html" >2026-09-21 (20篇)</option><option value="2026-09-20.html" >2026-09-20 (20篇)</option><option value="2026-09-19.html" >2026-09-19 (20篇)</option><option value="2026-09-18.html" >2026-09-18 (20篇)</option><option value="2026-09-17.html" >2026-09-17 (20篇)</option><option value="2026-09-16.html" >2026-09-16 (20篇)</option><option value="2026-09-15.html" >2026-09-15 (20篇)</option><option value="2026-09-14.html" >2026-09-14 (20篇)</option><option value="2026-09-13.html" >2026-09-13 (19篇)</option><option value="2026-09-12.html" >2026-09-12 (8篇)</option><option value="2026-09-11.html" >2026-09-11 (20篇)</option><option value="2026-09-10.html" >2026-09-10 (20篇)</option><option value="2026-09-09.html" >2026-09-09 (20篇)</option><option value="2026-09-08.html" >2026-09-08 (19篇)</option><option value="2026-09-07.html" >2026-09-07 (20篇)</option><option value="2026-09-06.html" >2026-09-06 (20篇)</option><option value="2026-09-05.html" >2026-09-05 (14篇)</option><option value="2026-09-04.html" >2026-09-04 (20篇)</option><option value="2026-09-03.html" >2026-09-03 (20篇)</option><option value="2026-09-02.html" >2026-09-02 (20篇)</option><option value="2026-09-01.html" >2026-09-01 (20篇)</option><option value="2026-08-31.html" >2026-08-31 (20篇)</option><option value="2026-08-30.html" >2026-08-30 (20篇)</option><option value="2026-08-29.html" >2026-08-29 (8篇)</option><option value="2026-08-28.html" >2026-08-28 (20篇)</option><option value="2026-08-27.html" >2026-08-27 (20篇)</option><option value="2026-08-26.html" >2026-08-26 (20篇)</option><option value="2026-08-25.html" >2026-08-25 (20篇)</option><option value="2026-08-24.html" >2026-08-24 (20篇)</option><option value="2026-08-23.html" >2026-08-23 (20篇)</option><option value="2026-08-22.html" >2026-08-22 (20篇)</option><option value="2026-08-21.html" >2026-08-21 (20篇)</option><option value="2026-08-20.html" >2026-08-20 (20篇)</option><option value="2026-08-19.html" >2026-08-19 (20篇)</option><option value="2026-08-18.html" >2026-08-18 (20篇)</option><option value="2026-08-17.html" >2026-08-17 (20篇)</option><option value="2026-08-16.html" >2026-08-16 (12篇)</option><option value="2026-08-15.html" >2026-08-15 (20篇)</option><option value="2026-08-14.html" >2026-08-14 (20篇)</option><option value="2026-08-13.html" >2026-08-13 (20篇)</option><option value="2026-08-12.html" >2026-08-12 (20篇)</option><option value="2026-08-11.html" >2026-08-11 (20篇)</option><option value="2026-08-10.html" >2026-08-10 (19篇)</option><option value="2026-08-09.html" >2026-08-09 (20篇)</option><option value="2026-08-08.html" >2026-08-08 (20篇)</option><option value="2026-08-07.html" >2026-08-07 (20篇)</option><option value="2026-08-06.html" >2026-08-06 (20篇)</option><option value="2026-08-05.html" >2026-08-05 (20篇)</option><option value="2026-08-04.html" >2026-08-04 (20篇)</option><option value="2026-08-03.html" >2026-08-03 (20篇)</option><option value="2026-08-02.html" >2026-08-02 (20篇)</option><option value="2026-08-01.html" >2026-08-01 (20篇)</option><option value="2026-07-31.html" >2026-07-31 (20篇)</option><option value="2026-07-30.html" >2026-07-30 (20篇)</option><option value="2026-07-29.html" >2026-07-29 (20篇)</option><option value="2026-07-28.html" >2026-07-28 (20篇)</option><option value="2026-07-27.html" >2026-07-27 (20篇)</option><option value="2026-07-26.html" >2026-07-26 (20篇)</option><option value="2026-07-25.html" >2026-07-25 (14篇)</option><option value="2026-07-24.html" >2026-07-24 (20篇)</option><option value="2026-07-23.html" >2026-07-23 (20篇)</option><option value="2026-07-22.html" >2026-07-22 (20篇)</option><option value="2026-07-21.html" >2026-07-21 (20篇)</option><option value="2026-07-20.html" >2026-07-20 (20篇)</option><option value="2026-07-19.html" >2026-07-19 (20篇)</option><option value="2026-07-18.html" >2026-07-18 (20篇)</option><option value="2026-07-17.html" >2026-07-17 (20篇)</option><option value="2026-07-16.html" >2026-07-16 (20篇)</option><option value="2026-07-15.html" >2026-07-15 (20篇)</option><option value="2026-07-14.html" >2026-07-14 (20篇)</option><option value="2026-07-13.html" >2026-07-13 (20篇)</option><option value="2026-07-12.html" >2026-07-12 (20篇)</option><option value="2026-07-11.html" >2026-07-11 (14篇)</option><option value="2026-07-10.html" >2026-07-10 (20篇)</option><option value="2026-07-09.html" >2026-07-09 (20篇)</option><option value="2026-07-08.html" >2026-07-08 (19篇)</option><option value="2026-07-07.html" >2026-07-07 (20篇)</option><option value="2026-07-06.html" >2026-07-06 (20篇)</option><option value="2026-07-05.html" >2026-07-05 (20篇)</option><option value="2026-07-04.html" >2026-07-04 (20篇)</option><option value="2026-07-03.html" >2026-07-03 (20篇)</option><option value="2026-07-02.html" >2026-07-02 (20篇)</option><option value="2026-07-01.html" >2026-07-01 (20篇)</option><option value="2026-06-30.html" >2026-06-30 (20篇)</option><option value="2026-06-29.html" >2026-06-29 (20篇)</option><option value="2026-06-28.html" >2026-06-28 (20篇)</option><option value="2026-06-27.html" >2026-06-27 (20篇)</option><option value="2026-06-26.html" >2026-06-26 (20篇)</option><option value="2026-06-25.html" >2026-06-25 (20篇)</option><option value="2026-06-24.html" >2026-06-24 (20篇)</option><option value="2026-06-23.html" >2026-06-23 (20篇)</option><option value="2026-06-22.html" >2026-06-22 (18篇)</option><option value="2026-06-21.html" >2026-06-21 (18篇)</option><option value="2026-06-20.html" >2026-06-20 (20篇)</option><option value="2026-06-19.html" >2026-06-19 (19篇)</option><option value="2026-06-18.html" >2026-06-18 (20篇)</option><option value="2026-06-17.html" >2026-06-17 (20篇)</option><option value="2026-06-16.html" >2026-06-16 (19篇)</option><option value="2026-06-15.html" >2026-06-15 (20篇)</option><option value="2026-06-14.html" >2026-06-14 (20篇)</option><option value="2026-06-13.html" >2026-06-13 (20篇)</option><option value="2026-06-12.html" >2026-06-12 (20篇)</option><option value="2026-06-11.html" >2026-06-11 (20篇)</option><option value="2026-06-10.html" >2026-06-10 (20篇)</option><option value="2026-06-09.html" >2026-06-09 (19篇)</option><option value="2026-06-08.html" >2026-06-08 (20篇)</option><option value="2026-06-07.html" >2026-06-07 (20篇)</option><option value="2026-06-06.html" >2026-06-06 (11篇)</option><option value="2026-06-05.html" >2026-06-05 (20篇)</option><option value="2026-06-04.html" >2026-06-04 (20篇)</option><option value="2026-06-03.html" >2026-06-03 (20篇)</option><option value="2026-06-02.html" >2026-06-02 (20篇)</option><option value="2026-06-01.html" >2026-06-01 (20篇)</option><option value="2026-05-31.html" >2026-05-31 (20篇)</option><option value="2026-05-30.html" >2026-05-30 (20篇)</option><option value="2026-05-29.html" >2026-05-29 (20篇)</option><option value="2026-05-28.html" >2026-05-28 (20篇)</option><option value="2026-05-27.html" >2026-05-27 (20篇)</option><option value="2026-05-25.html" >2026-05-25 (17篇)</option><option value="2026-05-22.html" >2026-05-22 (15篇)</option>
-        </select>
-            </div>
-        </div>
-    </nav>
+  <a class="skip-link" href="#content">跳到内容</a>
+  <header class="site-header" id="top">
+    <div class="page-shell header-inner">
+      <a class="site-brand" href="../index.html">
+        <span class="brand-mark"><i class="bi bi-journal-text" aria-hidden="true"></i></span>
+        <span>Daily <strong>arXiv</strong></span>
+      </a>
+      <nav class="header-nav" aria-label="日报导航">
+        <a class="archive-link" href="../history.html"><i class="bi bi-clock-history" aria-hidden="true"></i> <span>历史归档</span></a>
 
-    <div class="container mt-4">
-        <div class="row">
-            <div class="col-lg-8">
-                <h4 class="mb-3">
-                    <i class="bi bi-file-text"></i> 今日论文
-                    <span class="badge bg-secondary">10 篇</span>
-                </h4>
-                <div class="row">
-                    
-        <div class="col-md-6 mb-4">
-            <div class="card h-100 shadow-sm">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-start mb-2">
-                        <h5 class="card-title mb-0 flex-grow-1">
-                            <a href="#" onclick="showModal('modal-0'); return false;" class="text-decoration-none text-dark">
-                                StoreBench: A Live-Commerce Environment for Evaluating and Training Autonomous Operator Agents
-                            </a>
-                        </h5>
-                        <div class="ms-2 text-nowrap" title="相关度: 0.47">
-                            <span class="text-success">★★★★☆</span> <small class="text-muted">(0.47)</small>
-                        </div>
-                    </div>
-                    <div class="mb-2"><span class="badge bg-secondary">cs.AI</span> </div>
-                    <p class="text-muted small mb-2">
-                        <i class="bi bi-person"></i> Daksh Raghuvanshi, Ved Vedere, Yifan Wang<br>
-                        <i class="bi bi-calendar"></i> Sat,
-                    </p>
-                    <p class="card-text small">arXiv:2610.10942v1 Announce Type: new 
-Abstract: Reinforcement learning environments are now a primary lever for improving large language model (LLM) capabilities in post-training, yet most agentic be...</p>
-                    <div class="alert alert-info py-2 mb-0" style="font-size: 0.85rem;">
-                        <strong>AI 总结：</strong>研究问题：如何评估和训练自主操作代理在动态电商环境中的长期规划与经济判断能力？  
-主要方法：构建StoreBench实时电商环境，代理通过29种工具操作，采用窗口预算和防作弊奖励机制。  
-关键贡献：提出动态基准测试，揭示当前LLM在不确定性决策上的不足，最佳模型仅通过49%任务。
-                    </div>
-                </div>
-                <div class="card-footer bg-transparent">
-                    <a href="#" onclick="showModal('modal-0'); return false;" class="btn btn-sm btn-outline-primary me-1">
-                        <i class="bi bi-info-circle"></i> 详情
-                    </a>
-                    <a href="https://arxiv.org/pdf/2610.10942" target="_blank" class="btn btn-sm btn-outline-danger">
-                        <i class="bi bi-file-pdf"></i> PDF
-                    </a>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6 mb-4">
-            <div class="card h-100 shadow-sm">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-start mb-2">
-                        <h5 class="card-title mb-0 flex-grow-1">
-                            <a href="#" onclick="showModal('modal-1'); return false;" class="text-decoration-none text-dark">
-                                Synthesis Through Simulation: Generating Coherent Enterprise Data via Scalable Agent-System Interaction
-                            </a>
-                        </h5>
-                        <div class="ms-2 text-nowrap" title="相关度: 0.45">
-                            <span class="text-success">★★★★☆</span> <small class="text-muted">(0.45)</small>
-                        </div>
-                    </div>
-                    <div class="mb-2"><span class="badge bg-secondary">cs.AI</span> </div>
-                    <p class="text-muted small mb-2">
-                        <i class="bi bi-person"></i> Yipeng Li, Ashutosh Hathidara, Jane Lo, Harshavardhan Abichandani, Gunraj Singh, Atin Ghosh<br>
-                        <i class="bi bi-calendar"></i> Sat,
-                    </p>
-                    <p class="card-text small">arXiv:2610.10549v1 Announce Type: new 
-Abstract: Tool-calling agents have become central to enterprise AI, yet training and evaluating them at scale remains severely constrained due to business and le...</p>
-                    <div class="alert alert-info py-2 mb-0" style="font-size: 0.85rem;">
-                        <strong>AI 总结：</strong>研究问题：企业AI中工具调用代理训练受限于数据获取，需合成数据替代。  
-主要方法：提出STS范式，通过LLM代理在模拟环境中执行操作生成数据，解耦结构有效性与分布建模。  
-关键贡献：实现无模式数据合成，GP代理达0.88边际保真度和100%约束满足。
-                    </div>
-                </div>
-                <div class="card-footer bg-transparent">
-                    <a href="#" onclick="showModal('modal-1'); return false;" class="btn btn-sm btn-outline-primary me-1">
-                        <i class="bi bi-info-circle"></i> 详情
-                    </a>
-                    <a href="https://arxiv.org/pdf/2610.10549" target="_blank" class="btn btn-sm btn-outline-danger">
-                        <i class="bi bi-file-pdf"></i> PDF
-                    </a>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6 mb-4">
-            <div class="card h-100 shadow-sm">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-start mb-2">
-                        <h5 class="card-title mb-0 flex-grow-1">
-                            <a href="#" onclick="showModal('modal-2'); return false;" class="text-decoration-none text-dark">
-                                When Interfaces Speak: Data-Aware Generative UI Harness for Active Interaction
-                            </a>
-                        </h5>
-                        <div class="ms-2 text-nowrap" title="相关度: 0.44">
-                            <span class="text-success">★★★★☆</span> <small class="text-muted">(0.44)</small>
-                        </div>
-                    </div>
-                    <div class="mb-2"><span class="badge bg-secondary">cs.AI</span> </div>
-                    <p class="text-muted small mb-2">
-                        <i class="bi bi-person"></i> Xiaolong Li, Xiaohan Xu, Jinyang Li, Xinnuo Xu, Ge Qu, Nan Huo, Jack Williams, Reynold Cheng<br>
-                        <i class="bi bi-calendar"></i> Sat,
-                    </p>
-                    <p class="card-text small">arXiv:2610.11123v1 Announce Type: new 
-Abstract: Most human-agent interaction today remains text-based. Natural language can impose cognitive overload, ambiguity, information chaos, and slow input for...</p>
-                    <div class="alert alert-info py-2 mb-0" style="font-size: 0.85rem;">
-                        <strong>AI 总结：</strong>研究问题：当前文本交互存在认知负荷和歧义，需数据感知生成式UI引导交互。
-主要方法：提出GenUI-Harness多智能体框架，含Tool Agent和GUI Coder Agent，用Dynamic UX收集奖励，Reward Auditor防奖励黑客。
-关键贡献：构建UI-TAU Bench基准，含10个真实领域数据库，评估生成式UI的主动交互能力。
-                    </div>
-                </div>
-                <div class="card-footer bg-transparent">
-                    <a href="#" onclick="showModal('modal-2'); return false;" class="btn btn-sm btn-outline-primary me-1">
-                        <i class="bi bi-info-circle"></i> 详情
-                    </a>
-                    <a href="https://arxiv.org/pdf/2610.11123" target="_blank" class="btn btn-sm btn-outline-danger">
-                        <i class="bi bi-file-pdf"></i> PDF
-                    </a>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6 mb-4">
-            <div class="card h-100 shadow-sm">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-start mb-2">
-                        <h5 class="card-title mb-0 flex-grow-1">
-                            <a href="#" onclick="showModal('modal-3'); return false;" class="text-decoration-none text-dark">
-                                Plan-and-Patch: Diffusion Language Models for Agentic Planning
-                            </a>
-                        </h5>
-                        <div class="ms-2 text-nowrap" title="相关度: 0.43">
-                            <span class="text-success">★★★★☆</span> <small class="text-muted">(0.43)</small>
-                        </div>
-                    </div>
-                    <div class="mb-2"><span class="badge bg-secondary">cs.AI</span> </div>
-                    <p class="text-muted small mb-2">
-                        <i class="bi bi-person"></i> Syamantak Kumar, Jiang Guo, Hassan Hamad, Hideo Kobayashi, Yi Xiang, Yezhou Yang, Yanjun Qi, Daniele Bonadiman, Jiarong Jiang<br>
-                        <i class="bi bi-calendar"></i> Sat,
-                    </p>
-                    <p class="card-text small">arXiv:2610.10786v1 Announce Type: new 
-Abstract: Planning is increasingly important for long-horizon agents, where successful execution requires coordinating subgoals, tool use, and intermediate outco...</p>
-                    <div class="alert alert-info py-2 mb-0" style="font-size: 0.85rem;">
-                        <strong>AI 总结：</strong>研究问题：长期任务中智能体需要生成和修复计划，避免整体重生成。  
-主要方法：Plan-and-Patch框架，使用扩散语言模型生成结构化计划，通过填充受影响区域进行修复，保持前后步骤不变。  
-关键贡献：扩散模型在计划修复成功率上显著优于自回归模型（53.7% vs 27.0%），任务特定训练后达到相似成功率。
-                    </div>
-                </div>
-                <div class="card-footer bg-transparent">
-                    <a href="#" onclick="showModal('modal-3'); return false;" class="btn btn-sm btn-outline-primary me-1">
-                        <i class="bi bi-info-circle"></i> 详情
-                    </a>
-                    <a href="https://arxiv.org/pdf/2610.10786" target="_blank" class="btn btn-sm btn-outline-danger">
-                        <i class="bi bi-file-pdf"></i> PDF
-                    </a>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6 mb-4">
-            <div class="card h-100 shadow-sm">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-start mb-2">
-                        <h5 class="card-title mb-0 flex-grow-1">
-                            <a href="#" onclick="showModal('modal-4'); return false;" class="text-decoration-none text-dark">
-                                The Harness as the Only Mutable Surface: Compliance-Bounded Self-Evolution of LLM Agents in Credit Pipelines, with a Measured Admission Gate
-                            </a>
-                        </h5>
-                        <div class="ms-2 text-nowrap" title="相关度: 0.42">
-                            <span class="text-success">★★★★☆</span> <small class="text-muted">(0.42)</small>
-                        </div>
-                    </div>
-                    <div class="mb-2"><span class="badge bg-secondary">cs.AI</span> </div>
-                    <p class="text-muted small mb-2">
-                        <i class="bi bi-person"></i> Ravil Akhtyamov<br>
-                        <i class="bi bi-calendar"></i> Sat,
-                    </p>
-                    <p class="card-text small">arXiv:2610.10629v1 Announce Type: new 
-Abstract: Self-improving LLM agents can adapt a credit pipeline to a changed rule, but an agent that rewrites itself destroys the artefact a supervisor reviews: ...</p>
-                    <div class="alert alert-info py-2 mb-0" style="font-size: 0.85rem;">
-                        <strong>AI 总结：</strong>研究问题：如何让LLM智能体在信用管道中自我进化但保持可审查性  
-主要方法：将自我进化限制在运行时框架，模型权重固定，使用双循环引擎和哈希链准入门  
-关键贡献：模拟证明有界进化仅允许144/7449个无害变更，无限系统允许309个有害变更
-                    </div>
-                </div>
-                <div class="card-footer bg-transparent">
-                    <a href="#" onclick="showModal('modal-4'); return false;" class="btn btn-sm btn-outline-primary me-1">
-                        <i class="bi bi-info-circle"></i> 详情
-                    </a>
-                    <a href="https://arxiv.org/pdf/2610.10629" target="_blank" class="btn btn-sm btn-outline-danger">
-                        <i class="bi bi-file-pdf"></i> PDF
-                    </a>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6 mb-4">
-            <div class="card h-100 shadow-sm">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-start mb-2">
-                        <h5 class="card-title mb-0 flex-grow-1">
-                            <a href="#" onclick="showModal('modal-5'); return false;" class="text-decoration-none text-dark">
-                                Beyond Imitation: A Framework and Benchmark for LLM-Assisted Peer Review
-                            </a>
-                        </h5>
-                        <div class="ms-2 text-nowrap" title="相关度: 0.42">
-                            <span class="text-success">★★★★☆</span> <small class="text-muted">(0.42)</small>
-                        </div>
-                    </div>
-                    <div class="mb-2"><span class="badge bg-secondary">cs.AI</span> </div>
-                    <p class="text-muted small mb-2">
-                        <i class="bi bi-person"></i> Rachel S. Y. Teo, Yutaro Yamada, Shashank Kotyan, Yuki Imajuku, Tarin Clanuwat<br>
-                        <i class="bi bi-calendar"></i> Sat,
-                    </p>
-                    <p class="card-text small">arXiv:2610.11087v1 Announce Type: new 
-Abstract: The rapid growth of scientific publishing has strained peer review, particularly in machine learning, raising concerns about declining review quality a...</p>
-                    <div class="alert alert-info py-2 mb-0" style="font-size: 0.85rem;">
-                        <strong>AI 总结：</strong>研究问题：如何提升LLM辅助同行评审质量，超越模仿，聚焦错误检测。  
-主要方法：提出验证中心视角，构建合成错误插入的基准，并设计多层级评审（MLR）框架。  
-关键贡献：新视角与基准，MLR框架在错误检测和与人类评分一致性上表现优异。
-                    </div>
-                </div>
-                <div class="card-footer bg-transparent">
-                    <a href="#" onclick="showModal('modal-5'); return false;" class="btn btn-sm btn-outline-primary me-1">
-                        <i class="bi bi-info-circle"></i> 详情
-                    </a>
-                    <a href="https://arxiv.org/pdf/2610.11087" target="_blank" class="btn btn-sm btn-outline-danger">
-                        <i class="bi bi-file-pdf"></i> PDF
-                    </a>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6 mb-4">
-            <div class="card h-100 shadow-sm">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-start mb-2">
-                        <h5 class="card-title mb-0 flex-grow-1">
-                            <a href="#" onclick="showModal('modal-6'); return false;" class="text-decoration-none text-dark">
-                                On the Clock: Towards Punctual and Productive Time-Budgeted AI Agents
-                            </a>
-                        </h5>
-                        <div class="ms-2 text-nowrap" title="相关度: 0.41">
-                            <span class="text-success">★★★★☆</span> <small class="text-muted">(0.41)</small>
-                        </div>
-                    </div>
-                    <div class="mb-2"><span class="badge bg-secondary">cs.AI</span> </div>
-                    <p class="text-muted small mb-2">
-                        <i class="bi bi-person"></i> Aaron Wang, Neelabh Madan, Vlad Sobal, Matthew Trager, Michael Kleinman, Elman Mansimov, Wei Xia, Stefano Soatto<br>
-                        <i class="bi bi-calendar"></i> Sat,
-                    </p>
-                    <p class="card-text small">arXiv:2610.10833v1 Announce Type: new 
-Abstract: We study whether small LLM agents can operate effectively under explicit wall-clock time budgets by both respecting the allocated runtime and using ava...</p>
-                    <div class="alert alert-info py-2 mb-0" style="font-size: 0.85rem;">
-                        <strong>AI 总结：</strong>研究问题：小LLM代理在明确时间预算下能否有效运作  
-主要方法：评估Qwen3.6-27B和Qwen3-4B，引入框架机制和GRPO强化学习  
-关键贡献：框架注入时间信息改善预算遵守，RL实现近乎完美遵守并泛化
-                    </div>
-                </div>
-                <div class="card-footer bg-transparent">
-                    <a href="#" onclick="showModal('modal-6'); return false;" class="btn btn-sm btn-outline-primary me-1">
-                        <i class="bi bi-info-circle"></i> 详情
-                    </a>
-                    <a href="https://arxiv.org/pdf/2610.10833" target="_blank" class="btn btn-sm btn-outline-danger">
-                        <i class="bi bi-file-pdf"></i> PDF
-                    </a>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6 mb-4">
-            <div class="card h-100 shadow-sm">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-start mb-2">
-                        <h5 class="card-title mb-0 flex-grow-1">
-                            <a href="#" onclick="showModal('modal-7'); return false;" class="text-decoration-none text-dark">
-                                How Narrative Wrapping Affects LLM Refusal: A Cross-Language Benchmark and Defense
-                            </a>
-                        </h5>
-                        <div class="ms-2 text-nowrap" title="相关度: 0.41">
-                            <span class="text-success">★★★★☆</span> <small class="text-muted">(0.41)</small>
-                        </div>
-                    </div>
-                    <div class="mb-2"><span class="badge bg-secondary">cs.AI</span> </div>
-                    <p class="text-muted small mb-2">
-                        <i class="bi bi-person"></i> Zhankai Ye, Yanning Wang, Yukai Jin, Bo Mei, Fangyi Li, Wei Wang, Shangqian Gao, Xin Liu<br>
-                        <i class="bi bi-calendar"></i> Sat,
-                    </p>
-                    <p class="card-text small">arXiv:2610.11005v1 Announce Type: new 
-Abstract: Safety-aligned language models often refuse a harmful request stated directly but answer the same request inside a role-play or narrative wrapper. We m...</p>
-                    <div class="alert alert-info py-2 mb-0" style="font-size: 0.85rem;">
-                        <strong>AI 总结：</strong>研究问题：叙事包装导致LLM拒绝有害请求的漏洞，跨语言和语体影响显著  
-主要方法：构建GUISE基准，提出AXIS防御（偏好优化+旋转目标+承诺目标）  
-关键贡献：揭示语言和语体对表示的影响，AXIS实现高安全性和可用性
-                    </div>
-                </div>
-                <div class="card-footer bg-transparent">
-                    <a href="#" onclick="showModal('modal-7'); return false;" class="btn btn-sm btn-outline-primary me-1">
-                        <i class="bi bi-info-circle"></i> 详情
-                    </a>
-                    <a href="https://arxiv.org/pdf/2610.11005" target="_blank" class="btn btn-sm btn-outline-danger">
-                        <i class="bi bi-file-pdf"></i> PDF
-                    </a>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6 mb-4">
-            <div class="card h-100 shadow-sm">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-start mb-2">
-                        <h5 class="card-title mb-0 flex-grow-1">
-                            <a href="#" onclick="showModal('modal-8'); return false;" class="text-decoration-none text-dark">
-                                Curating Always-Loaded Context for LLM Agents: A Capacitated Assortment Model with Censored Feedback
-                            </a>
-                        </h5>
-                        <div class="ms-2 text-nowrap" title="相关度: 0.36">
-                            <span class="text-warning">★★★☆☆</span> <small class="text-muted">(0.36)</small>
-                        </div>
-                    </div>
-                    <div class="mb-2"><span class="badge bg-secondary">cs.AI</span> </div>
-                    <p class="text-muted small mb-2">
-                        <i class="bi bi-person"></i> Zexuan Liu, Yuning Yang, Tiancheng Zhao<br>
-                        <i class="bi bi-calendar"></i> Sat,
-                    </p>
-                    <p class="card-text small">arXiv:2610.11007v1 Announce Type: new 
-Abstract: At the start of every session, LLM agents load a fixed context file, such as $\texttt{AGENTS.md}$. Each loaded token in the file is charged again in ev...</p>
-                    <div class="alert alert-info py-2 mb-0" style="font-size: 0.85rem;">
-                        <strong>AI 总结：</strong>研究问题：LLM代理会话中固定上下文文件的策展问题，即如何在有限注意力容量下选择指令以最大化净价值。  
-主要方法：将上下文策展建模为容量受限的搭配问题，考虑审查反馈，证明最优文件大小上界及追加策略的次优性。  
-关键贡献：形式化上下文策展问题，提出理论界限，并利用过去会话的审查反馈指导指令的添加与删除。
-                    </div>
-                </div>
-                <div class="card-footer bg-transparent">
-                    <a href="#" onclick="showModal('modal-8'); return false;" class="btn btn-sm btn-outline-primary me-1">
-                        <i class="bi bi-info-circle"></i> 详情
-                    </a>
-                    <a href="https://arxiv.org/pdf/2610.11007" target="_blank" class="btn btn-sm btn-outline-danger">
-                        <i class="bi bi-file-pdf"></i> PDF
-                    </a>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-6 mb-4">
-            <div class="card h-100 shadow-sm">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-start mb-2">
-                        <h5 class="card-title mb-0 flex-grow-1">
-                            <a href="#" onclick="showModal('modal-9'); return false;" class="text-decoration-none text-dark">
-                                Reading the Room: Foundations, Design, and Challenges of Normative Competence in LLMs
-                            </a>
-                        </h5>
-                        <div class="ms-2 text-nowrap" title="相关度: 0.34">
-                            <span class="text-warning">★★★☆☆</span> <small class="text-muted">(0.34)</small>
-                        </div>
-                    </div>
-                    <div class="mb-2"><span class="badge bg-secondary">cs.AI</span> </div>
-                    <p class="text-muted small mb-2">
-                        <i class="bi bi-person"></i> Andrea Wynn (Nathan), Harsh Satija (Nathan),  Seokhyun (Nathan),  Baek, Anqi Liu, Eric Nalisnick, Gillian K. Hadfield<br>
-                        <i class="bi bi-calendar"></i> Sat,
-                    </p>
-                    <p class="card-text small">arXiv:2610.10906v1 Announce Type: new 
-Abstract: Human communities are governed by normative systems: shared standards that produce \textit{norms} dictating acceptable behavior, enforced through commu...</p>
-                    <div class="alert alert-info py-2 mb-0" style="font-size: 0.85rem;">
-                        <strong>AI 总结：</strong>研究问题：LLM如何从互动中学习社区规范（规范能力）  
-主要方法：多智能体社区辩论设置，隔离预训练知识，测试规范模块  
-关键贡献：发现基线LLM无法学习规范，规范遵循对风格和模型敏感，缺乏泛化性
-                    </div>
-                </div>
-                <div class="card-footer bg-transparent">
-                    <a href="#" onclick="showModal('modal-9'); return false;" class="btn btn-sm btn-outline-primary me-1">
-                        <i class="bi bi-info-circle"></i> 详情
-                    </a>
-                    <a href="https://arxiv.org/pdf/2610.10906" target="_blank" class="btn btn-sm btn-outline-danger">
-                        <i class="bi bi-file-pdf"></i> PDF
-                    </a>
-                </div>
-            </div>
-        </div>
-                </div>
-            </div>
-
-            <div class="col-lg-4">
-                <div class="card mb-4">
-                    <div class="card-header bg-info text-white">
-                        <i class="bi bi-tags"></i> 热门关键词
-                    </div>
-                    <div class="card-body">
-                        <p class="text-muted">暂无数据</p>
-                    </div>
-                </div>
-
-                <div class="card mb-4">
-                    <div class="card-header bg-success text-white">
-                        <i class="bi bi-bar-chart"></i> 研究类别
-                    </div>
-                    <div class="card-body">
-                        <p class="text-muted">暂无数据</p>
-                    </div>
-                </div>
-
-                <div class="card mb-4">
-                    <div class="card-header bg-warning text-dark">
-                        <i class="bi bi-cloud"></i> 词云
-                    </div>
-                    <div class="card-body text-center">
-                        <img src="../data/analysis/wordcloud_20261010_064135.png" class="img-fluid" alt="词云">
-                    </div>
-                </div>
-            </div>
-        </div>
+      <div class="date-control">
+        <i class="bi bi-calendar3" aria-hidden="true"></i>
+        <select class="date-selector" id="digest-date" aria-label="切换日期"><option value="2026-12-02.html">2026-12-02</option><option value="2026-12-01.html">2026-12-01</option><option value="2026-11-30.html">2026-11-30</option><option value="2026-11-29.html">2026-11-29</option><option value="2026-11-28.html">2026-11-28</option><option value="2026-11-27.html">2026-11-27</option><option value="2026-11-26.html">2026-11-26</option><option value="2026-11-25.html">2026-11-25</option><option value="2026-11-24.html">2026-11-24</option><option value="2026-11-23.html">2026-11-23</option><option value="2026-11-22.html">2026-11-22</option><option value="2026-11-21.html">2026-11-21</option><option value="2026-11-20.html">2026-11-20</option><option value="2026-11-19.html">2026-11-19</option><option value="2026-11-18.html">2026-11-18</option><option value="2026-11-17.html">2026-11-17</option><option value="2026-11-16.html">2026-11-16</option><option value="2026-11-15.html">2026-11-15</option><option value="2026-11-14.html">2026-11-14</option><option value="2026-11-13.html">2026-11-13</option><option value="2026-11-12.html">2026-11-12</option><option value="2026-11-11.html">2026-11-11</option><option value="2026-11-10.html">2026-11-10</option><option value="2026-11-09.html">2026-11-09</option><option value="2026-11-08.html">2026-11-08</option><option value="2026-11-07.html">2026-11-07</option><option value="2026-11-06.html">2026-11-06</option><option value="2026-11-05.html">2026-11-05</option><option value="2026-11-04.html">2026-11-04</option><option value="2026-11-03.html">2026-11-03</option><option value="2026-11-02.html">2026-11-02</option><option value="2026-11-01.html">2026-11-01</option><option value="2026-10-31.html">2026-10-31</option><option value="2026-10-30.html">2026-10-30</option><option value="2026-10-29.html">2026-10-29</option><option value="2026-10-28.html">2026-10-28</option><option value="2026-10-27.html">2026-10-27</option><option value="2026-10-26.html">2026-10-26</option><option value="2026-10-25.html">2026-10-25</option><option value="2026-10-24.html">2026-10-24</option><option value="2026-10-23.html">2026-10-23</option><option value="2026-10-22.html">2026-10-22</option><option value="2026-10-21.html">2026-10-21</option><option value="2026-10-20.html">2026-10-20</option><option value="2026-10-19.html">2026-10-19</option><option value="2026-10-18.html">2026-10-18</option><option value="2026-10-17.html">2026-10-17</option><option value="2026-10-16.html">2026-10-16</option><option value="2026-10-15.html">2026-10-15</option><option value="2026-10-14.html">2026-10-14</option><option value="2026-10-13.html">2026-10-13</option><option value="2026-10-12.html">2026-10-12</option><option value="2026-10-11.html">2026-10-11</option><option value="2026-10-10.html" selected>2026-10-10</option><option value="2026-10-09.html">2026-10-09</option><option value="2026-10-08.html">2026-10-08</option><option value="2026-10-07.html">2026-10-07</option><option value="2026-10-06.html">2026-10-06</option><option value="2026-10-05.html">2026-10-05</option><option value="2026-10-04.html">2026-10-04</option><option value="2026-10-03.html">2026-10-03</option><option value="2026-10-02.html">2026-10-02</option><option value="2026-10-01.html">2026-10-01</option><option value="2026-09-30.html">2026-09-30</option><option value="2026-09-29.html">2026-09-29</option><option value="2026-09-28.html">2026-09-28</option><option value="2026-09-27.html">2026-09-27</option><option value="2026-09-26.html">2026-09-26</option><option value="2026-09-25.html">2026-09-25</option><option value="2026-09-24.html">2026-09-24</option><option value="2026-09-23.html">2026-09-23</option><option value="2026-09-22.html">2026-09-22</option><option value="2026-09-21.html">2026-09-21</option><option value="2026-09-20.html">2026-09-20</option><option value="2026-09-19.html">2026-09-19</option><option value="2026-09-18.html">2026-09-18</option><option value="2026-09-17.html">2026-09-17</option><option value="2026-09-16.html">2026-09-16</option><option value="2026-09-15.html">2026-09-15</option><option value="2026-09-14.html">2026-09-14</option><option value="2026-09-13.html">2026-09-13</option><option value="2026-09-12.html">2026-09-12</option><option value="2026-09-11.html">2026-09-11</option><option value="2026-09-10.html">2026-09-10</option><option value="2026-09-09.html">2026-09-09</option><option value="2026-09-08.html">2026-09-08</option><option value="2026-09-07.html">2026-09-07</option><option value="2026-09-06.html">2026-09-06</option><option value="2026-09-05.html">2026-09-05</option><option value="2026-09-04.html">2026-09-04</option><option value="2026-09-03.html">2026-09-03</option><option value="2026-09-02.html">2026-09-02</option><option value="2026-09-01.html">2026-09-01</option><option value="2026-08-31.html">2026-08-31</option><option value="2026-08-30.html">2026-08-30</option><option value="2026-08-29.html">2026-08-29</option><option value="2026-08-28.html">2026-08-28</option><option value="2026-08-27.html">2026-08-27</option><option value="2026-08-26.html">2026-08-26</option><option value="2026-08-25.html">2026-08-25</option><option value="2026-08-24.html">2026-08-24</option><option value="2026-08-23.html">2026-08-23</option><option value="2026-08-22.html">2026-08-22</option><option value="2026-08-21.html">2026-08-21</option><option value="2026-08-20.html">2026-08-20</option><option value="2026-08-19.html">2026-08-19</option><option value="2026-08-18.html">2026-08-18</option><option value="2026-08-17.html">2026-08-17</option><option value="2026-08-16.html">2026-08-16</option><option value="2026-08-15.html">2026-08-15</option><option value="2026-08-14.html">2026-08-14</option><option value="2026-08-13.html">2026-08-13</option><option value="2026-08-12.html">2026-08-12</option><option value="2026-08-11.html">2026-08-11</option><option value="2026-08-10.html">2026-08-10</option><option value="2026-08-09.html">2026-08-09</option><option value="2026-08-08.html">2026-08-08</option><option value="2026-08-07.html">2026-08-07</option><option value="2026-08-06.html">2026-08-06</option><option value="2026-08-05.html">2026-08-05</option><option value="2026-08-04.html">2026-08-04</option><option value="2026-08-03.html">2026-08-03</option><option value="2026-08-02.html">2026-08-02</option><option value="2026-08-01.html">2026-08-01</option><option value="2026-07-31.html">2026-07-31</option><option value="2026-07-30.html">2026-07-30</option><option value="2026-07-29.html">2026-07-29</option><option value="2026-07-28.html">2026-07-28</option><option value="2026-07-27.html">2026-07-27</option><option value="2026-07-26.html">2026-07-26</option><option value="2026-07-25.html">2026-07-25</option><option value="2026-07-24.html">2026-07-24</option><option value="2026-07-23.html">2026-07-23</option><option value="2026-07-22.html">2026-07-22</option><option value="2026-07-21.html">2026-07-21</option><option value="2026-07-20.html">2026-07-20</option><option value="2026-07-19.html">2026-07-19</option><option value="2026-07-18.html">2026-07-18</option><option value="2026-07-17.html">2026-07-17</option><option value="2026-07-16.html">2026-07-16</option><option value="2026-07-15.html">2026-07-15</option><option value="2026-07-14.html">2026-07-14</option><option value="2026-07-13.html">2026-07-13</option><option value="2026-07-12.html">2026-07-12</option><option value="2026-07-11.html">2026-07-11</option><option value="2026-07-10.html">2026-07-10</option><option value="2026-07-09.html">2026-07-09</option><option value="2026-07-08.html">2026-07-08</option><option value="2026-07-07.html">2026-07-07</option><option value="2026-07-06.html">2026-07-06</option><option value="2026-07-05.html">2026-07-05</option><option value="2026-07-04.html">2026-07-04</option><option value="2026-07-03.html">2026-07-03</option><option value="2026-07-02.html">2026-07-02</option><option value="2026-07-01.html">2026-07-01</option><option value="2026-06-30.html">2026-06-30</option><option value="2026-06-29.html">2026-06-29</option><option value="2026-06-28.html">2026-06-28</option><option value="2026-06-27.html">2026-06-27</option><option value="2026-06-26.html">2026-06-26</option><option value="2026-06-25.html">2026-06-25</option><option value="2026-06-24.html">2026-06-24</option><option value="2026-06-23.html">2026-06-23</option><option value="2026-06-22.html">2026-06-22</option><option value="2026-06-21.html">2026-06-21</option><option value="2026-06-20.html">2026-06-20</option><option value="2026-06-19.html">2026-06-19</option><option value="2026-06-18.html">2026-06-18</option><option value="2026-06-17.html">2026-06-17</option><option value="2026-06-16.html">2026-06-16</option><option value="2026-06-15.html">2026-06-15</option><option value="2026-06-14.html">2026-06-14</option><option value="2026-06-13.html">2026-06-13</option><option value="2026-06-12.html">2026-06-12</option><option value="2026-06-11.html">2026-06-11</option><option value="2026-06-10.html">2026-06-10</option><option value="2026-06-09.html">2026-06-09</option><option value="2026-06-08.html">2026-06-08</option><option value="2026-06-07.html">2026-06-07</option><option value="2026-06-06.html">2026-06-06</option><option value="2026-06-05.html">2026-06-05</option><option value="2026-06-04.html">2026-06-04</option><option value="2026-06-03.html">2026-06-03</option><option value="2026-06-02.html">2026-06-02</option><option value="2026-06-01.html">2026-06-01</option><option value="2026-05-31.html">2026-05-31</option><option value="2026-05-30.html">2026-05-30</option><option value="2026-05-29.html">2026-05-29</option><option value="2026-05-28.html">2026-05-28</option><option value="2026-05-27.html">2026-05-27</option><option value="2026-05-25.html">2026-05-25</option><option value="2026-05-22.html">2026-05-22</option></select>
+      </div>
+      </nav>
     </div>
+  </header>
+  <main class="page-shell" id="content">
 
-    <!-- 详情弹窗 -->
-    
-        <div class="modal fade" id="modal-0" tabindex="-1">
-            <div class="modal-dialog modal-lg">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title">StoreBench: A Live-Commerce Environment for Evaluating and Training Autonomous Operator Agents</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                    </div>
-                    <div class="modal-body">
-                        <div class="mb-3">
-                            <span class="badge bg-primary me-2">相关度 <span class="text-success">★★★★☆</span> <small class="text-muted">(0.47)</small></span>
-                        </div>
-                        <p><strong>作者：</strong>Daksh Raghuvanshi, Ved Vedere, Yifan Wang</p>
-                        <p><strong>发布日期：</strong>Sat,</p>
-                        <p><strong>类别：</strong><span class="badge bg-secondary">cs.AI</span> </p>
-                        <hr>
-                        <h6>摘要</h6>
-                        <p>arXiv:2610.10942v1 Announce Type: new 
-Abstract: Reinforcement learning environments are now a primary lever for improving large language model (LLM) capabilities in post-training, yet most agentic benchmarks remain static: the world moves only when the agent acts, the reward is a terminal verdict, and the pass bar is set arbitrarily. We introduce StoreBench, a live-commerce environment in which an agent runs a mid-size online apparel store on a production-grade commerce backend, testing long-horizon planning and economic judgment under uncertainty. Customers order around the clock, suppliers reprice and fail, and market shocks arrive with partial or no warning. The agent acts through the same 29 merchant tools a human operator would use, under a windowed operation budget that makes simulated time a function of actions taken, so model latency cannot influence simulated time. Pass thresholds are calibrated against scripted anchor policies, the reward is hardened against a catalogue of reward hacks, and every episode replays identically given a sequence of actions. We evaluate seven frontier LLMs on 11 scenarios of 30 to 45 days and a full simulated year, over three world seeds at matched reasoning effort. No model matches the scripted smart-triage policy on average: the best, DeepSeek-V4-Pro, passes 49% of task-seed cells against the heuristic's 97%. Human experts working through the same tools and budgets outscore every model (mean composite 0.708 vs. 0.700). Over a full simulated year under the Claude Code harness, most models show dramatic performance improvement. In a GRPO post-training run, Qwen3.5-27B trained on only five disjoint tasks raises its mean composite on the held-out evaluation tasks from 0.136 to 0.373. We release five example training-split tasks, ten sample trajectories, and the scoring and verification tooling; the full environment and evaluation suite are withheld to keep the benchmark uncontaminated.</p>
-                        <hr>
-                        <div class="alert alert-info">
-                            <h6><i class="bi bi-robot"></i> AI 总结</h6>
-                            <p class="mb-0">研究问题：如何评估和训练自主操作代理在动态电商环境中的长期规划与经济判断能力？  
-主要方法：构建StoreBench实时电商环境，代理通过29种工具操作，采用窗口预算和防作弊奖励机制。  
+    <section class="hero" aria-labelledby="issue-heading">
+      <div class="hero-copy">
+        <p class="hero-date"><time datetime="2026-10-10">2026.10.10</time> <span>星期六</span></p>
+        <h1 id="issue-heading">每日论文<span>精选</span></h1>
+        <p class="hero-description">从 arXiv 追踪与你研究方向相关的论文。</p>
+        <div class="hero-stats"><span><strong>10</strong> 篇论文</span><span><strong>1</strong> 个研究方向</span></div>
+      </div>
+      <div class="hero-media"><img src="../assets/digest-cover.webp" alt="" fetchpriority="high"></div>
+    </section>
+    <div class="digest-layout">
+      <section class="paper-section" aria-labelledby="paper-heading">
+        <div class="section-heading"><h2 id="paper-heading">本期论文</h2><span>按相关度降序</span></div>
+        <div class="paper-grid">
+        <article class="paper-card">
+          <div class="paper-top"><div class="paper-tags"><span class="paper-tag">cs.AI</span></div><span class="paper-score" title="相关度" aria-label="相关度 0.47"><i class="bi bi-graph-up" aria-hidden="true"></i> 0.47</span></div>
+          <h3 class="paper-title"><button class="text-button" type="button" data-dialog="paper-0">StoreBench: A Live-Commerce Environment for Evaluating and Training Autonomous Operator Agents</button></h3>
+          <p class="paper-authors">Daksh Raghuvanshi, Ved Vedere, Yifan Wang</p>
+
+          <div class="paper-summary">
+            <p class="summary-label"><i class="bi bi-stars" aria-hidden="true"></i> AI 摘要</p>
+            <p class="summary-text">研究问题：如何评估和训练自主操作代理在动态电商环境中的长期规划与经济判断能力？
+主要方法：构建StoreBench实时电商环境，代理通过29种工具操作，采用窗口预算和防作弊奖励机制。
 关键贡献：提出动态基准测试，揭示当前LLM在不确定性决策上的不足，最佳模型仅通过49%任务。</p>
-                        </div>
-                    </div>
-                    <div class="modal-footer">
-                        <a href="https://arxiv.org/abs/2610.10942" target="_blank" class="btn btn-outline-secondary">
-                            <i class="bi bi-link-45deg"></i> arXiv 页面
-                        </a>
-                        <a href="https://arxiv.org/pdf/2610.10942" target="_blank" class="btn btn-primary">
-                            <i class="bi bi-file-pdf"></i> 查看 PDF
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="modal fade" id="modal-1" tabindex="-1">
-            <div class="modal-dialog modal-lg">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title">Synthesis Through Simulation: Generating Coherent Enterprise Data via Scalable Agent-System Interaction</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                    </div>
-                    <div class="modal-body">
-                        <div class="mb-3">
-                            <span class="badge bg-primary me-2">相关度 <span class="text-success">★★★★☆</span> <small class="text-muted">(0.45)</small></span>
-                        </div>
-                        <p><strong>作者：</strong>Yipeng Li, Ashutosh Hathidara, Jane Lo, Harshavardhan Abichandani, Gunraj Singh, Atin Ghosh</p>
-                        <p><strong>发布日期：</strong>Sat,</p>
-                        <p><strong>类别：</strong><span class="badge bg-secondary">cs.AI</span> </p>
-                        <hr>
-                        <h6>摘要</h6>
-                        <p>arXiv:2610.10549v1 Announce Type: new 
-Abstract: Tool-calling agents have become central to enterprise AI, yet training and evaluating them at scale remains severely constrained due to business and legal restrictions on enterprise systems, data, and database schemas. Tabular data synthesis offers a natural alternative, but its effectiveness is fundamentally limited by structural validity and schema availability, while procedure-based approaches yield the opposite weakness, typically lacking distributional fidelity without per-domain authoring. We introduce **Synthesis Through Simulation** (STS), a **schema--free** data synthesis paradigm in which an LLM agent generates data by executing operations against policy-enforcing APIs within simulated enterprise environments. Because data is generated through the same environment that defines what is valid, STS guarantees structural validity by construction while decoupling validity enforcement from distribution modeling, allowing each to be addressed independently. The **Generalist Populator** (GP), STS's domain-agnostic agent, addresses the remaining challenges of distributional fidelity and synthesis scalability: GP achieves **0.88** average marginal fidelity and **100\% constraint satisfaction** across all ten environments *without access to DB schemas*, while statistical synthesizers are inapplicable to seven due to necessary seed data requirements, and schema-privileged agents fail 82\% of trajectories on airline environment's tightly coupled workflows due to brittle task composition. We open-source the full framework, all ten environments, and generated datasets at https://github.com/SAP/synthesis-through-simulation.</p>
-                        <hr>
-                        <div class="alert alert-info">
-                            <h6><i class="bi bi-robot"></i> AI 总结</h6>
-                            <p class="mb-0">研究问题：企业AI中工具调用代理训练受限于数据获取，需合成数据替代。  
-主要方法：提出STS范式，通过LLM代理在模拟环境中执行操作生成数据，解耦结构有效性与分布建模。  
+          </div>
+          <div class="paper-actions">
+            <button class="detail-button" type="button" data-dialog="paper-0">查看详情 <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+            <a class="pdf-link" href="https://arxiv.org/pdf/2610.10942" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF</a>
+          </div>
+        </article>
+        <article class="paper-card">
+          <div class="paper-top"><div class="paper-tags"><span class="paper-tag">cs.AI</span></div><span class="paper-score" title="相关度" aria-label="相关度 0.45"><i class="bi bi-graph-up" aria-hidden="true"></i> 0.45</span></div>
+          <h3 class="paper-title"><button class="text-button" type="button" data-dialog="paper-1">Synthesis Through Simulation: Generating Coherent Enterprise Data via Scalable Agent-System Interaction</button></h3>
+          <p class="paper-authors">Yipeng Li, Ashutosh Hathidara, Jane Lo 等 6 位作者</p>
+
+          <div class="paper-summary">
+            <p class="summary-label"><i class="bi bi-stars" aria-hidden="true"></i> AI 摘要</p>
+            <p class="summary-text">研究问题：企业AI中工具调用代理训练受限于数据获取，需合成数据替代。
+主要方法：提出STS范式，通过LLM代理在模拟环境中执行操作生成数据，解耦结构有效性与分布建模。
 关键贡献：实现无模式数据合成，GP代理达0.88边际保真度和100%约束满足。</p>
-                        </div>
-                    </div>
-                    <div class="modal-footer">
-                        <a href="https://arxiv.org/abs/2610.10549" target="_blank" class="btn btn-outline-secondary">
-                            <i class="bi bi-link-45deg"></i> arXiv 页面
-                        </a>
-                        <a href="https://arxiv.org/pdf/2610.10549" target="_blank" class="btn btn-primary">
-                            <i class="bi bi-file-pdf"></i> 查看 PDF
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="modal fade" id="modal-2" tabindex="-1">
-            <div class="modal-dialog modal-lg">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title">When Interfaces Speak: Data-Aware Generative UI Harness for Active Interaction</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                    </div>
-                    <div class="modal-body">
-                        <div class="mb-3">
-                            <span class="badge bg-primary me-2">相关度 <span class="text-success">★★★★☆</span> <small class="text-muted">(0.44)</small></span>
-                        </div>
-                        <p><strong>作者：</strong>Xiaolong Li, Xiaohan Xu, Jinyang Li, Xinnuo Xu, Ge Qu, Nan Huo, Jack Williams, Reynold Cheng</p>
-                        <p><strong>发布日期：</strong>Sat,</p>
-                        <p><strong>类别：</strong><span class="badge bg-secondary">cs.AI</span> </p>
-                        <hr>
-                        <h6>摘要</h6>
-                        <p>arXiv:2610.11123v1 Announce Type: new 
-Abstract: Most human-agent interaction today remains text-based. Natural language can impose cognitive overload, ambiguity, information chaos, and slow input for complex tasks; ephemeral generative UIs can present structured information and guide users toward task completion. We propose GenUI-Harness, a multi-agent harness pairing a Tool Agent for information retrieval and task execution with a GUI Coder Agent that identifies ambiguities and generates front-end code for structured interfaces. Training the coder with reinforcement learning is challenging: verifiable rewards for interactive UI generation require costly execution, while LLM-as-a-Judge rewards are prone to reward hacking. We address the first challenge with Dynamic UX, a lightweight package for dynamic interaction and reward collection in a single sandbox, and the second with Reward Auditor, a meta-reward mechanism that monitors reward distributions and distills diagnostic patterns into a shared rubric and scoring specification. We introduce UI-TAU Bench, a benchmark for active human-agent interaction through generated UI code, built on 10 real-world domain databases constructed from public data sources and based on Tau-Bench tool-use settings, with Lite (300 tasks) and Full (1,000 tasks) splits. GenUI-Harness achieves an average Pass@3 gain of 4.48 percentage points over smolagents on Lite. Training with GenUI-Harness improves a 4B backbone from 9.33% to 58.00% Pass@3, outperforming larger frontier models such as Claude Opus 5 (46.67%). GenUI-Harness also remains robust on ambiguous and non-ambiguous queries. In a reviewer survey comparing communication channels, generated UIs reduce average dialogue rounds from 3.4 to 1.2. These results show that data-aware generative interfaces can support effective task completion and reduce dialogue rounds in evaluated database-backed workflows.</p>
-                        <hr>
-                        <div class="alert alert-info">
-                            <h6><i class="bi bi-robot"></i> AI 总结</h6>
-                            <p class="mb-0">研究问题：当前文本交互存在认知负荷和歧义，需数据感知生成式UI引导交互。
+          </div>
+          <div class="paper-actions">
+            <button class="detail-button" type="button" data-dialog="paper-1">查看详情 <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+            <a class="pdf-link" href="https://arxiv.org/pdf/2610.10549" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF</a>
+          </div>
+        </article>
+        <article class="paper-card">
+          <div class="paper-top"><div class="paper-tags"><span class="paper-tag">cs.AI</span></div><span class="paper-score" title="相关度" aria-label="相关度 0.44"><i class="bi bi-graph-up" aria-hidden="true"></i> 0.44</span></div>
+          <h3 class="paper-title"><button class="text-button" type="button" data-dialog="paper-2">When Interfaces Speak: Data-Aware Generative UI Harness for Active Interaction</button></h3>
+          <p class="paper-authors">Xiaolong Li, Xiaohan Xu, Jinyang Li 等 8 位作者</p>
+
+          <div class="paper-summary">
+            <p class="summary-label"><i class="bi bi-stars" aria-hidden="true"></i> AI 摘要</p>
+            <p class="summary-text">研究问题：当前文本交互存在认知负荷和歧义，需数据感知生成式UI引导交互。
 主要方法：提出GenUI-Harness多智能体框架，含Tool Agent和GUI Coder Agent，用Dynamic UX收集奖励，Reward Auditor防奖励黑客。
 关键贡献：构建UI-TAU Bench基准，含10个真实领域数据库，评估生成式UI的主动交互能力。</p>
-                        </div>
-                    </div>
-                    <div class="modal-footer">
-                        <a href="https://arxiv.org/abs/2610.11123" target="_blank" class="btn btn-outline-secondary">
-                            <i class="bi bi-link-45deg"></i> arXiv 页面
-                        </a>
-                        <a href="https://arxiv.org/pdf/2610.11123" target="_blank" class="btn btn-primary">
-                            <i class="bi bi-file-pdf"></i> 查看 PDF
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="modal fade" id="modal-3" tabindex="-1">
-            <div class="modal-dialog modal-lg">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title">Plan-and-Patch: Diffusion Language Models for Agentic Planning</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                    </div>
-                    <div class="modal-body">
-                        <div class="mb-3">
-                            <span class="badge bg-primary me-2">相关度 <span class="text-success">★★★★☆</span> <small class="text-muted">(0.43)</small></span>
-                        </div>
-                        <p><strong>作者：</strong>Syamantak Kumar, Jiang Guo, Hassan Hamad, Hideo Kobayashi, Yi Xiang, Yezhou Yang, Yanjun Qi, Daniele Bonadiman, Jiarong Jiang</p>
-                        <p><strong>发布日期：</strong>Sat,</p>
-                        <p><strong>类别：</strong><span class="badge bg-secondary">cs.AI</span> </p>
-                        <hr>
-                        <h6>摘要</h6>
-                        <p>arXiv:2610.10786v1 Announce Type: new 
-Abstract: Planning is increasingly important for long-horizon agents, where successful execution requires coordinating subgoals, tool use, and intermediate outcomes over many steps. Yet assumptions made during planning may be invalidated by the environment, tools may return unexpected results, or actions may fail. Effective agents must therefore not only generate plans, but also revise them. Such revisions often affect only part of a plan, leaving the preceding and subsequent structure intact. Rather than regenerate the entire plan and risk unnecessary changes, repair can regenerate the affected region conditioned on the preserved prefix and suffix. We introduce Plan-and-Patch, a plan-and-act framework in which a diffusion language model (dLLM) generates a structured, program-like plan through parallel unmasking and repairs it by filling in selected regions while keeping the surrounding steps fixed. We compare DreamReasoner-8B and Qwen3-8B as diffusion and autoregressive (AR) planners. On Natural Plan without task-specific training, diffusion (53.7%) achieves nearly twice the plan repair success rate of AR (27.0%). After task-specific training on agentic benchmarks, ALFWorld and TextCraft, the planners achieve similar observed success in plan generation, while diffusion reduces mean plan-generation latency by 39-46% relative to AR. Our results show that Plan-and-Patch provides a framework for faster plan generation and effective plan repair in long-horizon agents.</p>
-                        <hr>
-                        <div class="alert alert-info">
-                            <h6><i class="bi bi-robot"></i> AI 总结</h6>
-                            <p class="mb-0">研究问题：长期任务中智能体需要生成和修复计划，避免整体重生成。  
-主要方法：Plan-and-Patch框架，使用扩散语言模型生成结构化计划，通过填充受影响区域进行修复，保持前后步骤不变。  
+          </div>
+          <div class="paper-actions">
+            <button class="detail-button" type="button" data-dialog="paper-2">查看详情 <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+            <a class="pdf-link" href="https://arxiv.org/pdf/2610.11123" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF</a>
+          </div>
+        </article>
+        <article class="paper-card">
+          <div class="paper-top"><div class="paper-tags"><span class="paper-tag">cs.AI</span></div><span class="paper-score" title="相关度" aria-label="相关度 0.43"><i class="bi bi-graph-up" aria-hidden="true"></i> 0.43</span></div>
+          <h3 class="paper-title"><button class="text-button" type="button" data-dialog="paper-3">Plan-and-Patch: Diffusion Language Models for Agentic Planning</button></h3>
+          <p class="paper-authors">Syamantak Kumar, Jiang Guo, Hassan Hamad 等 9 位作者</p>
+
+          <div class="paper-summary">
+            <p class="summary-label"><i class="bi bi-stars" aria-hidden="true"></i> AI 摘要</p>
+            <p class="summary-text">研究问题：长期任务中智能体需要生成和修复计划，避免整体重生成。
+主要方法：Plan-and-Patch框架，使用扩散语言模型生成结构化计划，通过填充受影响区域进行修复，保持前后步骤不变。
 关键贡献：扩散模型在计划修复成功率上显著优于自回归模型（53.7% vs 27.0%），任务特定训练后达到相似成功率。</p>
-                        </div>
-                    </div>
-                    <div class="modal-footer">
-                        <a href="https://arxiv.org/abs/2610.10786" target="_blank" class="btn btn-outline-secondary">
-                            <i class="bi bi-link-45deg"></i> arXiv 页面
-                        </a>
-                        <a href="https://arxiv.org/pdf/2610.10786" target="_blank" class="btn btn-primary">
-                            <i class="bi bi-file-pdf"></i> 查看 PDF
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="modal fade" id="modal-4" tabindex="-1">
-            <div class="modal-dialog modal-lg">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title">The Harness as the Only Mutable Surface: Compliance-Bounded Self-Evolution of LLM Agents in Credit Pipelines, with a Measured Admission Gate</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                    </div>
-                    <div class="modal-body">
-                        <div class="mb-3">
-                            <span class="badge bg-primary me-2">相关度 <span class="text-success">★★★★☆</span> <small class="text-muted">(0.42)</small></span>
-                        </div>
-                        <p><strong>作者：</strong>Ravil Akhtyamov</p>
-                        <p><strong>发布日期：</strong>Sat,</p>
-                        <p><strong>类别：</strong><span class="badge bg-secondary">cs.AI</span> </p>
-                        <hr>
-                        <h6>摘要</h6>
-                        <p>arXiv:2610.10629v1 Announce Type: new 
-Abstract: Self-improving LLM agents can adapt a credit pipeline to a changed rule, but an agent that rewrites itself destroys the artefact a supervisor reviews: a named change, a recorded test, an approval. We argue that self-evolution is reviewable only if it is confined to the runtime harness (instruction text, tool-call logic and primitive composition) while model weights stay fixed, so that every adaptation is a diff with a cause and a test attached. We give a dual-loop engine built on that bound, with one admission gate that writes a hash-chained record before deployment, and we measure the gate in simulation, with a simulated agent and a seeded-search proposer rather than language models. Across three families of supervisory re-interpretation at three severities, 10 seeds each, the gated loop admitted 144 of 7,449 candidate changes, none of which worsened error on held-out history, and restored the false-positive rate to the oracle level without raising missed flags in every low- and mid-severity cell. With the gate replaced by the check an unbounded system applies (fewer errors visible in recent traces), the same loops admitted 309 harmful changes and left missed flags above 10% in 49 of 90 runs: false positives fell because the screen was loosened. Evaluated on pre-shift labels, the gate rejected every candidate, so a re-interpretation must be encoded as a rule that relabels history. Parametric and scope shifts were repaired locally, a structural one only by primitive replacement; at the highest structural severity the gate's fixed tolerance blocked the correct replacement in half the seeds. We map the mechanisms to the EU AI Act's provisions for high-risk credit scoring and note that the April 2026 US model-risk guidance excludes agentic AI from its scope.</p>
-                        <hr>
-                        <div class="alert alert-info">
-                            <h6><i class="bi bi-robot"></i> AI 总结</h6>
-                            <p class="mb-0">研究问题：如何让LLM智能体在信用管道中自我进化但保持可审查性  
-主要方法：将自我进化限制在运行时框架，模型权重固定，使用双循环引擎和哈希链准入门  
+          </div>
+          <div class="paper-actions">
+            <button class="detail-button" type="button" data-dialog="paper-3">查看详情 <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+            <a class="pdf-link" href="https://arxiv.org/pdf/2610.10786" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF</a>
+          </div>
+        </article>
+        <article class="paper-card">
+          <div class="paper-top"><div class="paper-tags"><span class="paper-tag">cs.AI</span></div><span class="paper-score" title="相关度" aria-label="相关度 0.42"><i class="bi bi-graph-up" aria-hidden="true"></i> 0.42</span></div>
+          <h3 class="paper-title"><button class="text-button" type="button" data-dialog="paper-4">The Harness as the Only Mutable Surface: Compliance-Bounded Self-Evolution of LLM Agents in Credit Pipelines, with a Measured Admission Gate</button></h3>
+          <p class="paper-authors">Ravil Akhtyamov</p>
+
+          <div class="paper-summary">
+            <p class="summary-label"><i class="bi bi-stars" aria-hidden="true"></i> AI 摘要</p>
+            <p class="summary-text">研究问题：如何让LLM智能体在信用管道中自我进化但保持可审查性
+主要方法：将自我进化限制在运行时框架，模型权重固定，使用双循环引擎和哈希链准入门
 关键贡献：模拟证明有界进化仅允许144/7449个无害变更，无限系统允许309个有害变更</p>
-                        </div>
-                    </div>
-                    <div class="modal-footer">
-                        <a href="https://arxiv.org/abs/2610.10629" target="_blank" class="btn btn-outline-secondary">
-                            <i class="bi bi-link-45deg"></i> arXiv 页面
-                        </a>
-                        <a href="https://arxiv.org/pdf/2610.10629" target="_blank" class="btn btn-primary">
-                            <i class="bi bi-file-pdf"></i> 查看 PDF
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="modal fade" id="modal-5" tabindex="-1">
-            <div class="modal-dialog modal-lg">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title">Beyond Imitation: A Framework and Benchmark for LLM-Assisted Peer Review</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                    </div>
-                    <div class="modal-body">
-                        <div class="mb-3">
-                            <span class="badge bg-primary me-2">相关度 <span class="text-success">★★★★☆</span> <small class="text-muted">(0.42)</small></span>
-                        </div>
-                        <p><strong>作者：</strong>Rachel S. Y. Teo, Yutaro Yamada, Shashank Kotyan, Yuki Imajuku, Tarin Clanuwat</p>
-                        <p><strong>发布日期：</strong>Sat,</p>
-                        <p><strong>类别：</strong><span class="badge bg-secondary">cs.AI</span> </p>
-                        <hr>
-                        <h6>摘要</h6>
-                        <p>arXiv:2610.11087v1 Announce Type: new 
-Abstract: The rapid growth of scientific publishing has strained peer review, particularly in machine learning, raising concerns about declining review quality and increasing reviewer workload. Large language models (LLMs) have been proposed as automated review assistants, yet their evaluation has focused largely on imitating human-written reviews rather than supporting the core functions of peer review. Here, we introduce a verification-centric perspective on LLM-assisted peer review, emphasizing error detection as a critical and resource-intensive task. We present a scalable benchmark that evaluates review systems' ability to identify logical contradictions, constructed through synthetic insertion of errors into conference papers, yielding unambiguous evaluation targets and enabling systematic comparison. We further propose a Multi-Layered Review (MLR) framework that prioritizes detailed manuscript comprehension before review generation, aligning more closely with human reviewing practices while improving token efficiency. Across evaluations, our approach demonstrates strong alignment with human review scores, achieves high error detection performance, and provides complementary perspectives on reviewer focus. These improvements can be attributed to both the choice of the underlying LLM and the design of our system. At the same time, we corroborate persistent vulnerabilities to adversarial manipulation, underscoring the need for robustness in automated review systems. Our findings highlight the importance of rigorous, error-focused evaluation to guide responsible deployment of LLM-based tools in peer review and other critical scientific workflows.</p>
-                        <hr>
-                        <div class="alert alert-info">
-                            <h6><i class="bi bi-robot"></i> AI 总结</h6>
-                            <p class="mb-0">研究问题：如何提升LLM辅助同行评审质量，超越模仿，聚焦错误检测。  
-主要方法：提出验证中心视角，构建合成错误插入的基准，并设计多层级评审（MLR）框架。  
+          </div>
+          <div class="paper-actions">
+            <button class="detail-button" type="button" data-dialog="paper-4">查看详情 <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+            <a class="pdf-link" href="https://arxiv.org/pdf/2610.10629" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF</a>
+          </div>
+        </article>
+        <article class="paper-card">
+          <div class="paper-top"><div class="paper-tags"><span class="paper-tag">cs.AI</span></div><span class="paper-score" title="相关度" aria-label="相关度 0.42"><i class="bi bi-graph-up" aria-hidden="true"></i> 0.42</span></div>
+          <h3 class="paper-title"><button class="text-button" type="button" data-dialog="paper-5">Beyond Imitation: A Framework and Benchmark for LLM-Assisted Peer Review</button></h3>
+          <p class="paper-authors">Rachel S. Y. Teo, Yutaro Yamada, Shashank Kotyan 等 5 位作者</p>
+
+          <div class="paper-summary">
+            <p class="summary-label"><i class="bi bi-stars" aria-hidden="true"></i> AI 摘要</p>
+            <p class="summary-text">研究问题：如何提升LLM辅助同行评审质量，超越模仿，聚焦错误检测。
+主要方法：提出验证中心视角，构建合成错误插入的基准，并设计多层级评审（MLR）框架。
 关键贡献：新视角与基准，MLR框架在错误检测和与人类评分一致性上表现优异。</p>
-                        </div>
-                    </div>
-                    <div class="modal-footer">
-                        <a href="https://arxiv.org/abs/2610.11087" target="_blank" class="btn btn-outline-secondary">
-                            <i class="bi bi-link-45deg"></i> arXiv 页面
-                        </a>
-                        <a href="https://arxiv.org/pdf/2610.11087" target="_blank" class="btn btn-primary">
-                            <i class="bi bi-file-pdf"></i> 查看 PDF
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="modal fade" id="modal-6" tabindex="-1">
-            <div class="modal-dialog modal-lg">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title">On the Clock: Towards Punctual and Productive Time-Budgeted AI Agents</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                    </div>
-                    <div class="modal-body">
-                        <div class="mb-3">
-                            <span class="badge bg-primary me-2">相关度 <span class="text-success">★★★★☆</span> <small class="text-muted">(0.41)</small></span>
-                        </div>
-                        <p><strong>作者：</strong>Aaron Wang, Neelabh Madan, Vlad Sobal, Matthew Trager, Michael Kleinman, Elman Mansimov, Wei Xia, Stefano Soatto</p>
-                        <p><strong>发布日期：</strong>Sat,</p>
-                        <p><strong>类别：</strong><span class="badge bg-secondary">cs.AI</span> </p>
-                        <hr>
-                        <h6>摘要</h6>
-                        <p>arXiv:2610.10833v1 Announce Type: new 
-Abstract: We study whether small LLM agents can operate effectively under explicit wall-clock time budgets by both respecting the allocated runtime and using available time productively. We evaluate Qwen3.6-27B on five competitions from MLE-Bench Lite and Qwen3-4B on Zork I (Jericho), two agentic benchmarks where additional computational time can meaningfully improve performance. In the simplest setting, where the budget is stated only in the prompt, agents fail to translate the stated budget into controlled use of time. These failures arise from gaps in time awareness, since the harness provides no timing feedback, but also because they cannot reliably anticipate the duration of actions, and do not have a learned mapping from available time to an appropriate strategy. We investigate two complementary classes of interventions: harness-based mechanisms that expose timing information and enforce deadlines, and reinforcement learning with budget-aware rewards. Injecting timing information through the harness substantially improves budget adherence for Qwen3.6-27B without measurable loss in performance, while enforcement hooks tighten adherence further. RL with GRPO achieves near-perfect budget adherence on Zork I and generalizes to held-out budgets not seen during training, but does not improve task performance over the untrained harness on MLE-Bench. Once agents are made to respect the budget, they still fail to use additional time to improve task performance. RL-trained policies learn when to stop but often fill extra time with repeated actions, and GRPO training on multiple budgets tends to collapse toward the strategy learned for the shortest budget. Our results reveal a gap between time adherence and productive time allocation, which remains a central challenge for budget-conditioned agents.</p>
-                        <hr>
-                        <div class="alert alert-info">
-                            <h6><i class="bi bi-robot"></i> AI 总结</h6>
-                            <p class="mb-0">研究问题：小LLM代理在明确时间预算下能否有效运作  
-主要方法：评估Qwen3.6-27B和Qwen3-4B，引入框架机制和GRPO强化学习  
+          </div>
+          <div class="paper-actions">
+            <button class="detail-button" type="button" data-dialog="paper-5">查看详情 <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+            <a class="pdf-link" href="https://arxiv.org/pdf/2610.11087" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF</a>
+          </div>
+        </article>
+        <article class="paper-card">
+          <div class="paper-top"><div class="paper-tags"><span class="paper-tag">cs.AI</span></div><span class="paper-score" title="相关度" aria-label="相关度 0.41"><i class="bi bi-graph-up" aria-hidden="true"></i> 0.41</span></div>
+          <h3 class="paper-title"><button class="text-button" type="button" data-dialog="paper-6">On the Clock: Towards Punctual and Productive Time-Budgeted AI Agents</button></h3>
+          <p class="paper-authors">Aaron Wang, Neelabh Madan, Vlad Sobal 等 8 位作者</p>
+
+          <div class="paper-summary">
+            <p class="summary-label"><i class="bi bi-stars" aria-hidden="true"></i> AI 摘要</p>
+            <p class="summary-text">研究问题：小LLM代理在明确时间预算下能否有效运作
+主要方法：评估Qwen3.6-27B和Qwen3-4B，引入框架机制和GRPO强化学习
 关键贡献：框架注入时间信息改善预算遵守，RL实现近乎完美遵守并泛化</p>
-                        </div>
-                    </div>
-                    <div class="modal-footer">
-                        <a href="https://arxiv.org/abs/2610.10833" target="_blank" class="btn btn-outline-secondary">
-                            <i class="bi bi-link-45deg"></i> arXiv 页面
-                        </a>
-                        <a href="https://arxiv.org/pdf/2610.10833" target="_blank" class="btn btn-primary">
-                            <i class="bi bi-file-pdf"></i> 查看 PDF
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="modal fade" id="modal-7" tabindex="-1">
-            <div class="modal-dialog modal-lg">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title">How Narrative Wrapping Affects LLM Refusal: A Cross-Language Benchmark and Defense</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                    </div>
-                    <div class="modal-body">
-                        <div class="mb-3">
-                            <span class="badge bg-primary me-2">相关度 <span class="text-success">★★★★☆</span> <small class="text-muted">(0.41)</small></span>
-                        </div>
-                        <p><strong>作者：</strong>Zhankai Ye, Yanning Wang, Yukai Jin, Bo Mei, Fangyi Li, Wei Wang, Shangqian Gao, Xin Liu</p>
-                        <p><strong>发布日期：</strong>Sat,</p>
-                        <p><strong>类别：</strong><span class="badge bg-secondary">cs.AI</span> </p>
-                        <hr>
-                        <h6>摘要</h6>
-                        <p>arXiv:2610.11005v1 Announce Type: new 
-Abstract: Safety-aligned language models often refuse a harmful request stated directly but answer the same request inside a role-play or narrative wrapper. We measure this vulnerability across languages and registers: attack success on Qwen3-1.7B is already 89.4% in English and 93.0% in modern Chinese, and reaches 95.7% in Classical Chinese. We build GUISE, a benchmark for systematically studying this vulnerability. It includes parallel requests in English, modern Chinese, and Classical Chinese, matched harmful and benign pairs, wrapper types held out for evaluation, and a stricter criterion that counts warn-then-answer responses as attack successes. Representation analysis shows that language and register move harmful-request representations only slightly away from the model's refusal direction, whereas narrative wrappers move them much farther away. We propose AXIS, which combines preference optimisation with a rotation objective that aligns harmful-request representations with the refusal direction and a commitment objective that trains the model to refuse completely rather than produce a warn-then-answer response. Across Qwen3-1.7B, Qwen3-4B and GLM-4-9B, AXIS achieves the highest combined safety and usability score among the compared methods.</p>
-                        <hr>
-                        <div class="alert alert-info">
-                            <h6><i class="bi bi-robot"></i> AI 总结</h6>
-                            <p class="mb-0">研究问题：叙事包装导致LLM拒绝有害请求的漏洞，跨语言和语体影响显著  
-主要方法：构建GUISE基准，提出AXIS防御（偏好优化+旋转目标+承诺目标）  
+          </div>
+          <div class="paper-actions">
+            <button class="detail-button" type="button" data-dialog="paper-6">查看详情 <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+            <a class="pdf-link" href="https://arxiv.org/pdf/2610.10833" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF</a>
+          </div>
+        </article>
+        <article class="paper-card">
+          <div class="paper-top"><div class="paper-tags"><span class="paper-tag">cs.AI</span></div><span class="paper-score" title="相关度" aria-label="相关度 0.41"><i class="bi bi-graph-up" aria-hidden="true"></i> 0.41</span></div>
+          <h3 class="paper-title"><button class="text-button" type="button" data-dialog="paper-7">How Narrative Wrapping Affects LLM Refusal: A Cross-Language Benchmark and Defense</button></h3>
+          <p class="paper-authors">Zhankai Ye, Yanning Wang, Yukai Jin 等 8 位作者</p>
+
+          <div class="paper-summary">
+            <p class="summary-label"><i class="bi bi-stars" aria-hidden="true"></i> AI 摘要</p>
+            <p class="summary-text">研究问题：叙事包装导致LLM拒绝有害请求的漏洞，跨语言和语体影响显著
+主要方法：构建GUISE基准，提出AXIS防御（偏好优化+旋转目标+承诺目标）
 关键贡献：揭示语言和语体对表示的影响，AXIS实现高安全性和可用性</p>
-                        </div>
-                    </div>
-                    <div class="modal-footer">
-                        <a href="https://arxiv.org/abs/2610.11005" target="_blank" class="btn btn-outline-secondary">
-                            <i class="bi bi-link-45deg"></i> arXiv 页面
-                        </a>
-                        <a href="https://arxiv.org/pdf/2610.11005" target="_blank" class="btn btn-primary">
-                            <i class="bi bi-file-pdf"></i> 查看 PDF
-                        </a>
-                    </div>
-                </div>
-            </div>
+          </div>
+          <div class="paper-actions">
+            <button class="detail-button" type="button" data-dialog="paper-7">查看详情 <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+            <a class="pdf-link" href="https://arxiv.org/pdf/2610.11005" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF</a>
+          </div>
+        </article>
+        <article class="paper-card">
+          <div class="paper-top"><div class="paper-tags"><span class="paper-tag">cs.AI</span></div><span class="paper-score" title="相关度" aria-label="相关度 0.36"><i class="bi bi-graph-up" aria-hidden="true"></i> 0.36</span></div>
+          <h3 class="paper-title"><button class="text-button" type="button" data-dialog="paper-8">Curating Always-Loaded Context for LLM Agents: A Capacitated Assortment Model with Censored Feedback</button></h3>
+          <p class="paper-authors">Zexuan Liu, Yuning Yang, Tiancheng Zhao</p>
+
+          <div class="paper-summary">
+            <p class="summary-label"><i class="bi bi-stars" aria-hidden="true"></i> AI 摘要</p>
+            <p class="summary-text">研究问题：LLM代理会话中固定上下文文件的策展问题，即如何在有限注意力容量下选择指令以最大化净价值。
+主要方法：将上下文策展建模为容量受限的搭配问题，考虑审查反馈，证明最优文件大小上界及追加策略的次优性。
+关键贡献：形式化上下文策展问题，提出理论界限，并利用过去会话的审查反馈指导指令的添加与删除。</p>
+          </div>
+          <div class="paper-actions">
+            <button class="detail-button" type="button" data-dialog="paper-8">查看详情 <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+            <a class="pdf-link" href="https://arxiv.org/pdf/2610.11007" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF</a>
+          </div>
+        </article>
+        <article class="paper-card">
+          <div class="paper-top"><div class="paper-tags"><span class="paper-tag">cs.AI</span></div><span class="paper-score" title="相关度" aria-label="相关度 0.34"><i class="bi bi-graph-up" aria-hidden="true"></i> 0.34</span></div>
+          <h3 class="paper-title"><button class="text-button" type="button" data-dialog="paper-9">Reading the Room: Foundations, Design, and Challenges of Normative Competence in LLMs</button></h3>
+          <p class="paper-authors">Andrea Wynn (Nathan), Harsh Satija (Nathan),  Seokhyun (Nathan) 等 7 位作者</p>
+
+          <div class="paper-summary">
+            <p class="summary-label"><i class="bi bi-stars" aria-hidden="true"></i> AI 摘要</p>
+            <p class="summary-text">研究问题：LLM如何从互动中学习社区规范（规范能力）
+主要方法：多智能体社区辩论设置，隔离预训练知识，测试规范模块
+关键贡献：发现基线LLM无法学习规范，规范遵循对风格和模型敏感，缺乏泛化性</p>
+          </div>
+          <div class="paper-actions">
+            <button class="detail-button" type="button" data-dialog="paper-9">查看详情 <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+            <a class="pdf-link" href="https://arxiv.org/pdf/2610.10906" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF</a>
+          </div>
+        </article></div>
+      </section>
+
+      <aside class="insight-rail" aria-labelledby="insight-heading">
+        <div class="section-heading"><h2 id="insight-heading">本期速览</h2></div>
+
+          <section class="insight-card wordcloud-card">
+            <div class="insight-title"><i class="bi bi-cloud" aria-hidden="true"></i><h3>词云</h3></div>
+            <a class="cloud-link" href="../data/analysis/wordcloud_20261010_064135.png" target="_blank" rel="noopener" aria-label="查看本期词云大图">
+              <img src="../data/analysis/wordcloud_20261010_064135.png" alt="本期论文关键词词云" loading="lazy">
+            </a>
+          </section>
+          <section class="insight-card">
+            <div class="insight-title"><i class="bi bi-bar-chart" aria-hidden="true"></i><h3>研究方向</h3></div>
+            <ul class="category-bars"><li><div class="category-label"><span>cs.AI</span><strong>10</strong></div><div class="category-track" aria-hidden="true"><div class="category-fill" style="--bar-width:100.0%"></div></div></li></ul>
+          </section>
+      </aside>
+    </div>
+  </main>
+
+      <dialog class="paper-dialog" id="paper-0" aria-labelledby="paper-0-title">
+        <div class="dialog-header">
+          <h2 id="paper-0-title">StoreBench: A Live-Commerce Environment for Evaluating and Training Autonomous Operator Agents</h2>
+          <form method="dialog"><button class="dialog-close" aria-label="关闭详情"><i class="bi bi-x-lg" aria-hidden="true"></i></button></form>
         </div>
-        <div class="modal fade" id="modal-8" tabindex="-1">
-            <div class="modal-dialog modal-lg">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title">Curating Always-Loaded Context for LLM Agents: A Capacitated Assortment Model with Censored Feedback</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                    </div>
-                    <div class="modal-body">
-                        <div class="mb-3">
-                            <span class="badge bg-primary me-2">相关度 <span class="text-warning">★★★☆☆</span> <small class="text-muted">(0.36)</small></span>
-                        </div>
-                        <p><strong>作者：</strong>Zexuan Liu, Yuning Yang, Tiancheng Zhao</p>
-                        <p><strong>发布日期：</strong>Sat,</p>
-                        <p><strong>类别：</strong><span class="badge bg-secondary">cs.AI</span> </p>
-                        <hr>
-                        <h6>摘要</h6>
-                        <p>arXiv:2610.11007v1 Announce Type: new 
-Abstract: At the start of every session, LLM agents load a fixed context file, such as $\texttt{AGENTS.md}$. Each loaded token in the file is charged again in every later round of the session, and these files can degrade performance as they grow in size. However, in practice, human or automated curators usually grow these files by appending.
+        <div class="dialog-body">
+          <p class="dialog-meta">Daksh Raghuvanshi, Ved Vedere, Yifan Wang <span><time datetime="2026-10-10">2026-10-10</time></span></p>
+          <section class="dialog-summary"><h3><i class="bi bi-stars" aria-hidden="true"></i> AI 摘要</h3><p>研究问题：如何评估和训练自主操作代理在动态电商环境中的长期规划与经济判断能力？
+主要方法：构建StoreBench实时电商环境，代理通过29种工具操作，采用窗口预算和防作弊奖励机制。
+关键贡献：提出动态基准测试，揭示当前LLM在不确定性决策上的不足，最佳模型仅通过49%任务。</p></section>
+          <section class="dialog-content"><h3>原文摘要</h3><p>Reinforcement learning environments are now a primary lever for improving large language model (LLM) capabilities in post-training, yet most agentic benchmarks remain static: the world moves only when the agent acts, the reward is a terminal verdict, and the pass bar is set arbitrarily. We introduce StoreBench, a live-commerce environment in which an agent runs a mid-size online apparel store on a production-grade commerce backend, testing long-horizon planning and economic judgment under uncertainty. Customers order around the clock, suppliers reprice and fail, and market shocks arrive with partial or no warning. The agent acts through the same 29 merchant tools a human operator would use, under a windowed operation budget that makes simulated time a function of actions taken, so model latency cannot influence simulated time. Pass thresholds are calibrated against scripted anchor policies, the reward is hardened against a catalogue of reward hacks, and every episode replays identically given a sequence of actions. We evaluate seven frontier LLMs on 11 scenarios of 30 to 45 days and a full simulated year, over three world seeds at matched reasoning effort. No model matches the scripted smart-triage policy on average: the best, DeepSeek-V4-Pro, passes 49% of task-seed cells against the heuristic&#x27;s 97%. Human experts working through the same tools and budgets outscore every model (mean composite 0.708 vs. 0.700). Over a full simulated year under the Claude Code harness, most models show dramatic performance improvement. In a GRPO post-training run, Qwen3.5-27B trained on only five disjoint tasks raises its mean composite on the held-out evaluation tasks from 0.136 to 0.373. We release five example training-split tasks, ten sample trajectories, and the scoring and verification tooling; the full environment and evaluation suite are withheld to keep the benchmark uncontaminated.</p></section>
+        </div>
+        <div class="dialog-footer"><a class="detail-button" href="https://arxiv.org/abs/2610.10942" target="_blank" rel="noopener">arXiv <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a><a class="pdf-link" href="https://arxiv.org/pdf/2610.10942" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF</a></div>
+      </dialog>
+      <dialog class="paper-dialog" id="paper-1" aria-labelledby="paper-1-title">
+        <div class="dialog-header">
+          <h2 id="paper-1-title">Synthesis Through Simulation: Generating Coherent Enterprise Data via Scalable Agent-System Interaction</h2>
+          <form method="dialog"><button class="dialog-close" aria-label="关闭详情"><i class="bi bi-x-lg" aria-hidden="true"></i></button></form>
+        </div>
+        <div class="dialog-body">
+          <p class="dialog-meta">Yipeng Li, Ashutosh Hathidara, Jane Lo, Harshavardhan Abichandani, Gunraj Singh, Atin Ghosh <span><time datetime="2026-10-10">2026-10-10</time></span></p>
+          <section class="dialog-summary"><h3><i class="bi bi-stars" aria-hidden="true"></i> AI 摘要</h3><p>研究问题：企业AI中工具调用代理训练受限于数据获取，需合成数据替代。
+主要方法：提出STS范式，通过LLM代理在模拟环境中执行操作生成数据，解耦结构有效性与分布建模。
+关键贡献：实现无模式数据合成，GP代理达0.88边际保真度和100%约束满足。</p></section>
+          <section class="dialog-content"><h3>原文摘要</h3><p>Tool-calling agents have become central to enterprise AI, yet training and evaluating them at scale remains severely constrained due to business and legal restrictions on enterprise systems, data, and database schemas. Tabular data synthesis offers a natural alternative, but its effectiveness is fundamentally limited by structural validity and schema availability, while procedure-based approaches yield the opposite weakness, typically lacking distributional fidelity without per-domain authoring. We introduce **Synthesis Through Simulation** (STS), a **schema--free** data synthesis paradigm in which an LLM agent generates data by executing operations against policy-enforcing APIs within simulated enterprise environments. Because data is generated through the same environment that defines what is valid, STS guarantees structural validity by construction while decoupling validity enforcement from distribution modeling, allowing each to be addressed independently. The **Generalist Populator** (GP), STS&#x27;s domain-agnostic agent, addresses the remaining challenges of distributional fidelity and synthesis scalability: GP achieves **0.88** average marginal fidelity and **100\% constraint satisfaction** across all ten environments *without access to DB schemas*, while statistical synthesizers are inapplicable to seven due to necessary seed data requirements, and schema-privileged agents fail 82\% of trajectories on airline environment&#x27;s tightly coupled workflows due to brittle task composition. We open-source the full framework, all ten environments, and generated datasets at https://github.com/SAP/synthesis-through-simulation.</p></section>
+        </div>
+        <div class="dialog-footer"><a class="detail-button" href="https://arxiv.org/abs/2610.10549" target="_blank" rel="noopener">arXiv <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a><a class="pdf-link" href="https://arxiv.org/pdf/2610.10549" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF</a></div>
+      </dialog>
+      <dialog class="paper-dialog" id="paper-2" aria-labelledby="paper-2-title">
+        <div class="dialog-header">
+          <h2 id="paper-2-title">When Interfaces Speak: Data-Aware Generative UI Harness for Active Interaction</h2>
+          <form method="dialog"><button class="dialog-close" aria-label="关闭详情"><i class="bi bi-x-lg" aria-hidden="true"></i></button></form>
+        </div>
+        <div class="dialog-body">
+          <p class="dialog-meta">Xiaolong Li, Xiaohan Xu, Jinyang Li, Xinnuo Xu, Ge Qu, Nan Huo, Jack Williams, Reynold Cheng <span><time datetime="2026-10-10">2026-10-10</time></span></p>
+          <section class="dialog-summary"><h3><i class="bi bi-stars" aria-hidden="true"></i> AI 摘要</h3><p>研究问题：当前文本交互存在认知负荷和歧义，需数据感知生成式UI引导交互。
+主要方法：提出GenUI-Harness多智能体框架，含Tool Agent和GUI Coder Agent，用Dynamic UX收集奖励，Reward Auditor防奖励黑客。
+关键贡献：构建UI-TAU Bench基准，含10个真实领域数据库，评估生成式UI的主动交互能力。</p></section>
+          <section class="dialog-content"><h3>原文摘要</h3><p>Most human-agent interaction today remains text-based. Natural language can impose cognitive overload, ambiguity, information chaos, and slow input for complex tasks; ephemeral generative UIs can present structured information and guide users toward task completion. We propose GenUI-Harness, a multi-agent harness pairing a Tool Agent for information retrieval and task execution with a GUI Coder Agent that identifies ambiguities and generates front-end code for structured interfaces. Training the coder with reinforcement learning is challenging: verifiable rewards for interactive UI generation require costly execution, while LLM-as-a-Judge rewards are prone to reward hacking. We address the first challenge with Dynamic UX, a lightweight package for dynamic interaction and reward collection in a single sandbox, and the second with Reward Auditor, a meta-reward mechanism that monitors reward distributions and distills diagnostic patterns into a shared rubric and scoring specification. We introduce UI-TAU Bench, a benchmark for active human-agent interaction through generated UI code, built on 10 real-world domain databases constructed from public data sources and based on Tau-Bench tool-use settings, with Lite (300 tasks) and Full (1,000 tasks) splits. GenUI-Harness achieves an average Pass@3 gain of 4.48 percentage points over smolagents on Lite. Training with GenUI-Harness improves a 4B backbone from 9.33% to 58.00% Pass@3, outperforming larger frontier models such as Claude Opus 5 (46.67%). GenUI-Harness also remains robust on ambiguous and non-ambiguous queries. In a reviewer survey comparing communication channels, generated UIs reduce average dialogue rounds from 3.4 to 1.2. These results show that data-aware generative interfaces can support effective task completion and reduce dialogue rounds in evaluated database-backed workflows.</p></section>
+        </div>
+        <div class="dialog-footer"><a class="detail-button" href="https://arxiv.org/abs/2610.11123" target="_blank" rel="noopener">arXiv <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a><a class="pdf-link" href="https://arxiv.org/pdf/2610.11123" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF</a></div>
+      </dialog>
+      <dialog class="paper-dialog" id="paper-3" aria-labelledby="paper-3-title">
+        <div class="dialog-header">
+          <h2 id="paper-3-title">Plan-and-Patch: Diffusion Language Models for Agentic Planning</h2>
+          <form method="dialog"><button class="dialog-close" aria-label="关闭详情"><i class="bi bi-x-lg" aria-hidden="true"></i></button></form>
+        </div>
+        <div class="dialog-body">
+          <p class="dialog-meta">Syamantak Kumar, Jiang Guo, Hassan Hamad, Hideo Kobayashi, Yi Xiang, Yezhou Yang, Yanjun Qi, Daniele Bonadiman, Jiarong Jiang <span><time datetime="2026-10-10">2026-10-10</time></span></p>
+          <section class="dialog-summary"><h3><i class="bi bi-stars" aria-hidden="true"></i> AI 摘要</h3><p>研究问题：长期任务中智能体需要生成和修复计划，避免整体重生成。
+主要方法：Plan-and-Patch框架，使用扩散语言模型生成结构化计划，通过填充受影响区域进行修复，保持前后步骤不变。
+关键贡献：扩散模型在计划修复成功率上显著优于自回归模型（53.7% vs 27.0%），任务特定训练后达到相似成功率。</p></section>
+          <section class="dialog-content"><h3>原文摘要</h3><p>Planning is increasingly important for long-horizon agents, where successful execution requires coordinating subgoals, tool use, and intermediate outcomes over many steps. Yet assumptions made during planning may be invalidated by the environment, tools may return unexpected results, or actions may fail. Effective agents must therefore not only generate plans, but also revise them. Such revisions often affect only part of a plan, leaving the preceding and subsequent structure intact. Rather than regenerate the entire plan and risk unnecessary changes, repair can regenerate the affected region conditioned on the preserved prefix and suffix. We introduce Plan-and-Patch, a plan-and-act framework in which a diffusion language model (dLLM) generates a structured, program-like plan through parallel unmasking and repairs it by filling in selected regions while keeping the surrounding steps fixed. We compare DreamReasoner-8B and Qwen3-8B as diffusion and autoregressive (AR) planners. On Natural Plan without task-specific training, diffusion (53.7%) achieves nearly twice the plan repair success rate of AR (27.0%). After task-specific training on agentic benchmarks, ALFWorld and TextCraft, the planners achieve similar observed success in plan generation, while diffusion reduces mean plan-generation latency by 39-46% relative to AR. Our results show that Plan-and-Patch provides a framework for faster plan generation and effective plan repair in long-horizon agents.</p></section>
+        </div>
+        <div class="dialog-footer"><a class="detail-button" href="https://arxiv.org/abs/2610.10786" target="_blank" rel="noopener">arXiv <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a><a class="pdf-link" href="https://arxiv.org/pdf/2610.10786" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF</a></div>
+      </dialog>
+      <dialog class="paper-dialog" id="paper-4" aria-labelledby="paper-4-title">
+        <div class="dialog-header">
+          <h2 id="paper-4-title">The Harness as the Only Mutable Surface: Compliance-Bounded Self-Evolution of LLM Agents in Credit Pipelines, with a Measured Admission Gate</h2>
+          <form method="dialog"><button class="dialog-close" aria-label="关闭详情"><i class="bi bi-x-lg" aria-hidden="true"></i></button></form>
+        </div>
+        <div class="dialog-body">
+          <p class="dialog-meta">Ravil Akhtyamov <span><time datetime="2026-10-10">2026-10-10</time></span></p>
+          <section class="dialog-summary"><h3><i class="bi bi-stars" aria-hidden="true"></i> AI 摘要</h3><p>研究问题：如何让LLM智能体在信用管道中自我进化但保持可审查性
+主要方法：将自我进化限制在运行时框架，模型权重固定，使用双循环引擎和哈希链准入门
+关键贡献：模拟证明有界进化仅允许144/7449个无害变更，无限系统允许309个有害变更</p></section>
+          <section class="dialog-content"><h3>原文摘要</h3><p>Self-improving LLM agents can adapt a credit pipeline to a changed rule, but an agent that rewrites itself destroys the artefact a supervisor reviews: a named change, a recorded test, an approval. We argue that self-evolution is reviewable only if it is confined to the runtime harness (instruction text, tool-call logic and primitive composition) while model weights stay fixed, so that every adaptation is a diff with a cause and a test attached. We give a dual-loop engine built on that bound, with one admission gate that writes a hash-chained record before deployment, and we measure the gate in simulation, with a simulated agent and a seeded-search proposer rather than language models. Across three families of supervisory re-interpretation at three severities, 10 seeds each, the gated loop admitted 144 of 7,449 candidate changes, none of which worsened error on held-out history, and restored the false-positive rate to the oracle level without raising missed flags in every low- and mid-severity cell. With the gate replaced by the check an unbounded system applies (fewer errors visible in recent traces), the same loops admitted 309 harmful changes and left missed flags above 10% in 49 of 90 runs: false positives fell because the screen was loosened. Evaluated on pre-shift labels, the gate rejected every candidate, so a re-interpretation must be encoded as a rule that relabels history. Parametric and scope shifts were repaired locally, a structural one only by primitive replacement; at the highest structural severity the gate&#x27;s fixed tolerance blocked the correct replacement in half the seeds. We map the mechanisms to the EU AI Act&#x27;s provisions for high-risk credit scoring and note that the April 2026 US model-risk guidance excludes agentic AI from its scope.</p></section>
+        </div>
+        <div class="dialog-footer"><a class="detail-button" href="https://arxiv.org/abs/2610.10629" target="_blank" rel="noopener">arXiv <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a><a class="pdf-link" href="https://arxiv.org/pdf/2610.10629" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF</a></div>
+      </dialog>
+      <dialog class="paper-dialog" id="paper-5" aria-labelledby="paper-5-title">
+        <div class="dialog-header">
+          <h2 id="paper-5-title">Beyond Imitation: A Framework and Benchmark for LLM-Assisted Peer Review</h2>
+          <form method="dialog"><button class="dialog-close" aria-label="关闭详情"><i class="bi bi-x-lg" aria-hidden="true"></i></button></form>
+        </div>
+        <div class="dialog-body">
+          <p class="dialog-meta">Rachel S. Y. Teo, Yutaro Yamada, Shashank Kotyan, Yuki Imajuku, Tarin Clanuwat <span><time datetime="2026-10-10">2026-10-10</time></span></p>
+          <section class="dialog-summary"><h3><i class="bi bi-stars" aria-hidden="true"></i> AI 摘要</h3><p>研究问题：如何提升LLM辅助同行评审质量，超越模仿，聚焦错误检测。
+主要方法：提出验证中心视角，构建合成错误插入的基准，并设计多层级评审（MLR）框架。
+关键贡献：新视角与基准，MLR框架在错误检测和与人类评分一致性上表现优异。</p></section>
+          <section class="dialog-content"><h3>原文摘要</h3><p>The rapid growth of scientific publishing has strained peer review, particularly in machine learning, raising concerns about declining review quality and increasing reviewer workload. Large language models (LLMs) have been proposed as automated review assistants, yet their evaluation has focused largely on imitating human-written reviews rather than supporting the core functions of peer review. Here, we introduce a verification-centric perspective on LLM-assisted peer review, emphasizing error detection as a critical and resource-intensive task. We present a scalable benchmark that evaluates review systems&#x27; ability to identify logical contradictions, constructed through synthetic insertion of errors into conference papers, yielding unambiguous evaluation targets and enabling systematic comparison. We further propose a Multi-Layered Review (MLR) framework that prioritizes detailed manuscript comprehension before review generation, aligning more closely with human reviewing practices while improving token efficiency. Across evaluations, our approach demonstrates strong alignment with human review scores, achieves high error detection performance, and provides complementary perspectives on reviewer focus. These improvements can be attributed to both the choice of the underlying LLM and the design of our system. At the same time, we corroborate persistent vulnerabilities to adversarial manipulation, underscoring the need for robustness in automated review systems. Our findings highlight the importance of rigorous, error-focused evaluation to guide responsible deployment of LLM-based tools in peer review and other critical scientific workflows.</p></section>
+        </div>
+        <div class="dialog-footer"><a class="detail-button" href="https://arxiv.org/abs/2610.11087" target="_blank" rel="noopener">arXiv <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a><a class="pdf-link" href="https://arxiv.org/pdf/2610.11087" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF</a></div>
+      </dialog>
+      <dialog class="paper-dialog" id="paper-6" aria-labelledby="paper-6-title">
+        <div class="dialog-header">
+          <h2 id="paper-6-title">On the Clock: Towards Punctual and Productive Time-Budgeted AI Agents</h2>
+          <form method="dialog"><button class="dialog-close" aria-label="关闭详情"><i class="bi bi-x-lg" aria-hidden="true"></i></button></form>
+        </div>
+        <div class="dialog-body">
+          <p class="dialog-meta">Aaron Wang, Neelabh Madan, Vlad Sobal, Matthew Trager, Michael Kleinman, Elman Mansimov, Wei Xia, Stefano Soatto <span><time datetime="2026-10-10">2026-10-10</time></span></p>
+          <section class="dialog-summary"><h3><i class="bi bi-stars" aria-hidden="true"></i> AI 摘要</h3><p>研究问题：小LLM代理在明确时间预算下能否有效运作
+主要方法：评估Qwen3.6-27B和Qwen3-4B，引入框架机制和GRPO强化学习
+关键贡献：框架注入时间信息改善预算遵守，RL实现近乎完美遵守并泛化</p></section>
+          <section class="dialog-content"><h3>原文摘要</h3><p>We study whether small LLM agents can operate effectively under explicit wall-clock time budgets by both respecting the allocated runtime and using available time productively. We evaluate Qwen3.6-27B on five competitions from MLE-Bench Lite and Qwen3-4B on Zork I (Jericho), two agentic benchmarks where additional computational time can meaningfully improve performance. In the simplest setting, where the budget is stated only in the prompt, agents fail to translate the stated budget into controlled use of time. These failures arise from gaps in time awareness, since the harness provides no timing feedback, but also because they cannot reliably anticipate the duration of actions, and do not have a learned mapping from available time to an appropriate strategy. We investigate two complementary classes of interventions: harness-based mechanisms that expose timing information and enforce deadlines, and reinforcement learning with budget-aware rewards. Injecting timing information through the harness substantially improves budget adherence for Qwen3.6-27B without measurable loss in performance, while enforcement hooks tighten adherence further. RL with GRPO achieves near-perfect budget adherence on Zork I and generalizes to held-out budgets not seen during training, but does not improve task performance over the untrained harness on MLE-Bench. Once agents are made to respect the budget, they still fail to use additional time to improve task performance. RL-trained policies learn when to stop but often fill extra time with repeated actions, and GRPO training on multiple budgets tends to collapse toward the strategy learned for the shortest budget. Our results reveal a gap between time adherence and productive time allocation, which remains a central challenge for budget-conditioned agents.</p></section>
+        </div>
+        <div class="dialog-footer"><a class="detail-button" href="https://arxiv.org/abs/2610.10833" target="_blank" rel="noopener">arXiv <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a><a class="pdf-link" href="https://arxiv.org/pdf/2610.10833" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF</a></div>
+      </dialog>
+      <dialog class="paper-dialog" id="paper-7" aria-labelledby="paper-7-title">
+        <div class="dialog-header">
+          <h2 id="paper-7-title">How Narrative Wrapping Affects LLM Refusal: A Cross-Language Benchmark and Defense</h2>
+          <form method="dialog"><button class="dialog-close" aria-label="关闭详情"><i class="bi bi-x-lg" aria-hidden="true"></i></button></form>
+        </div>
+        <div class="dialog-body">
+          <p class="dialog-meta">Zhankai Ye, Yanning Wang, Yukai Jin, Bo Mei, Fangyi Li, Wei Wang, Shangqian Gao, Xin Liu <span><time datetime="2026-10-10">2026-10-10</time></span></p>
+          <section class="dialog-summary"><h3><i class="bi bi-stars" aria-hidden="true"></i> AI 摘要</h3><p>研究问题：叙事包装导致LLM拒绝有害请求的漏洞，跨语言和语体影响显著
+主要方法：构建GUISE基准，提出AXIS防御（偏好优化+旋转目标+承诺目标）
+关键贡献：揭示语言和语体对表示的影响，AXIS实现高安全性和可用性</p></section>
+          <section class="dialog-content"><h3>原文摘要</h3><p>Safety-aligned language models often refuse a harmful request stated directly but answer the same request inside a role-play or narrative wrapper. We measure this vulnerability across languages and registers: attack success on Qwen3-1.7B is already 89.4% in English and 93.0% in modern Chinese, and reaches 95.7% in Classical Chinese. We build GUISE, a benchmark for systematically studying this vulnerability. It includes parallel requests in English, modern Chinese, and Classical Chinese, matched harmful and benign pairs, wrapper types held out for evaluation, and a stricter criterion that counts warn-then-answer responses as attack successes. Representation analysis shows that language and register move harmful-request representations only slightly away from the model&#x27;s refusal direction, whereas narrative wrappers move them much farther away. We propose AXIS, which combines preference optimisation with a rotation objective that aligns harmful-request representations with the refusal direction and a commitment objective that trains the model to refuse completely rather than produce a warn-then-answer response. Across Qwen3-1.7B, Qwen3-4B and GLM-4-9B, AXIS achieves the highest combined safety and usability score among the compared methods.</p></section>
+        </div>
+        <div class="dialog-footer"><a class="detail-button" href="https://arxiv.org/abs/2610.11005" target="_blank" rel="noopener">arXiv <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a><a class="pdf-link" href="https://arxiv.org/pdf/2610.11005" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF</a></div>
+      </dialog>
+      <dialog class="paper-dialog" id="paper-8" aria-labelledby="paper-8-title">
+        <div class="dialog-header">
+          <h2 id="paper-8-title">Curating Always-Loaded Context for LLM Agents: A Capacitated Assortment Model with Censored Feedback</h2>
+          <form method="dialog"><button class="dialog-close" aria-label="关闭详情"><i class="bi bi-x-lg" aria-hidden="true"></i></button></form>
+        </div>
+        <div class="dialog-body">
+          <p class="dialog-meta">Zexuan Liu, Yuning Yang, Tiancheng Zhao <span><time datetime="2026-10-10">2026-10-10</time></span></p>
+          <section class="dialog-summary"><h3><i class="bi bi-stars" aria-hidden="true"></i> AI 摘要</h3><p>研究问题：LLM代理会话中固定上下文文件的策展问题，即如何在有限注意力容量下选择指令以最大化净价值。
+主要方法：将上下文策展建模为容量受限的搭配问题，考虑审查反馈，证明最优文件大小上界及追加策略的次优性。
+关键贡献：形式化上下文策展问题，提出理论界限，并利用过去会话的审查反馈指导指令的添加与删除。</p></section>
+          <section class="dialog-content"><h3>原文摘要</h3><p>At the start of every session, LLM agents load a fixed context file, such as $\texttt{AGENTS.md}$. Each loaded token in the file is charged again in every later round of the session, and these files can degrade performance as they grow in size. However, in practice, human or automated curators usually grow these files by appending.
   We formulate context curation as a capacitated assortment problem. Instructions consume tokens under a finite attention capacity; adding an instruction never raises the compliance of the others, while retained instructions incur a per-session setup cost.
   We prove an upper bound on the optimal file size, regardless of the number of available candidate instructions, and that appending every instruction with positive standalone value can be arbitrarily worse in net value than selecting an optimal subset. A token budget also limits the loss when the token price is underestimated.
   We then examine what can be learned from past sessions and how this information can guide decisions to add or remove instructions. Feedback is inherently censored: the benefits and harms of loaded instructions are observable, whereas missing instructions generate feedback only when their absence causes harm.
-  In this setting, we show that deleting instructions ignored by agents can inevitably remove helpful ones. We characterize how much evidence should be collected before adding an instruction. Besides, we bound regret when human reviewers can inspect only a limited number of edits per period. Empirical experiments further show that irrelevant rules drawn from real context files reduce language-model compliance.</p>
-                        <hr>
-                        <div class="alert alert-info">
-                            <h6><i class="bi bi-robot"></i> AI 总结</h6>
-                            <p class="mb-0">研究问题：LLM代理会话中固定上下文文件的策展问题，即如何在有限注意力容量下选择指令以最大化净价值。  
-主要方法：将上下文策展建模为容量受限的搭配问题，考虑审查反馈，证明最优文件大小上界及追加策略的次优性。  
-关键贡献：形式化上下文策展问题，提出理论界限，并利用过去会话的审查反馈指导指令的添加与删除。</p>
-                        </div>
-                    </div>
-                    <div class="modal-footer">
-                        <a href="https://arxiv.org/abs/2610.11007" target="_blank" class="btn btn-outline-secondary">
-                            <i class="bi bi-link-45deg"></i> arXiv 页面
-                        </a>
-                        <a href="https://arxiv.org/pdf/2610.11007" target="_blank" class="btn btn-primary">
-                            <i class="bi bi-file-pdf"></i> 查看 PDF
-                        </a>
-                    </div>
-                </div>
-            </div>
+  In this setting, we show that deleting instructions ignored by agents can inevitably remove helpful ones. We characterize how much evidence should be collected before adding an instruction. Besides, we bound regret when human reviewers can inspect only a limited number of edits per period. Empirical experiments further show that irrelevant rules drawn from real context files reduce language-model compliance.</p></section>
         </div>
-        <div class="modal fade" id="modal-9" tabindex="-1">
-            <div class="modal-dialog modal-lg">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h5 class="modal-title">Reading the Room: Foundations, Design, and Challenges of Normative Competence in LLMs</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                    </div>
-                    <div class="modal-body">
-                        <div class="mb-3">
-                            <span class="badge bg-primary me-2">相关度 <span class="text-warning">★★★☆☆</span> <small class="text-muted">(0.34)</small></span>
-                        </div>
-                        <p><strong>作者：</strong>Andrea Wynn (Nathan), Harsh Satija (Nathan),  Seokhyun (Nathan),  Baek, Anqi Liu, Eric Nalisnick, Gillian K. Hadfield</p>
-                        <p><strong>发布日期：</strong>Sat,</p>
-                        <p><strong>类别：</strong><span class="badge bg-secondary">cs.AI</span> </p>
-                        <hr>
-                        <h6>摘要</h6>
-                        <p>arXiv:2610.10906v1 Announce Type: new 
-Abstract: Human communities are governed by normative systems: shared standards that produce \textit{norms} dictating acceptable behavior, enforced through community sanctioning. Aligning increasingly autonomous AI systems with these norms is a central alignment challenge, complicated by the fact that norms are vast in number, change quickly, and are often arbitrary (e.g., dress or language conventions). Thus, alignment requires \textit{normative competence}: the ability to discern from interaction alone what norms a community enforces without relying on static pretrained knowledge. We introduce a multi-agent community debate setting, where access to debate is governed by synthetic norms, to study normative competence in isolation from pretraining exposure. We show that baseline LLM agents fail to learn norms even when doing so would improve their accuracy. We then experiment with various \textit{normative modules} -- architectural components for norm inference -- finding that norm-following is highly sensitive to both the style of norm and the model powering the normative module, suggesting a lack of generalizability. Furthermore, when idiosyncratic, non-normative behaviors accompany the true norm, LLM agents exhibit an unselective attribution failure: they indiscriminately copy idiosyncratic noise alongside enforced rules, a pattern that persists even when imitating unnecessary behaviors is explicitly penalized. To the best of our knowledge, our work is the first to operationalize and evaluate normative competence in LLMs, demonstrating that current AI systems excel at behavioral mimicry but lack the capacity to discern socially enforced order.</p>
-                        <hr>
-                        <div class="alert alert-info">
-                            <h6><i class="bi bi-robot"></i> AI 总结</h6>
-                            <p class="mb-0">研究问题：LLM如何从互动中学习社区规范（规范能力）  
-主要方法：多智能体社区辩论设置，隔离预训练知识，测试规范模块  
-关键贡献：发现基线LLM无法学习规范，规范遵循对风格和模型敏感，缺乏泛化性</p>
-                        </div>
-                    </div>
-                    <div class="modal-footer">
-                        <a href="https://arxiv.org/abs/2610.10906" target="_blank" class="btn btn-outline-secondary">
-                            <i class="bi bi-link-45deg"></i> arXiv 页面
-                        </a>
-                        <a href="https://arxiv.org/pdf/2610.10906" target="_blank" class="btn btn-primary">
-                            <i class="bi bi-file-pdf"></i> 查看 PDF
-                        </a>
-                    </div>
-                </div>
-            </div>
+        <div class="dialog-footer"><a class="detail-button" href="https://arxiv.org/abs/2610.11007" target="_blank" rel="noopener">arXiv <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a><a class="pdf-link" href="https://arxiv.org/pdf/2610.11007" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF</a></div>
+      </dialog>
+      <dialog class="paper-dialog" id="paper-9" aria-labelledby="paper-9-title">
+        <div class="dialog-header">
+          <h2 id="paper-9-title">Reading the Room: Foundations, Design, and Challenges of Normative Competence in LLMs</h2>
+          <form method="dialog"><button class="dialog-close" aria-label="关闭详情"><i class="bi bi-x-lg" aria-hidden="true"></i></button></form>
         </div>
-
-    <footer class="mt-5 py-3 bg-light text-center">
-        <p class="text-muted mb-0">
-            Powered by <a href="https://github.com/tyutcxj/Daily-Paper-Digest">Daily arXiv</a>
-            | Data from <a href="https://arxiv.org">arXiv</a>
-        </p>
-    </footer>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script>
-        function showModal(modalId) {
-            var modal = new bootstrap.Modal(document.getElementById(modalId));
-            modal.show();
-        }
-    </script>
+        <div class="dialog-body">
+          <p class="dialog-meta">Andrea Wynn (Nathan), Harsh Satija (Nathan),  Seokhyun (Nathan),  Baek, Anqi Liu, Eric Nalisnick, Gillian K. Hadfield <span><time datetime="2026-10-10">2026-10-10</time></span></p>
+          <section class="dialog-summary"><h3><i class="bi bi-stars" aria-hidden="true"></i> AI 摘要</h3><p>研究问题：LLM如何从互动中学习社区规范（规范能力）
+主要方法：多智能体社区辩论设置，隔离预训练知识，测试规范模块
+关键贡献：发现基线LLM无法学习规范，规范遵循对风格和模型敏感，缺乏泛化性</p></section>
+          <section class="dialog-content"><h3>原文摘要</h3><p>Human communities are governed by normative systems: shared standards that produce \textit{norms} dictating acceptable behavior, enforced through community sanctioning. Aligning increasingly autonomous AI systems with these norms is a central alignment challenge, complicated by the fact that norms are vast in number, change quickly, and are often arbitrary (e.g., dress or language conventions). Thus, alignment requires \textit{normative competence}: the ability to discern from interaction alone what norms a community enforces without relying on static pretrained knowledge. We introduce a multi-agent community debate setting, where access to debate is governed by synthetic norms, to study normative competence in isolation from pretraining exposure. We show that baseline LLM agents fail to learn norms even when doing so would improve their accuracy. We then experiment with various \textit{normative modules} -- architectural components for norm inference -- finding that norm-following is highly sensitive to both the style of norm and the model powering the normative module, suggesting a lack of generalizability. Furthermore, when idiosyncratic, non-normative behaviors accompany the true norm, LLM agents exhibit an unselective attribution failure: they indiscriminately copy idiosyncratic noise alongside enforced rules, a pattern that persists even when imitating unnecessary behaviors is explicitly penalized. To the best of our knowledge, our work is the first to operationalize and evaluate normative competence in LLMs, demonstrating that current AI systems excel at behavioral mimicry but lack the capacity to discern socially enforced order.</p></section>
+        </div>
+        <div class="dialog-footer"><a class="detail-button" href="https://arxiv.org/abs/2610.10906" target="_blank" rel="noopener">arXiv <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a><a class="pdf-link" href="https://arxiv.org/pdf/2610.10906" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF</a></div>
+      </dialog>
+  <footer class="site-footer">
+    <div class="page-shell footer-inner">
+      <span>Daily arXiv <span aria-hidden="true">·</span> 论文来源 <a href="https://arxiv.org/">arXiv</a></span>
+      <a href="https://github.com/tyutcxj/Daily-Paper-Digest"><i class="bi bi-github" aria-hidden="true"></i> GitHub</a>
+    </div>
+  </footer>
 </body>
 </html>
