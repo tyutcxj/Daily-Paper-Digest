@@ -67,9 +67,9 @@
           <section class="reader-guide" id="reader-guide" aria-labelledby="reader-guide-title">
             <div class="reader-panel-head">
               <h2 id="reader-guide-title"><i class="bi bi-stars" aria-hidden="true"></i> 中文导读</h2>
-
+              <p class="reader-basis">AI 导读 · 依据原文节选</p>
             </div>
-            <div class="reader-guide-cards"><section class="reader-guide-card"><h3>报告简介</h3><p>对照单向量与多向量检索，关注图表和其他视觉文档的检索效果。</p></section></div>
+            <div class="reader-guide-cards"><section class="reader-guide-card"><h3>速览</h3><p>jina-embeddings-v4是一个38亿参数的多模态嵌入模型，统一文本和图像表示，支持单向量和多向量嵌入，并采用任务特定LoRA适配器优化检索性能。在单模态和跨模态检索任务上达到最先进水平，尤其擅长处理表格、图表等视觉丰富内容。同时引入Jina-VDR基准用于视觉丰富图像检索。</p></section><section class="reader-guide-card"><h3>研究问题</h3><p>如何构建一个统一的多模态多语言嵌入模型，使其能同时处理文本、图像和视觉丰富文档，并在多种检索任务中表现优异？</p></section><section class="reader-guide-card"><h3>主要方法</h3><ul><li>模型基于Qwen2.5-VL-3B-Instruct骨干，图像通过视觉编码器转为token序列后与文本由共享语言模型解码器处理，消除模态差距。</li><li>支持单向量（2048维可截断至128）和多向量（每token128维）输出，并训练三个任务特定LoRA适配器（各60M参数）用于不对称检索、语义相似性和代码检索，冻结骨干权重。</li></ul></section><section class="reader-guide-card"><h3>关键结果</h3><ul><li>作者报告jina-embeddings-v4在单模态和跨模态检索任务上达到最先进水平，尤其在处理视觉丰富内容（如表格、图表、图表和混合媒体）方面表现强劲。</li><li>在视觉丰富图像检索上，作者报告该模型显著优于其他多模态模型。</li></ul></section></div>
           </section>
         </div>
       </article></main>
