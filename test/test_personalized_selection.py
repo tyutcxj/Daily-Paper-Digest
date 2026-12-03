@@ -73,6 +73,23 @@ class PersonalizedSelectionTest(TestCase):
                          ["https://arxiv.org/abs/2612.00003"])
         self.assertTrue(all("relevance_score" not in paper for paper in candidates))
 
+    def test_scoped_profile_still_excludes_papers_saved_elsewhere(self):
+        focused = {"title": "Passage retrieval for retrieval augmented generation"}
+        outside = {
+            "title": "A saved paper in another collection",
+            "url": "https://arxiv.org/abs/2612.00003",
+        }
+        client = Mock()
+        client.get_all_items.return_value = [focused, outside]
+        client.get_scoped_items.return_value = ([focused], 1)
+        recommender = PersonalizedRecommender(client)
+        self.assertTrue(recommender.load_user_profile(collection_keys=["fixture"]))
+        self.assertEqual(recommender.user_papers, [focused])
+        self.assertEqual(recommender.rank_papers([{
+            "title": "Updated passage retrieval",
+            "id": "https://arxiv.org/abs/2612.00003v2",
+        }], min_score=0), [])
+
     def test_zotero_uses_scholarly_top_level_items_and_exact_limit(self):
         def item(key, item_type, title):
             return {"data": {"key": key, "itemType": item_type, "title": title,

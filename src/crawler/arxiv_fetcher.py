@@ -6,8 +6,8 @@ import logging
 import re
 import time
 import xml.etree.ElementTree as ET
-from datetime import datetime
-from typing import Any, Dict, List
+from datetime import date, datetime, timedelta, timezone
+from typing import Any, Dict, List, Mapping
 from urllib.parse import unquote, urlsplit
 
 import feedparser
@@ -83,19 +83,101 @@ class ArxivFetcher:
         logger.info("成功获取 %d 篇 arXiv 论文", len(unique_papers))
         return unique_papers
 
+    def fetch_incremental(
+        self, checkpoints: Mapping[str, str], *, for_recommendations: bool = False,
+    ) -> tuple[List[Dict[str, Any]], dict[str, str], set[str]]:
+        """Read announcement batches newer than each category's UTC checkpoint.
+
+        The caller commits the returned checkpoints after a successful scan.
+        The third result contains categories whose RSS feeds were checked successfully.
+        """
+        limit = self.recommendation_candidates_per_category if for_recommendations else self.max_results
+        next_checkpoints = dict(checkpoints)
+        checked_categories = set()
+        papers = []
+        if limit <= 0:
+            return papers, next_checkpoints, checked_categories
+
+        for index, category in enumerate(self.categories):
+            if index:
+                time.sleep(REQUEST_INTERVAL)
+            feed = self._request_rss(category)
+            if feed is None:
+                continue
+            if feed.bozo or not feed.version.startswith("rss") or not feed.feed.get("title"):
+                logger.warning("arXiv RSS 分类 %s 返回的订阅源不完整，保留原检查点", category)
+                continue
+
+            # The channel build time can change without a new release. Item
+            # pubDate is arXiv's official announcement time, including revisions.
+            if any(not entry.get("published_parsed") for entry in feed.entries):
+                logger.warning("arXiv RSS 分类 %s 有条目缺少公告时间，保留原检查点", category)
+                continue
+
+            previous = checkpoints.get(category, "")
+            announcements = set()
+            category_papers = []
+            for entry in feed.entries:
+                announced_at = datetime(*entry.published_parsed[:6], tzinfo=timezone.utc).strftime(
+                    "%Y-%m-%dT%H:%M:%SZ"
+                )
+                if announced_at <= previous:
+                    continue
+                paper = self._parse_rss_entry(entry, category)
+                if paper is None:
+                    logger.warning("arXiv RSS 分类 %s 有条目无法解析，保留原检查点", category)
+                    break
+                announcements.add(announced_at)
+                if for_recommendations or self._matches_keywords(paper):
+                    category_papers.append(paper)
+            else:
+                checked_categories.add(category)
+                if not announcements:
+                    continue
+                ordered_announcements = sorted(announcements)
+                self._warn_unobserved_batches(category, previous, ordered_announcements)
+                next_checkpoints[category] = ordered_announcements[-1]
+                papers.extend(category_papers[:limit])
+
+        papers = self._deduplicate(papers)
+        if not for_recommendations:
+            papers = papers[:self.max_results]
+        logger.info("arXiv 增量扫描：%d 个分类检查成功，%d 篇候选", len(checked_categories), len(papers))
+        return papers, next_checkpoints, checked_categories
+
+    @staticmethod
+    def _warn_unobserved_batches(category: str, previous: str, announcements: list[str]) -> None:
+        batches = ([previous] if previous else []) + announcements
+        for last, latest in zip(batches, batches[1:]):
+            day = date.fromisoformat(last[:10]) + timedelta(days=1)
+            next_day = date.fromisoformat(latest[:10])
+            while day < next_day:
+                if day.weekday() < 5:
+                    logger.warning(
+                        "arXiv RSS 分类 %s 的可见公告批次 %s 至 %s 之间跨有工作日",
+                        category, last[:10], latest[:10],
+                    )
+                    break
+                day += timedelta(days=1)
+
+    @staticmethod
+    def _request_rss(category: str):
+        try:
+            response = requests.get(f"https://rss.arxiv.org/rss/{category}", timeout=20)
+            response.raise_for_status()
+        except requests.RequestException as error:
+            logger.warning("获取 %s 的 RSS feed 失败: %s", category, error)
+            return None
+        return feedparser.parse(response.content)
+
     def _fetch_from_rss(self, limit: int, *, filter_keywords: bool) -> List[Dict[str, Any]]:
         papers = []
         for index, category in enumerate(self.categories):
             if index:
                 time.sleep(REQUEST_INTERVAL)
-            try:
-                response = requests.get(f"https://rss.arxiv.org/rss/{category}", timeout=20)
-                response.raise_for_status()
-            except requests.RequestException as error:
-                logger.warning("获取 %s 的 RSS feed 失败: %s", category, error)
+            feed = self._request_rss(category)
+            if feed is None:
                 continue
-
-            feed = feedparser.parse(response.content)
             if feed.bozo:
                 logger.warning("RSS feed 解析警告 (%s): %s", category, feed.bozo_exception)
             for entry in feed.entries[:limit]:

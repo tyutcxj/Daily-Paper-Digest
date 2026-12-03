@@ -12,6 +12,10 @@ on:
         type: boolean
         default: false
 
+concurrency:
+  group: daily-arxiv-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   update-and-upload:
     runs-on: ubuntu-latest
@@ -23,6 +27,7 @@ jobs:
     outputs:
       artifact_name: ${{ env.PAGES_ARTIFACT_NAME }}
       artifact_id: ${{ steps.upload.outputs.artifact_id }}
+      publish_required: ${{ inputs.publish_only || steps.update.outputs.issue_created == 'true' }}
 
     steps:
       # 检出代码
@@ -43,15 +48,6 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      # 创建 .env 文件
-      - name: Create .env file
-        if: ${{ !inputs.publish_only }}
-        run: |
-          echo "OPENAI_API_KEY=${{ secrets.OPENAI_API_KEY }}" >> .env
-          echo "OPENAI_BASE_URL=${{ secrets.OPENAI_BASE_URL }}" >> .env
-          echo "ZOTERO_USER_ID=${{ secrets.ZOTERO_USER_ID }}" >> .env
-          echo "ZOTERO_API_KEY=${{ secrets.ZOTERO_API_KEY }}" >> .env
-
       # 等待一段时间避免 arXiv API 限流
       - name: Wait before fetching
         if: ${{ !inputs.publish_only }}
@@ -59,36 +55,50 @@ jobs:
 
       # 运行主程序获取论文
       - name: Run daily update
+        id: update
         if: ${{ !inputs.publish_only }}
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_BASE_URL: ${{ secrets.OPENAI_BASE_URL }}
+          ZOTERO_USER_ID: ${{ secrets.ZOTERO_USER_ID }}
+          ZOTERO_API_KEY: ${{ secrets.ZOTERO_API_KEY }}
+          ZOTERO_COLLECTION_KEYS: ${{ secrets.ZOTERO_COLLECTION_KEYS }}
         run: python main.py
 
       # 生成静态网页
       - name: Generate static page
-        if: ${{ !inputs.publish_only }}
+        if: ${{ steps.update.outputs.issue_created == 'true' }}
         run: python generate_static.py
 
       # 提交数据和网页到仓库
       - name: Commit and push
-        if: ${{ !inputs.publish_only }}
+        if: ${{ steps.update.outputs.state_saved == 'true' }}
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
 
-          # 提交数据和 docs 目录
-          git add data/papers/ data/summaries/ docs/
+          git add data/arxiv_scan_state.json data/papers/ data/summaries/ docs/
 
           if git diff --staged --quiet; then
             echo "No changes to commit"
           else
             DATE=$(date +%Y-%m-%d)
-            git commit -m "Daily update: ${DATE}"
+            if [[ "$ISSUE_CREATED" == "true" ]]; then
+              git commit -m "Daily update: ${DATE}"
+            else
+              git commit -m "Record arXiv scan: ${DATE}"
+            fi
             git push
           fi
+        env:
+          ISSUE_CREATED: ${{ steps.update.outputs.issue_created }}
 
       - name: Setup Pages
+        if: ${{ inputs.publish_only || steps.update.outputs.issue_created == 'true' }}
         uses: actions/configure-pages@v4
 
       - name: Upload artifact
+        if: ${{ inputs.publish_only || steps.update.outputs.issue_created == 'true' }}
         id: upload
         uses: actions/upload-pages-artifact@v3
         with:
@@ -97,6 +107,7 @@ jobs:
 
   deploy:
     needs: update-and-upload
+    if: ${{ needs.update-and-upload.outputs.publish_required == 'true' }}
     runs-on: ubuntu-latest
     permissions:
       actions: read

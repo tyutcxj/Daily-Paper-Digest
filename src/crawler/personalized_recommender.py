@@ -39,14 +39,23 @@ class PersonalizedRecommender:
     def __init__(self, zotero_client):
         self.zotero = zotero_client
         self.user_papers = []
+        self.saved_papers = []
         self.user_vectors = None
         self.vectorizer = None
 
-    def load_user_profile(self, max_papers: int = 300) -> bool:
+    def load_user_profile(self, max_papers: int = 300, *, collection_keys=()) -> bool:
         self.vectorizer = None
         self.user_vectors = None
+        self.saved_papers = self.zotero.get_all_items(limit=max_papers)
+        if collection_keys:
+            if not self.saved_papers:
+                raise RuntimeError("无法读取 Zotero 库以去除已收藏的论文")
+            selected, collection_count = self.zotero.get_scoped_items(collection_keys, limit=max_papers)
+            logger.info("已读取指定范围内的 %d 个 Zotero 收藏夹", collection_count)
+        else:
+            selected = self.saved_papers
         self.user_papers = [
-            item for item in self.zotero.get_all_items(limit=max_papers)
+            item for item in selected
             if (item.get("title") or "").strip()
         ]
         if not self.user_papers:
@@ -85,9 +94,9 @@ class PersonalizedRecommender:
         if self.user_vectors is None:
             return papers[:top_n]
 
-        saved_titles = {_title_key(item["title"]) for item in self.user_papers}
+        saved_titles = {_title_key(item["title"]) for item in self.saved_papers if item.get("title")}
         saved_ids = {
-            arxiv_key(item.get(field)) for item in self.user_papers for field in ("url", "doi")
+            arxiv_key(item.get(field)) for item in self.saved_papers for field in ("url", "doi")
         } - {""}
         eligible = [
             paper for paper in papers

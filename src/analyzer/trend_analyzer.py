@@ -6,7 +6,7 @@ import logging
 import json
 from pathlib import Path
 from typing import List, Dict, Any
-from datetime import datetime
+from datetime import date, datetime
 from collections import Counter
 
 import numpy as np
@@ -30,12 +30,16 @@ class TrendAnalyzer:
         self.data_dir.mkdir(parents=True, exist_ok=True)
         self.analysis_dir.mkdir(parents=True, exist_ok=True)
 
-    def analyze_trends(self, papers: List[Dict[str, Any]], summaries: List[Dict[str, Any]]) -> Dict[str, Any]:
+    def analyze_trends(
+        self, papers: List[Dict[str, Any]], summaries: List[Dict[str, Any]], *, issue_date: date | None = None
+    ) -> Dict[str, Any]:
         """分析研究趋势"""
         logger.info("开始分析研究趋势...")
 
+        now = datetime.now()
+        issue_date = issue_date or now.date()
         analysis = {
-            'timestamp': datetime.now().strftime('%Y-%m-%d %H:%M:%S'),
+            'timestamp': now.strftime('%Y-%m-%d %H:%M:%S'),
             'paper_count': len(papers),
             'summary_count': len(summaries)
         }
@@ -52,15 +56,15 @@ class TrendAnalyzer:
 
         # 3. 生成词云
         logger.info("生成词云...")
-        wordcloud_path = self._generate_wordcloud(papers)
+        wordcloud_path = self._generate_wordcloud(papers, issue_date)
         analysis['wordcloud_path'] = str(wordcloud_path)
 
         # 4. 保存论文数据
         logger.info("保存论文数据...")
-        self._save_papers(papers, summaries)
+        self._save_papers(papers, summaries, issue_date)
 
         # 5. 保存分析结果
-        analysis_path = self.analysis_dir / f"analysis_{datetime.now().strftime('%Y%m%d_%H%M%S')}.json"
+        analysis_path = self.analysis_dir / f"analysis_{issue_date:%Y%m%d}_{now:%H%M%S}.json"
         with open(analysis_path, 'w', encoding='utf-8') as f:
             json.dump(analysis, f, ensure_ascii=False, indent=2)
 
@@ -121,7 +125,7 @@ class TrendAnalyzer:
 
         return categories
 
-    def _generate_wordcloud(self, papers: List[Dict[str, Any]]) -> Path:
+    def _generate_wordcloud(self, papers: List[Dict[str, Any]], issue_date: date) -> Path:
         """生成词云图"""
         try:
             # 合并所有摘要
@@ -140,7 +144,7 @@ class TrendAnalyzer:
             ).generate(text)
 
             # 保存词云图
-            wordcloud_path = self.analysis_dir / f"wordcloud_{datetime.now().strftime('%Y%m%d_%H%M%S')}.png"
+            wordcloud_path = self.analysis_dir / f"wordcloud_{issue_date:%Y%m%d}_{datetime.now():%H%M%S}.png"
 
             plt.figure(figsize=(10, 5))
             plt.imshow(wordcloud, interpolation='bilinear')
@@ -157,9 +161,9 @@ class TrendAnalyzer:
             logger.error(f"生成词云时出现错误: {e}")
             return None
 
-    def _save_papers(self, papers: List[Dict[str, Any]], summaries: List[Dict[str, Any]]):
+    def _save_papers(self, papers: List[Dict[str, Any]], summaries: List[Dict[str, Any]], issue_date: date):
         """保存论文和总结数据"""
-        today = datetime.now().strftime('%Y-%m-%d')
+        today = issue_date.isoformat()
 
         # 保存论文数据
         papers_path = self.data_dir / f"papers_{today}.json"

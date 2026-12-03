@@ -5,10 +5,11 @@ Daily arXiv - Main Entry Point
 """
 
 import os
+import re
 import sys
 import logging
 from pathlib import Path
-from datetime import datetime
+from datetime import datetime, timezone
 
 # 添加项目根目录到 Python 路径
 project_root = Path(__file__).parent
@@ -16,6 +17,7 @@ sys.path.insert(0, str(project_root))
 
 from src.utils import load_config, setup_logging
 from src.crawler.arxiv_fetcher import ArxivFetcher
+from src.crawler.arxiv_scan_state import ScanState, paper_keys, read_history, utc_timestamp
 from src.crawler.zotero_client import ZoteroClient
 from src.crawler.personalized_recommender import PersonalizedRecommender
 from src.summarizer.paper_summarizer import PaperSummarizer
@@ -37,47 +39,57 @@ def main():
     logger.info("=" * 60)
 
     try:
-        # 1. 建立推荐索引后再决定抓取范围
+        issue_date = datetime.now().date()
+        scan_started_at = utc_timestamp(datetime.now(timezone.utc))
+        archive_dir = Path(config.get('storage', {}).get('json_path', 'data/papers'))
+        checkpoint_path = Path('data/arxiv_scan_state.json')
+
+        # 1. 建立推荐索引并读取上次处理的批次
         recommender = load_recommender(config, logger)
-        logger.info("步骤 1/4: 获取 arXiv 论文...")
         arxiv_config = config.get('arxiv', {})
         fetcher = ArxivFetcher(arxiv_config)
-        papers = fetcher.fetch_papers(for_recommendations=recommender is not None)
-        logger.info(f"成功获取 {len(papers)} 篇候选论文")
+        published_ids, seed_batch = read_history(archive_dir)
+        state = ScanState.load(checkpoint_path, fetcher.categories, seed_batch)
+        papers, checkpoints, checked_categories = fetcher.fetch_incremental(
+            state.checkpoints, for_recommendations=recommender is not None,
+        )
+        if not checked_categories:
+            raise RuntimeError("本次 arXiv RSS 无可用分类，保留原有进度")
 
-        if not papers:
-            logger.warning("未获取到任何论文，流程结束")
-            return
-
-        # 2. 个性化推荐（基于 Zotero 库）
-        logger.info("步骤 2/4: 个性化推荐...")
-        if recommender is not None:
+        # 2. 对照已发布日报去重，然后从新候选里选论文
+        new_papers = [paper for paper in papers if published_ids.isdisjoint(paper_keys(paper))]
+        logger.info("本次增量候选：%d 篇，跨期去重：%d 篇", len(papers), len(papers) - len(new_papers))
+        top_n = arxiv_config.get('max_results', 20)
+        if recommender is not None and new_papers:
             papers = recommender.rank_papers(
-                papers, top_n=arxiv_config.get('max_results', 20),
+                new_papers, top_n=top_n,
                 min_score=config.get('recommendation', {}).get('min_score', 0.14),
             )
             logger.info(f"Zotero 推荐入选 {len(papers)} 篇论文")
-            if not papers:
-                logger.info("本次没有候选达到 Zotero 相关度阈值，保留最近一期")
-                return
+        else:
+            papers = new_papers[:top_n]
 
-        # 3. 使用 LLM 总结论文
-        logger.info("步骤 3/4: 使用 LLM 总结论文...")
-        summarizer = PaperSummarizer(config.get('llm', {}))
-        summaries = summarizer.summarize_papers(papers)
-        logger.info(f"成功总结 {len(summaries)} 篇论文")
+        if papers and (archive_dir / f'papers_{issue_date.isoformat()}.json').is_file():
+            logger.info("今天已有一期日报，新批次留到下次更新")
+            return
 
-        # 4. 趋势分析
-        logger.info("步骤 4/4: 生成趋势分析报告...")
-        analyzer = TrendAnalyzer(config)
-        analysis = analyzer.analyze_trends(papers, summaries)
-        logger.info("趋势分析完成")
+        if papers:
+            summarizer = PaperSummarizer(config.get('llm', {}))
+            summaries = summarizer.summarize_papers(papers)
+            if not summaries:
+                raise RuntimeError("本批次摘要全部失败，保留原有进度")
+            logger.info("成功总结 %d 篇论文", len(summaries))
+            TrendAnalyzer(config).analyze_trends(papers, summaries, issue_date=issue_date)
+        else:
+            logger.info("本次没有新入选的论文，保留现有日报")
 
-        logger.info("=" * 60)
-        logger.info("Daily arXiv - 执行完成")
-        logger.info(f"论文数量: {len(papers)}")
-        logger.info(f"总结数量: {len(summaries)}")
-        logger.info("=" * 60)
+        complete_scan = checked_categories == set(fetcher.categories)
+        ScanState(checkpoints, scan_started_at if complete_scan else state.last_successful_scan_at).save(checkpoint_path)
+        logger.info("已保存 arXiv 批次进度（%d/%d 类成功检查）",
+                    len(checked_categories), len(set(fetcher.categories)))
+        if output := os.getenv('GITHUB_OUTPUT'):
+            with open(output, 'a', encoding='utf-8') as status:
+                status.write(f"state_saved=true\nissue_created={str(bool(papers)).lower()}\n")
 
     except Exception as e:
         logger.error(f"执行过程中出现错误: {e}", exc_info=True)
@@ -86,10 +98,14 @@ def main():
 
 def load_recommender(config, logger):
     """Return the Zotero recommender when a usable library is available."""
+    scope = os.getenv('ZOTERO_COLLECTION_KEYS', '').strip()
+    collection_keys = [key for key in re.split(r'[\s,]+', scope) if key]
     zotero_user_id = os.getenv('ZOTERO_USER_ID')
     zotero_api_key = os.getenv('ZOTERO_API_KEY')
 
     if not zotero_user_id or not zotero_api_key:
+        if collection_keys:
+            raise RuntimeError("已指定 Zotero 收藏夹，缺少 Zotero 连接凭据")
         logger.warning("未配置 Zotero API，跳过个性化推荐")
         return None
 
@@ -97,10 +113,14 @@ def load_recommender(config, logger):
         zotero = ZoteroClient(zotero_user_id, zotero_api_key)
         recommender = PersonalizedRecommender(zotero)
         limit = config.get('recommendation', {}).get('max_library_items', 300)
-        if recommender.load_user_profile(max_papers=limit):
+        if recommender.load_user_profile(max_papers=limit, collection_keys=collection_keys):
             return recommender
+        if collection_keys:
+            raise RuntimeError("指定的 Zotero 收藏夹没有可匹配的文献")
         logger.warning("加载 Zotero 文献失败，使用常规 arXiv 筛选")
     except Exception as error:
+        if collection_keys:
+            raise RuntimeError("无法建立指定 Zotero 收藏夹的文献索引，保留原有进度") from None
         logger.warning("加载 Zotero 文献失败 (%s)，使用常规 arXiv 筛选", type(error).__name__)
     return None
 

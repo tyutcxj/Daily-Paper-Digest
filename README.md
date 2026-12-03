@@ -100,6 +100,7 @@ python scheduler.py
 | `OPENAI_BASE_URL` | API Base URL（如使用 SiliconFlow） | 否 |
 | `ZOTERO_USER_ID` | Zotero 用户 ID | 否 |
 | `ZOTERO_API_KEY` | Zotero API Key | 否 |
+| `ZOTERO_COLLECTION_KEYS` | 逗号分隔的 Zotero 收藏夹标识，包含各自的子收藏夹 | 否 |
 
 ### 配置文件 (config/config.yaml)
 
@@ -173,12 +174,12 @@ daily-arxiv/
 
 ## 🎯 个性化推荐
 
-配置 Zotero 后，系统会：
+配置 Zotero 后，系统会用收藏文献的标题、摘要和手动标签为新论文打分。
+设置 `ZOTERO_COLLECTION_KEYS` 可把匹配范围限定在指定收藏夹及其子收藏夹。
+通过 GitHub Actions 运行时，把该值存入同名仓库 Secret。
 
-1. 读取你的 Zotero 论文库
-2. 提取你的研究兴趣关键词
-3. 使用 TF-IDF 计算新论文与你已有论文的相似度
-4. 按相关度排序推荐
+日更按分类记录最新成功处理的 RSS 公告批次，使用历期归档的 arXiv ID 去重。
+没有新入选论文时只保存扫描进度。RSS 更新中断后的缺失批次会记录在运行日志中。
 
 ## 🖼️ 方法图提取
 
