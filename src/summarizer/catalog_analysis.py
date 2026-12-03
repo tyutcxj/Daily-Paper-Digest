@@ -14,7 +14,6 @@ SYSTEM_PROMPT = """你在为科研读者写一份中文导读。用户消息中�
 资料是摘要、正文节选或官方页面节选，未知项目留空。局限仅写作者明确报告且影响解读的约束。禁止从标题推断方法、实验结果、局限或数值。用自己的话简洁转述。
 只返回一个 JSON 对象，键为 overview、question、methods、results、limitations。overview 和 question 使用单段字符串；其他键使用字符串数组，每个最多两条；未知字段用空字符串或空数组。全部内容合计约 350 个汉字，不使用 Markdown、HTML 或代码块。"""
 HTML_TAG = re.compile(r"</?[a-zA-Z][\w:-]*(?:\s[^<>]*)?\s*/?>")
-FENCED_JSON = re.compile(r"```(?:json)?\s*(\{.*\})\s*```", re.IGNORECASE | re.DOTALL)
 TEXT_FIELDS = ("overview", "question")
 LIST_FIELDS = ("methods", "results", "limitations")
 
@@ -49,7 +48,7 @@ class CatalogAnalyzer:
         ]
         try:
             answer = self.client.chat(
-                messages, temperature=0.1, max_tokens=min(self.client.max_tokens, 1600)
+                messages, temperature=0.1, max_tokens=2048
             )
         except Exception as error:
             logger.warning("导读模型调用失败（%s）", type(error).__name__)
@@ -75,10 +74,11 @@ def _parse_analysis(answer):
     if not isinstance(answer, str) or len(answer) > 12000:
         return None
     candidate = answer.strip()
-    if wrapped := FENCED_JSON.fullmatch(candidate):
-        candidate = wrapped[1]
+    start = candidate.find("{")
+    if start < 0:
+        return None
     try:
-        payload = json.loads(candidate)
+        payload, _ = json.JSONDecoder().raw_decode(candidate[start:])
     except (json.JSONDecodeError, RecursionError):
         return None
     if not isinstance(payload, dict):

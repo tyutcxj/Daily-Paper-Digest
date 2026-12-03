@@ -8,9 +8,15 @@ from unittest.mock import Mock, patch
 from generate_static import publish_readers, recommendations_html
 from src.catalog_entries import reader_id, reader_targets
 from src.crawler.research_readings import refresh_readings
+from src.summarizer.catalog_analysis import _parse_analysis
 
 
 class CatalogReaderTest(TestCase):
+    def test_model_formatting_can_be_parsed_without_publishing_it(self):
+        response = '导读如下\n```json\n{"overview":"文章速览","methods":["明确的实验设计"]}\n```'
+        self.assertEqual(_parse_analysis(response)["methods"], ["明确的实验设计"])
+        self.assertIsNone(_parse_analysis('{"overview":"未完成","methods":'))
+
     def setUp(self):
         temp = TemporaryDirectory()
         self.addCleanup(temp.cleanup)
