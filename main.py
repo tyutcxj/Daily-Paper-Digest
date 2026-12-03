@@ -37,11 +37,13 @@ def main():
     logger.info("=" * 60)
 
     try:
-        # 1. 获取论文
+        # 1. 建立推荐索引后再决定抓取范围
+        recommender = load_recommender(config, logger)
         logger.info("步骤 1/4: 获取 arXiv 论文...")
-        fetcher = ArxivFetcher(config.get('arxiv', {}))
-        papers = fetcher.fetch_papers()
-        logger.info(f"成功获取 {len(papers)} 篇论文")
+        arxiv_config = config.get('arxiv', {})
+        fetcher = ArxivFetcher(arxiv_config)
+        papers = fetcher.fetch_papers(for_recommendations=recommender is not None)
+        logger.info(f"成功获取 {len(papers)} 篇候选论文")
 
         if not papers:
             logger.warning("未获取到任何论文，流程结束")
@@ -49,7 +51,15 @@ def main():
 
         # 2. 个性化推荐（基于 Zotero 库）
         logger.info("步骤 2/4: 个性化推荐...")
-        papers = personalize_papers(config, papers, logger)
+        if recommender is not None:
+            papers = recommender.rank_papers(
+                papers, top_n=arxiv_config.get('max_results', 20),
+                min_score=config.get('recommendation', {}).get('min_score', 0.14),
+            )
+            logger.info(f"Zotero 推荐入选 {len(papers)} 篇论文")
+            if not papers:
+                logger.info("本次没有候选达到 Zotero 相关度阈值，保留最近一期")
+                return
 
         # 3. 使用 LLM 总结论文
         logger.info("步骤 3/4: 使用 LLM 总结论文...")
@@ -74,42 +84,25 @@ def main():
         raise
 
 
-def personalize_papers(config, papers, logger):
-    """基于 Zotero 库进行个性化推荐"""
-    import os
-
+def load_recommender(config, logger):
+    """Return the Zotero recommender when a usable library is available."""
     zotero_user_id = os.getenv('ZOTERO_USER_ID')
     zotero_api_key = os.getenv('ZOTERO_API_KEY')
 
     if not zotero_user_id or not zotero_api_key:
         logger.warning("未配置 Zotero API，跳过个性化推荐")
-        return papers
+        return None
 
     try:
-        # 初始化 Zotero 客户端
         zotero = ZoteroClient(zotero_user_id, zotero_api_key)
-
-        # 初始化推荐器
         recommender = PersonalizedRecommender(zotero)
-
-        # 加载用户资料
-        if not recommender.load_user_profile():
-            logger.warning("加载用户资料失败，跳过个性化推荐")
-            return papers
-
-        # 个性化排序
-        logger.info(f"正在根据你的 Zotero 库推荐 {len(papers)} 篇论文...")
-        ranked_papers = recommender.rank_papers(papers, top_n=20)
-
-        # 获取推荐摘要
-        summary = recommender.get_recommendation_summary(ranked_papers)
-        logger.info(f"推荐结果: 平均相关度 {summary.get('avg_relevance_score', 0):.3f}")
-
-        return ranked_papers
-
-    except Exception as e:
-        logger.error(f"个性化推荐失败: {e}")
-        return papers
+        limit = config.get('recommendation', {}).get('max_library_items', 300)
+        if recommender.load_user_profile(max_papers=limit):
+            return recommender
+        logger.warning("加载 Zotero 文献失败，使用常规 arXiv 筛选")
+    except Exception as error:
+        logger.warning("加载 Zotero 文献失败 (%s)，使用常规 arXiv 筛选", type(error).__name__)
+    return None
 
 
 if __name__ == "__main__":

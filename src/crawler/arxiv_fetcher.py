@@ -3,13 +3,54 @@ arXiv 论文爬取模块 - 使用 RSS feed 避免 API 限流
 """
 
 import logging
+import re
 import time
+import xml.etree.ElementTree as ET
+from datetime import datetime
+from typing import Any, Dict, List
+from urllib.parse import unquote, urlsplit
+
 import feedparser
 import requests
-from datetime import datetime, timedelta
-from typing import List, Dict, Any
 
 logger = logging.getLogger(__name__)
+
+ARXIV_ID = re.compile(r"(\d{4}\.\d{4,5}|[a-z-]+(?:\.[a-z]{2})?/\d{7})(?:v\d+)?", re.I)
+RSS_HEADER = re.compile(r"\AarXiv:\S+\s+Announce Type:[^\r\n]*\s+Abstract:\s*", re.I)
+REQUEST_INTERVAL = 3
+MAX_EXPORT_RESULTS = 160
+
+
+def arxiv_key(url: str) -> str:
+    """Return the versionless identifier from an arXiv link, ID or DOI."""
+    if not isinstance(url, str):
+        return ""
+    reference = url.strip()
+    if reference.lower().startswith("arxiv:"):
+        reference = reference[6:].lstrip()
+    try:
+        parts = urlsplit(reference)
+    except ValueError:
+        return ""
+
+    path = unquote(parts.path).strip("/")
+    host = parts.hostname or ""
+    document_paths = {"abs", "pdf", "html", "e-print"}
+    doi_prefix = "10.48550/arxiv."
+    if host == "arxiv.org" or host.endswith(".arxiv.org"):
+        kind, _, path = path.partition("/")
+        if kind not in document_paths:
+            return ""
+    elif host and (host not in {"doi.org", "dx.doi.org"} or not path.lower().startswith(doi_prefix)):
+        return ""
+    elif not host and path.partition("/")[0] in document_paths:
+        path = path.partition("/")[2]
+
+    if path.lower().startswith(doi_prefix):
+        path = path[len(doi_prefix):]
+
+    match = ARXIV_ID.fullmatch(re.sub(r"\.pdf$", "", path, flags=re.I))
+    return match.group(1).lower() if match else ""
 
 
 class ArxivFetcher:
@@ -19,116 +60,106 @@ class ArxivFetcher:
         self.categories = config.get('categories', ['cs.AI'])
         self.keywords = config.get('keywords', [])
         self.max_results = config.get('max_results', 20)
+        self.recommendation_candidates_per_category = config.get('recommendation_candidates_per_category', 160)
         self.sort_by = config.get('sort_by', 'submittedDate')
         self.sort_order = config.get('sort_order', 'descending')
 
-    def fetch_papers(self) -> List[Dict[str, Any]]:
-        """获取 arXiv 论文 - 使用 RSS feed"""
-        logger.info(f"开始获取 arXiv 论文...")
-        logger.info(f"研究领域: {self.categories}")
-        logger.info(f"关键词: {self.keywords}")
-        logger.info(f"最大结果数: {self.max_results}")
+    def fetch_papers(self, *, for_recommendations: bool = False) -> List[Dict[str, Any]]:
+        """从 RSS 获取普通日报或供个性化排序的候选论文。"""
+        limit = self.recommendation_candidates_per_category if for_recommendations else self.max_results
+        if limit <= 0:
+            return []
+        filter_keywords = not for_recommendations
+        papers = self._fetch_from_rss(limit, filter_keywords=filter_keywords)
+        if not papers:
+            logger.info("RSS feed 没有返回符合条件的论文，尝试 arXiv export API")
+            if self.categories:
+                time.sleep(REQUEST_INTERVAL)
+            papers = self._fetch_from_export(limit, filter_keywords=filter_keywords)
 
+        unique_papers = self._deduplicate(papers)
+        if not for_recommendations:
+            unique_papers = unique_papers[:self.max_results]
+        logger.info("成功获取 %d 篇 arXiv 论文", len(unique_papers))
+        return unique_papers
+
+    def _fetch_from_rss(self, limit: int, *, filter_keywords: bool) -> List[Dict[str, Any]]:
         papers = []
-
-        try:
-            # 为每个类别获取 RSS feed
-            for category in self.categories:
-                rss_url = f"https://rss.arxiv.org/rss/{category}"
-                logger.info(f"获取 RSS feed: {rss_url}")
-
-                feed = feedparser.parse(rss_url)
-
-                if feed.bozo:
-                    logger.warning(f"RSS feed 解析警告: {feed.bozo_exception}")
-
-                for entry in feed.entries[:self.max_results]:
-                    paper = self._parse_rss_entry(entry, category)
-                    if paper:
-                        # 如果有关键词，检查是否匹配
-                        if self.keywords:
-                            title_lower = paper.get('title', '').lower()
-                            abstract_lower = paper.get('abstract', '').lower()
-                            if any(kw.lower() in title_lower or kw.lower() in abstract_lower
-                                   for kw in self.keywords):
-                                papers.append(paper)
-                        else:
-                            papers.append(paper)
-
-                # 添加延迟避免限流
-                time.sleep(2)
-
-            # 去重（基于 ID）
-            seen_ids = set()
-            unique_papers = []
-            for paper in papers:
-                if paper['id'] not in seen_ids:
-                    seen_ids.add(paper['id'])
-                    unique_papers.append(paper)
-
-            papers = unique_papers[:self.max_results]
-
-            # 如果 RSS 没有返回论文（可能是周末），使用备用方案
-            if not papers:
-                logger.info("RSS feed 没有返回论文（可能是周末），使用备用方案...")
-                papers = self._fetch_from_export()
-
-            logger.info(f"成功获取 {len(papers)} 篇论文")
-
-        except Exception as e:
-            logger.error(f"获取论文时出现错误: {e}")
-            raise
-
-        return papers
-
-    def _fetch_from_export(self) -> List[Dict[str, Any]]:
-        """从 arXiv export API 获取论文（带重试和延迟）"""
-        papers = []
-
-        for category in self.categories:
+        for index, category in enumerate(self.categories):
+            if index:
+                time.sleep(REQUEST_INTERVAL)
             try:
-                # 使用 export API
-                url = f"https://export.arxiv.org/api/query?search_query=cat:{category}&sortBy=submittedDate&sortOrder=descending&start=0&max_results={self.max_results}"
-                logger.info(f"从 export API 获取: {url}")
-
-                response = requests.get(url, timeout=30)
-
-                if response.status_code == 200:
-                    import xml.etree.ElementTree as ET
-                    root = ET.fromstring(response.text)
-
-                    ns = {'atom': 'http://www.w3.org/2005/Atom',
-                          'arxiv': 'http://arxiv.org/schemas/atom'}
-
-                    for entry in root.findall('atom:entry', ns):
-                        paper = self._parse_atom_entry(entry, ns, category)
-                        if paper:
-                            # 关键词过滤
-                            if self.keywords:
-                                title_lower = paper.get('title', '').lower()
-                                abstract_lower = paper.get('abstract', '').lower()
-                                if any(kw.lower() in title_lower or kw.lower() in abstract_lower
-                                       for kw in self.keywords):
-                                    papers.append(paper)
-                            else:
-                                papers.append(paper)
-
-                # 长延迟避免限流
-                time.sleep(10)
-
-            except Exception as e:
-                logger.warning(f"从 export API 获取 {category} 失败: {e}")
+                response = requests.get(f"https://rss.arxiv.org/rss/{category}", timeout=20)
+                response.raise_for_status()
+            except requests.RequestException as error:
+                logger.warning("获取 %s 的 RSS feed 失败: %s", category, error)
                 continue
 
-        return papers[:self.max_results]
+            feed = feedparser.parse(response.content)
+            if feed.bozo:
+                logger.warning("RSS feed 解析警告 (%s): %s", category, feed.bozo_exception)
+            for entry in feed.entries[:limit]:
+                paper = self._parse_rss_entry(entry, category)
+                if paper and (not filter_keywords or self._matches_keywords(paper)):
+                    papers.append(paper)
+        return papers
+
+    def _fetch_from_export(self, limit: int, *, filter_keywords: bool) -> List[Dict[str, Any]]:
+        """在 RSS 无结果时通过 arXiv export API 获取候选。"""
+        limit = min(limit, MAX_EXPORT_RESULTS)
+        papers = []
+        ns = {'atom': 'http://www.w3.org/2005/Atom', 'arxiv': 'http://arxiv.org/schemas/atom'}
+        for index, category in enumerate(self.categories):
+            if index:
+                time.sleep(REQUEST_INTERVAL)
+            try:
+                response = requests.get(
+                    "https://export.arxiv.org/api/query",
+                    params={
+                        "search_query": f"cat:{category}",
+                        "sortBy": "submittedDate",
+                        "sortOrder": "descending",
+                        "start": 0,
+                        "max_results": limit,
+                    },
+                    timeout=30,
+                )
+                response.raise_for_status()
+                root = ET.fromstring(response.content)
+            except (requests.RequestException, ET.ParseError) as error:
+                logger.warning("从 export API 获取 %s 失败: %s", category, error)
+                continue
+
+            for entry in root.findall('atom:entry', ns)[:limit]:
+                paper = self._parse_atom_entry(entry, ns, category)
+                if paper and (not filter_keywords or self._matches_keywords(paper)):
+                    papers.append(paper)
+        return papers
+
+    def _matches_keywords(self, paper: Dict[str, Any]) -> bool:
+        text = f"{paper['title']} {paper['abstract']}".lower()
+        return not self.keywords or any(keyword.lower() in text for keyword in self.keywords)
+
+    @staticmethod
+    def _deduplicate(papers: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+        unique_papers = {}
+        for paper in papers:
+            key = arxiv_key(paper['id']) or paper['id']
+            if key not in unique_papers:
+                unique_papers[key] = paper
+                continue
+            categories = unique_papers[key]['categories'] + paper['categories']
+            unique_papers[key]['categories'] = list(dict.fromkeys(categories))
+        return list(unique_papers.values())
 
     def _parse_atom_entry(self, entry, ns: dict, category: str) -> Dict[str, Any]:
         """解析 Atom 条目"""
         try:
-            # 提取基本信息
-            title = entry.find('atom:title', ns).text.strip().replace('\n', ' ')
-            abstract = entry.find('atom:summary', ns).text.strip().replace('\n', ' ')
-            link = entry.find('atom:id', ns).text
+            title = " ".join(entry.findtext('atom:title', '', ns).split())
+            abstract = " ".join(entry.findtext('atom:summary', '', ns).split())
+            link = entry.findtext('atom:id', '', ns).strip()
+            if not title or not link:
+                return None
 
             # 提取作者
             authors = []
@@ -145,23 +176,29 @@ class ArxivFetcher:
                     break
 
             if not pdf_url:
-                arxiv_id = link.split('/')[-1]
+                arxiv_id = urlsplit(link).path.partition('/abs/')[2] or arxiv_key(link)
                 pdf_url = f"https://arxiv.org/pdf/{arxiv_id}"
 
             # 提取日期
             published = entry.find('atom:published', ns).text if entry.find('atom:published', ns) is not None else ''
             updated = entry.find('atom:updated', ns).text if entry.find('atom:updated', ns) is not None else published
+            primary_element = entry.find('arxiv:primary_category', ns)
+            primary = primary_element.get('term') if primary_element is not None else None
+            categories = dict.fromkeys([primary or category, category])
+            for element in entry.findall('atom:category', ns):
+                if term := element.get('term'):
+                    categories[term] = None
 
             paper = {
                 'id': link,
                 'title': title,
                 'authors': authors,
                 'abstract': abstract,
-                'categories': [category],
+                'categories': list(categories),
                 'published': published,
                 'updated': updated,
                 'pdf_url': pdf_url,
-                'primary_category': category,
+                'primary_category': primary or category,
                 'comment': '',
                 'journal_ref': None,
                 'doi': None,
@@ -183,6 +220,8 @@ class ArxivFetcher:
             title = entry.get('title', '').replace('\n', ' ').strip()
             if title.startswith('arXiv:'):
                 title = title.split(':', 1)[1].strip()
+            if not paper_id or not title:
+                return None
 
             # 提取作者
             authors = []
@@ -193,9 +232,12 @@ class ArxivFetcher:
 
             # 提取摘要
             abstract = entry.get('summary', '').strip()
-            # 清理 HTML 标签
-            import re
-            abstract = re.sub(r'<[^>]+>', '', abstract)
+            # 清理 HTML 标签和 RSS 通知前缀
+            abstract = RSS_HEADER.sub('', re.sub(r'<[^>]+>', '', abstract))
+            categories = dict.fromkeys([category])
+            for tag in entry.get('tags', []):
+                if term := tag.get('term'):
+                    categories[term] = None
 
             # 提取 PDF 链接
             pdf_url = ''
@@ -207,7 +249,7 @@ class ArxivFetcher:
 
             if not pdf_url:
                 # 构造 PDF URL
-                arxiv_id = paper_id.split('/')[-1]
+                arxiv_id = urlsplit(paper_id).path.partition('/abs/')[2] or arxiv_key(paper_id)
                 pdf_url = f"https://arxiv.org/pdf/{arxiv_id}"
 
             paper = {
@@ -215,7 +257,7 @@ class ArxivFetcher:
                 'title': title,
                 'authors': authors,
                 'abstract': abstract,
-                'categories': [category],
+                'categories': list(categories),
                 'published': entry.get('published', datetime.now().strftime('%Y-%m-%d %H:%M:%S')),
                 'updated': entry.get('updated', entry.get('published', '')),
                 'pdf_url': pdf_url,

@@ -3,9 +3,11 @@ Zotero API 客户端 - 用于获取用户论文库
 """
 
 import logging
-import requests
-from typing import List, Dict, Any, Optional
 from collections import Counter
+from typing import Any, Dict, List
+from urllib.parse import quote
+
+import requests
 
 logger = logging.getLogger(__name__)
 
@@ -14,111 +16,101 @@ class ZoteroClient:
     """Zotero API 客户端"""
 
     BASE_URL = "https://api.zotero.org"
+    ITEM_TYPES = (
+        "journalArticle", "conferencePaper", "preprint", "thesis", "report", "book", "bookSection"
+    )
+    TIMEOUT = 20
 
     def __init__(self, user_id: str, api_key: str):
         self.user_id = user_id
         self.api_key = api_key
+        self.library_url = f"{self.BASE_URL}/users/{quote(str(user_id), safe='')}"
         self.headers = {
             "Zotero-API-Key": api_key,
-            "Content-Type": "application/json"
+            "Zotero-API-Version": "3",
+            "Accept": "application/json",
         }
 
     def get_recent_items(self, limit: int = 100) -> List[Dict[str, Any]]:
-        """获取最近添加的论文"""
-        url = f"{self.BASE_URL}/users/{self.user_id}/items"
-        params = {
-            "limit": limit,
-            "sort": "dateAdded",
-            "direction": "desc",
-            "itemType": "-attachment || note"
-        }
-
-        try:
-            response = requests.get(url, headers=self.headers, params=params)
-            response.raise_for_status()
-            items = response.json()
-
-            papers = []
-            for item in items:
-                data = item.get("data", {})
-                paper = {
-                    "id": data.get("key"),
-                    "title": data.get("title", ""),
-                    "authors": self._extract_authors(data.get("creators", [])),
-                    "abstract": data.get("abstractNote", ""),
-                    "year": data.get("date", "")[:4],
-                    "doi": data.get("DOI", ""),
-                    "url": data.get("url", ""),
-                    "tags": [t.get("tag") for t in data.get("tags", [])],
-                    "publication": data.get("publicationTitle", "") or data.get("proceedingsTitle", ""),
-                    "type": data.get("itemType"),
-                    "date_added": data.get("dateAdded", "")
-                }
-                papers.append(paper)
-
-            logger.info(f"从 Zotero 获取了 {len(papers)} 篇论文")
-            return papers
-
-        except Exception as e:
-            logger.error(f"获取 Zotero 论文失败: {e}")
-            return []
+        """获取最近添加的论文。"""
+        return self.get_all_items(limit)
 
     def get_all_items(self, limit: int = 500) -> List[Dict[str, Any]]:
-        """获取所有论文（分页）"""
-        all_papers = []
-        start = 0
-        batch_size = 100
+        """按添加时间分页获取库中的学术文献。"""
+        return self._get_papers(f"{self.library_url}/items/top", limit)
 
-        while start < limit:
-            url = f"{self.BASE_URL}/users/{self.user_id}/items"
+    def get_collection_items(self, collection_key: str, limit: int = 100) -> List[Dict[str, Any]]:
+        """获取特定收藏夹中的论文。"""
+        collection = quote(collection_key, safe="")
+        return self._get_papers(f"{self.library_url}/collections/{collection}/items/top", limit)
+
+    def _get_papers(self, url: str, limit: int) -> List[Dict[str, Any]]:
+        papers = []
+        seen_keys = set()
+        start = 0
+
+        while len(papers) < limit:
+            batch_size = min(100, limit - len(papers))
             params = {
                 "limit": batch_size,
                 "start": start,
                 "sort": "dateAdded",
                 "direction": "desc",
-                "itemType": "-attachment || note"
+                "itemType": " || ".join(self.ITEM_TYPES),
             }
-
             try:
-                response = requests.get(url, headers=self.headers, params=params)
+                response = requests.get(url, headers=self.headers, params=params, timeout=self.TIMEOUT)
                 response.raise_for_status()
                 items = response.json()
-
-                if not items:
-                    break
-
-                for item in items:
-                    data = item.get("data", {})
-                    paper = {
-                        "id": data.get("key"),
-                        "title": data.get("title", ""),
-                        "authors": self._extract_authors(data.get("creators", [])),
-                        "abstract": data.get("abstractNote", ""),
-                        "year": data.get("date", "")[:4],
-                        "doi": data.get("DOI", ""),
-                        "url": data.get("url", ""),
-                        "tags": [t.get("tag") for t in data.get("tags", [])],
-                        "publication": data.get("publicationTitle", "") or data.get("proceedingsTitle", ""),
-                        "type": data.get("itemType"),
-                        "date_added": data.get("dateAdded", "")
-                    }
-                    all_papers.append(paper)
-
-                start += batch_size
-
-            except Exception as e:
-                logger.error(f"获取 Zotero 论文失败: {e}")
+                if not isinstance(items, list):
+                    raise ValueError("Unexpected Zotero items response")
+            except (requests.exceptions.RequestException, ValueError) as error:
+                logger.warning("获取 Zotero 论文失败（%s）", type(error).__name__)
                 break
 
-        logger.info(f"从 Zotero 获取了 {len(all_papers)} 篇论文")
-        return all_papers
+            for item in items:
+                if not isinstance(item, dict) or not isinstance(item.get("data"), dict):
+                    continue
+                data = item["data"]
+                item_type = data.get("itemType")
+                title = (data.get("title") or "").strip()
+                key = data.get("key") or item.get("key")
+                if not title or item_type not in self.ITEM_TYPES or (key and key in seen_keys):
+                    continue
+
+                tags = [tag for tag in (data.get("tags") or []) if tag.get("tag")]
+                papers.append({
+                    "id": key,
+                    "title": title,
+                    "authors": self._extract_authors(data.get("creators") or []),
+                    "abstract": data.get("abstractNote") or "",
+                    "year": (data.get("date") or "")[:4],
+                    "doi": data.get("DOI") or "",
+                    "url": data.get("url") or "",
+                    "tags": [tag["tag"] for tag in tags],
+                    "manual_tags": [tag["tag"] for tag in tags if tag.get("type", 0) == 0],
+                    "publication": data.get("publicationTitle") or data.get("proceedingsTitle") or "",
+                    "type": item_type,
+                    "date_added": data.get("dateAdded") or "",
+                })
+                if key:
+                    seen_keys.add(key)
+                if len(papers) == limit:
+                    break
+
+            if len(items) < batch_size:
+                break
+            start += len(items)
+
+        logger.info("从 Zotero 获取了 %d 篇论文", len(papers))
+        return papers
 
     def get_collections(self) -> List[Dict[str, Any]]:
-        """获取所有收藏夹"""
-        url = f"{self.BASE_URL}/users/{self.user_id}/collections"
+        """获取收藏夹。"""
+        url = f"{self.library_url}/collections"
 
         try:
-            response = requests.get(url, headers=self.headers)
+            response = requests.get(url, headers=self.headers, timeout=self.TIMEOUT)
             response.raise_for_status()
             collections = response.json()
 
@@ -131,46 +123,8 @@ class ZoteroClient:
                 for c in collections
             ]
 
-        except Exception as e:
-            logger.error(f"获取 Zotero 收藏夹失败: {e}")
-            return []
-
-    def get_collection_items(self, collection_key: str, limit: int = 100) -> List[Dict[str, Any]]:
-        """获取特定收藏夹中的论文"""
-        url = f"{self.BASE_URL}/users/{self.user_id}/collections/{collection_key}/items"
-        params = {
-            "limit": limit,
-            "itemType": "-attachment || note"
-        }
-
-        try:
-            response = requests.get(url, headers=self.headers, params=params)
-            response.raise_for_status()
-            items = response.json()
-
-            papers = []
-            for item in items:
-                data = item.get("data", {})
-                paper = {
-                    "id": data.get("key"),
-                    "title": data.get("title", ""),
-                    "authors": self._extract_authors(data.get("creators", [])),
-                    "abstract": data.get("abstractNote", ""),
-                    "year": data.get("date", "")[:4],
-                    "doi": data.get("DOI", ""),
-                    "url": data.get("url", ""),
-                    "tags": [t.get("tag") for t in data.get("tags", [])],
-                    "publication": data.get("publicationTitle", "") or data.get("proceedingsTitle", ""),
-                    "type": data.get("itemType"),
-                    "date_added": data.get("dateAdded", "")
-                }
-                papers.append(paper)
-
-            logger.info(f"从收藏夹获取了 {len(papers)} 篇论文")
-            return papers
-
-        except Exception as e:
-            logger.error(f"获取收藏夹论文失败: {e}")
+        except (requests.exceptions.RequestException, ValueError) as error:
+            logger.warning("获取 Zotero 收藏夹失败（%s）", type(error).__name__)
             return []
 
     def _extract_authors(self, creators: List[Dict]) -> List[str]:

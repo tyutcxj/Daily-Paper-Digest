@@ -257,7 +257,11 @@ def generate_html(papers, summaries, analysis, today=None, all_dates=None, is_da
         dialogs.append(dialog)
     paper_cards = "".join(cards) or '<p class="empty-note">本期暂无论文</p>'
     insights, category_count = insights_html(papers, analysis or {}, site_prefix)
-    ranking_label = '<span>按相关度降序</span>' if any(relevance(paper) is not None for paper in papers) else ""
+    ranking_label = ""
+    if any(paper.get("relevance_source") == "zotero" for paper in papers):
+        ranking_label = "<span>按 Zotero 相关度</span>"
+    elif any(relevance(paper) is not None for paper in papers):
+        ranking_label = "<span>按相关度降序</span>"
     directions = f'<span><strong>{category_count}</strong> 个研究方向</span>' if category_count else ""
     weekday = "一二三四五六日"[day.weekday()]
     main = f'''

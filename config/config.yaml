@@ -14,8 +14,9 @@ arxiv:
     - "cs.LG"  # Machine Learning (机器学习)
     - "cs.CV"  # Computer Vision (计算机视觉)
     - "cs.CL"  # Computation and Language (自然语言处理)
+    - "cs.IR"  # Information Retrieval (信息检索)
 
-  # 关键词过滤（可选，为空则不过滤）/ Keyword filter (optional, empty means no filtering)
+  # 未启用 Zotero 时的关键词过滤 / Keyword filter when Zotero is unavailable
   keywords:
     - "large language model"
     - "LLM"
@@ -23,14 +24,21 @@ arxiv:
     - "VLM"
     - "multimodal"
 
-  # 每天获取的最大论文数量 / Maximum papers fetched per day
+  # 每期最多入选的论文数量 / Maximum picks per issue
   max_results: 20
+
+  # 每个分类送入 Zotero 匹配的最大候选数 / Candidates per category for Zotero ranking
+  recommendation_candidates_per_category: 600
 
   # 排序方式 / Sort by: submittedDate (提交日期) 或 relevance (相关性)
   sort_by: "submittedDate"
 
   # 排序顺序 / Sort order: descending 或 ascending
   sort_order: "descending"
+
+recommendation:
+  max_library_items: 300
+  min_score: 0.14
 
 # LLM 配置 / LLM settings
 llm:
