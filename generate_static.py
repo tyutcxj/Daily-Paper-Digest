@@ -6,6 +6,7 @@
 
 import json
 import os
+import shutil
 from pathlib import Path
 from datetime import datetime, timedelta
 
@@ -20,6 +21,21 @@ def load_json(filepath):
         return None
 
 
+def publish_wordcloud(source, date_key, output_dir):
+    """复制新词云，或复用该日期已经发布的图片。"""
+    if source:
+        source_path = Path(source.replace('\\', '/'))
+        published_path = output_dir / source_path.name
+        if source_path.is_file() and source_path.resolve() != published_path.resolve():
+            shutil.copyfile(source_path, published_path)
+        if published_path.is_file():
+            return published_path.name
+
+    published_images = output_dir.glob(f'wordcloud_{date_key}_*.png')
+    latest_image = max((path for path in published_images if path.is_file()), default=None)
+    return latest_image.name if latest_image else None
+
+
 def generate_html(papers, summaries, analysis, today=None, all_dates=None, is_daily_page=False):
     """生成 HTML 页面"""
 
@@ -28,7 +44,8 @@ def generate_html(papers, summaries, analysis, today=None, all_dates=None, is_da
 
     # 根据页面位置确定路径前缀
     daily_prefix = "" if is_daily_page else "daily/"
-    index_href = "../index.html" if is_daily_page else "index.html"
+    site_prefix = "../" if is_daily_page else ""
+    index_href = f"{site_prefix}index.html"
 
     # 构建日期选择器 HTML
     date_selector_html = ""
@@ -185,7 +202,7 @@ def generate_html(papers, summaries, analysis, today=None, all_dates=None, is_da
     wordcloud_html = ""
     if analysis and analysis.get('wordcloud_path'):
         wordcloud_filename = analysis['wordcloud_path'].split('\\')[-1].split('/')[-1]
-        wordcloud_html = f'<img src="data/analysis/{wordcloud_filename}" class="img-fluid" alt="词云">'
+        wordcloud_html = f'<img src="{site_prefix}data/analysis/{wordcloud_filename}" class="img-fluid" alt="词云">'
 
     html = f'''<!DOCTYPE html>
 <html lang="zh-CN">
@@ -389,17 +406,27 @@ def main():
         print("未找到论文数据")
         return
 
+    latest_date = all_dates[0]['date']
+    latest_analysis = None
+
     # 生成每日页面
     for date_info in all_dates:
         date_str = date_info['date']
+        date_key = date_str.replace('-', '')
         papers = load_json(data_dir / f'papers_{date_str}.json')
         summaries = load_json(summaries_dir / f'summaries_{date_str}.json') or []
 
-        analysis = None
-        for analysis_file in analysis_dir.glob(f'analysis_{date_str.replace("-", "")}*.json'):
-            analysis = load_json(analysis_file)
+        analysis = {}
+        for analysis_file in sorted(analysis_dir.glob(f'analysis_{date_key}*.json'), reverse=True):
+            analysis = load_json(analysis_file) or {}
             if analysis:
                 break
+
+        analysis['wordcloud_path'] = publish_wordcloud(
+            analysis.get('wordcloud_path'), date_key, docs_analysis_dir
+        )
+        if date_str == latest_date:
+            latest_analysis = analysis
 
         print(f"日期: {date_str}, 论文: {len(papers)} 篇, 总结: {len(summaries)} 篇")
 
@@ -409,26 +436,12 @@ def main():
         with open(daily_file, 'w', encoding='utf-8') as f:
             f.write(html)
 
-        # 复制该日期的词云图片
-        if analysis and analysis.get('wordcloud_path'):
-            wordcloud_path = Path(analysis['wordcloud_path'])
-            if wordcloud_path.exists():
-                import shutil
-                shutil.copy(wordcloud_path, docs_analysis_dir / wordcloud_path.name)
-
     # 生成主页（显示最新一天）
-    latest_date = all_dates[0]
-    latest_papers = load_json(data_dir / f'papers_{latest_date["date"]}.json')
-    latest_summaries = load_json(summaries_dir / f'summaries_{latest_date["date"]}.json') or []
-
-    latest_analysis = None
-    for analysis_file in sorted(analysis_dir.glob('analysis_*.json'), reverse=True):
-        latest_analysis = load_json(analysis_file)
-        if latest_analysis:
-            break
+    latest_papers = load_json(data_dir / f'papers_{latest_date}.json')
+    latest_summaries = load_json(summaries_dir / f'summaries_{latest_date}.json') or []
 
     # 生成主页
-    index_html = generate_html(latest_papers, latest_summaries, latest_analysis, today=latest_date['date'], all_dates=all_dates)
+    index_html = generate_html(latest_papers, latest_summaries, latest_analysis, today=latest_date, all_dates=all_dates)
 
     with open(docs_dir / 'index.html', 'w', encoding='utf-8') as f:
         f.write(index_html)
