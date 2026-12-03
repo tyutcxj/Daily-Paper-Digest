@@ -10,6 +10,7 @@ import sys
 import logging
 from pathlib import Path
 from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
 
 # 添加项目根目录到 Python 路径
 project_root = Path(__file__).parent
@@ -46,6 +47,9 @@ def main():
 
         # 1. 建立推荐索引并读取上次处理的批次
         recommender = load_recommender(config, logger)
+        catalog_config = config.get('research_catalogs', {})
+        if catalog_config.get('enabled') and recommender is not None:
+            update_catalogs(recommender, catalog_config, logger)
         arxiv_config = config.get('arxiv', {})
         fetcher = ArxivFetcher(arxiv_config)
         published_ids, seed_batch = read_history(archive_dir)
@@ -87,13 +91,34 @@ def main():
         ScanState(checkpoints, scan_started_at if complete_scan else state.last_successful_scan_at).save(checkpoint_path)
         logger.info("已保存 arXiv 批次进度（%d/%d 类成功检查）",
                     len(checked_categories), len(set(fetcher.categories)))
-        if output := os.getenv('GITHUB_OUTPUT'):
-            with open(output, 'a', encoding='utf-8') as status:
-                status.write(f"state_saved=true\nissue_created={str(bool(papers)).lower()}\n")
+        set_workflow_outputs(state_saved=True, issue_created=bool(papers))
 
     except Exception as e:
         logger.error(f"执行过程中出现错误: {e}", exc_info=True)
         raise
+
+
+def update_catalogs(recommender, config, logger):
+    try:
+        from src.crawler.research_catalogs import refresh_catalogs
+
+        changed = refresh_catalogs(
+            recommender, datetime.now(ZoneInfo("Asia/Shanghai")).date(),
+            min_score=config.get("min_score", 0.14),
+            max_results=config.get("max_results_per_source", 12),
+        )
+    except Exception as error:
+        logger.warning("研究推荐更新失败（%s），保留已有页面", type(error).__name__)
+        return
+    if changed:
+        set_workflow_outputs(catalog_changed=True)
+
+
+def set_workflow_outputs(**values):
+    if output := os.getenv("GITHUB_OUTPUT"):
+        with open(output, "a", encoding="utf-8") as status:
+            for name, value in values.items():
+                status.write(f"{name}={str(value).lower()}\n")
 
 
 def load_recommender(config, logger):

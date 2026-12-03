@@ -88,3 +88,18 @@ class IncrementalDigestTest(TestCase):
         )
         self.assertEqual(ScanState.load(self.state_path, []).checkpoints, {"cs.AI": self.new_batch})
         self.assertEqual(self.output.read_text(), "state_saved=true\nissue_created=true\n")
+
+    def test_catalog_changes_are_available_when_arxiv_fails(self):
+        config = {"research_catalogs": {"enabled": True}}
+        with patch("main.load_config", return_value=config), patch("main.setup_logging"), patch(
+            "main.load_recommender", return_value=object()
+        ), patch("main.ArxivFetcher") as fetcher, patch(
+            "src.crawler.research_catalogs.refresh_catalogs", return_value=True
+        ) as refresh:
+            fetcher.return_value.categories = ["cs.AI"]
+            fetcher.return_value.fetch_incremental.return_value = [], {}, set()
+            with self.assertRaisesRegex(RuntimeError, "无可用分类"):
+                main.main()
+        refresh.assert_called_once()
+        self.assertEqual(self.output.read_text(), "catalog_changed=true\n")
+        self.assertFalse(self.state_path.exists())

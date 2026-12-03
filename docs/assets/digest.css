@@ -526,6 +526,67 @@ button, select, input { font: inherit; }
 
 .catalog-links a:hover { text-decoration: underline; }
 
+.recommendations {
+  padding: 15px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: linear-gradient(135deg, var(--blue-wash), var(--white) 68%);
+}
+
+.recommendations .section-heading { margin-bottom: 3px; }
+
+.recommendation-status, .recommendation-empty {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.recommendation-empty { margin-top: 13px; }
+
+.recommendation-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.recommendation-card {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 5px;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--white);
+  overflow-wrap: anywhere;
+}
+
+.recommendation-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 6px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.recommendation-meta > span + span::before { content: '·'; margin-right: 6px; }
+
+.recommendation-card h3 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 740;
+  line-height: 1.4;
+}
+
+.recommendation-card a { text-decoration: none; }
+.recommendation-card a:hover { color: var(--blue); text-decoration: underline; }
+.recommendation-card h3 i { color: var(--blue); font-size: 11px; }
+.recommendation-pdf { justify-self: start; color: var(--blue); font-size: 12px; font-weight: 690; }
+
 .issue-toolbar {
   display: flex;
   min-height: 44px;
@@ -1109,6 +1170,7 @@ button, select, input { font: inherit; }
   .catalog-card { padding: 11px; }
   .catalog-card h3 { font-size: 17px; }
   .report-card h3 { font-size: 15px; }
+  .recommendation-grid { grid-template-columns: minmax(0, 1fr); }
 
   .paper-grid { grid-template-columns: minmax(0, 1fr); }
   .paper-card { padding: 13px 14px 9px; }

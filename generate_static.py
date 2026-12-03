@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Generate the public daily digest and its date archive."""
 
+from argparse import ArgumentParser
 from collections import Counter
 from datetime import date, datetime
 from email.utils import parsedate_to_datetime
@@ -238,6 +239,7 @@ def page_heading(title, description="", trail=""):
 
 def page_html(title, site_prefix, main, *, active, latest_day, dialogs=""):
     latest_href = f"daily/{latest_day}.html" if latest_day else "history.html"
+    css_version = "guide-2" if active in {"conferences", "reports"} else "guide-1"
     entries = (
         ("guide", "index.html", "论文导览", "journal-text"),
         ("daily", latest_href, "每日论文", "file-text"),
@@ -257,7 +259,7 @@ def page_html(title, site_prefix, main, *, active, latest_day, dialogs=""):
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f1f6f8">
   <title>{escape(title)} · Daily arXiv</title>
-  <link rel="stylesheet" href="{site_prefix}assets/digest.css?v=guide-1">
+  <link rel="stylesheet" href="{site_prefix}assets/digest.css?v={css_version}">
   <script src="{site_prefix}assets/digest.js?v=guide-1" defer></script>
 </head>
 <body>
@@ -391,8 +393,61 @@ def conference_cards(entries, *, filterable=False):
                    for entry in entries)
 
 
-def catalog_html(entries, latest_day, *, conferences):
+def recommendation_date(entry):
+    value = entry.get("date") or ""
+    if not isinstance(value, str) or not re.fullmatch(r"\d{4}(?:-\d{2}(?:-\d{2})?)?", value):
+        return ""
+    try:
+        date.fromisoformat((value + "-01-01")[:10])
+    except ValueError:
+        return ""
+    label = escape(entry.get("date_label") or "日期")
+    return f'{label} <time datetime="{value}">{value}</time>'
+
+
+def recommendations_html(feeds, *, conferences):
+    heading = "会议论文推荐" if conferences else "技术报告推荐"
+    selected = sorted((entry for entries in feeds.values() for entry in entries), key=rank_key, reverse=True)
+    seen_urls = set()
+    seen_titles = set()
+    cards = []
+    for entry in selected:
+        title = " ".join((entry.get("title") or "").split())
+        title_key = title.casefold()
+        url = external_url(entry.get("url"))
+        if not title or not url or url in seen_urls or title_key in seen_titles:
+            continue
+        seen_urls.add(url)
+        seen_titles.add(title_key)
+        label = escape(entry.get("label") or "")
+        kind = "" if conferences else escape(entry.get("document_type") or "")
+        when = recommendation_date(entry)
+        metadata = "".join(f"<span>{part}</span>" for part in (label, kind, when) if part)
+        pdf = external_url(entry.get("pdf_url"))
+        pdf_link = (f'<a class="recommendation-pdf" href="{pdf}" target="_blank" rel="noopener">'
+                    f'{icon("file-earmark-pdf")} PDF</a>') if pdf else ""
+        cards.append(f'''
+        <li class="recommendation-card">
+          <div class="recommendation-meta">{metadata}</div>
+          <h3><a href="{url}" target="_blank" rel="noopener">{escape(title)} {icon("arrow-up-right")}</a></h3>
+          {pdf_link}
+        </li>''')
+        if len(cards) == 12:
+            break
+
+    results = (f'<ul class="recommendation-grid">{"".join(cards)}</ul>' if cards else
+               '<p class="recommendation-empty">暂无符合研究方向的推荐。</p>')
+    return f'''
+      <section class="recommendations" aria-labelledby="recommendations-heading">
+        <div class="section-heading"><h2 id="recommendations-heading">{heading}</h2></div>
+        <p class="recommendation-status">按 Zotero 研究方向筛选，每天检查已接入的来源。</p>
+        {results}
+      </section>'''
+
+
+def catalog_html(entries, latest_day, *, conferences, recommendations=None):
     title = "会议指南" if conferences else "技术报告"
+    directory = "会议目录" if conferences else "报告与模型卡目录"
     description = ("按研究方向查阅会议官网和论文集。" if conferences else
                    "按模型系列阅读技术报告与官方模型卡，查看训练方法、评测与能力边界。")
     groups = Counter(entry["field" if conferences else "family"] for entry in entries)
@@ -402,7 +457,9 @@ def catalog_html(entries, latest_day, *, conferences):
     trail = f'<a href="index.html">论文导览</a> <span aria-hidden="true">/</span> {title}'
     main = f'''
       {page_heading(title, description, trail)}
-      <section data-filter-panel aria-label="{title}">
+      {recommendations_html(recommendations or {}, conferences=conferences)}
+      <section class="guide-section" data-filter-panel aria-labelledby="directory-heading">
+        <div class="section-heading"><h2 id="directory-heading">{directory}</h2></div>
         {filters_html(groups, len(entries))}
         <div class="catalog-grid {"conference-grid" if conferences else "report-grid"}">{cards}</div>
       </section>'''
@@ -495,7 +552,17 @@ def generate_search_html(latest_day):
     return page_html("搜索论文", "", main, active="search", latest_day=latest_day)
 
 
-def main():
+def publish_catalogs(docs_dir, conferences, reports, latest_day):
+    recommendations_path = Path("data/research_recommendations.json")
+    recommendations = (load_json(recommendations_path) or {}) if recommendations_path.is_file() else {}
+    docs_dir.mkdir(parents=True, exist_ok=True)
+    for name, entries, is_conference in (("conferences", conferences, True), ("reports", reports, False)):
+        html = catalog_html(entries, latest_day, conferences=is_conference,
+                            recommendations=recommendations.get(name))
+        (docs_dir / f"{name}.html").write_text(html, encoding="utf-8", newline="\n")
+
+
+def main(*, catalog_only=False):
     papers_dir = Path("data/papers")
     summaries_dir = Path("data/summaries")
     analysis_dir = Path("data/analysis")
@@ -503,11 +570,20 @@ def main():
     docs_dir = Path("docs")
     daily_dir = docs_dir / "daily"
     images_dir = docs_dir / "data/analysis"
+    conferences = load_json(config_dir / "conference_guide.json") or []
+    reports = load_json(config_dir / "model_reports.json") or []
+    paper_files = sorted(papers_dir.glob("papers_*.json"), reverse=True)
+    if catalog_only:
+        latest_day = next((file.stem.removeprefix("papers_") for file in paper_files if load_json(file)), None)
+        publish_catalogs(docs_dir, conferences, reports, latest_day)
+        print("已更新会议与技术报告页面")
+        return
+
     daily_dir.mkdir(parents=True, exist_ok=True)
     images_dir.mkdir(parents=True, exist_ok=True)
 
     issues = []
-    for file in sorted(papers_dir.glob("papers_*.json"), reverse=True):
+    for file in paper_files:
         papers = load_json(file)
         if papers:
             issues.append((file.stem.removeprefix("papers_"), papers))
@@ -515,8 +591,6 @@ def main():
         print("未找到论文数据")
         return
 
-    conferences = load_json(config_dir / "conference_guide.json") or []
-    reports = load_json(config_dir / "model_reports.json") or []
     all_dates = [{"date": day, "count": len(papers)} for day, papers in issues]
     for day, papers in issues:
         date_key = day.replace("-", "")
@@ -534,16 +608,17 @@ def main():
     pages = {
         "index.html": site_guide(latest_papers, all_dates[0], conferences, reports),
         "history.html": generate_history_html(all_dates),
-        "conferences.html": catalog_html(conferences, latest_day, conferences=True),
-        "reports.html": catalog_html(reports, latest_day, conferences=False),
         "search.html": generate_search_html(latest_day),
     }
     for name, html in pages.items():
         (docs_dir / name).write_text(html, encoding="utf-8", newline="\n")
     index = json.dumps(search_entries(issues), ensure_ascii=False, separators=(",", ":"))
     (docs_dir / "data/paper-search.json").write_text(index + "\n", encoding="utf-8", newline="\n")
+    publish_catalogs(docs_dir, conferences, reports, latest_day)
     print(f"生成完成，共 {len(all_dates)} 期日报、{len(conferences)} 个会议和 {len(reports)} 篇技术报告")
 
 
 if __name__ == "__main__":
-    main()
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--catalog-only", action="store_true", help="只更新会议与技术报告页面")
+    main(catalog_only=parser.parse_args().catalog_only)

@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       publish_only:
-        description: '仅发布已提交的网页，跳过论文更新'
+        description: '仅发布已提交的网页，跳过论文和报告更新'
         type: boolean
         default: false
 
@@ -27,7 +27,6 @@ jobs:
     outputs:
       artifact_name: ${{ env.PAGES_ARTIFACT_NAME }}
       artifact_id: ${{ steps.upload.outputs.artifact_id }}
-      publish_required: ${{ inputs.publish_only || steps.update.outputs.issue_created == 'true' }}
 
     steps:
       # 检出代码
@@ -53,10 +52,11 @@ jobs:
         if: ${{ !inputs.publish_only }}
         run: sleep 30
 
-      # 运行主程序获取论文
+      # 共用 Zotero 推荐索引，分别更新研究推荐和 arXiv 日报
       - name: Run daily update
         id: update
         if: ${{ !inputs.publish_only }}
+        continue-on-error: true
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           OPENAI_BASE_URL: ${{ secrets.OPENAI_BASE_URL }}
@@ -70,14 +70,26 @@ jobs:
         if: ${{ steps.update.outputs.issue_created == 'true' }}
         run: python generate_static.py
 
+      - name: Refresh conference and report pages
+        if: ${{ steps.update.outputs.catalog_changed == 'true' && steps.update.outputs.issue_created != 'true' }}
+        run: python generate_static.py --catalog-only
+
       # 提交数据和网页到仓库
       - name: Commit and push
-        if: ${{ steps.update.outputs.state_saved == 'true' }}
+        if: ${{ steps.update.outputs.state_saved == 'true' || steps.update.outputs.catalog_changed == 'true' }}
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
 
-          git add data/arxiv_scan_state.json data/papers/ data/summaries/ docs/
+          if [[ "$STATE_SAVED" == "true" ]]; then
+            git add data/arxiv_scan_state.json
+          fi
+          if [[ "$ISSUE_CREATED" == "true" ]]; then
+            git add data/papers/ data/summaries/ docs/
+          fi
+          if [[ "$CATALOG_CHANGED" == "true" ]]; then
+            git add data/research_recommendations.json docs/conferences.html docs/reports.html
+          fi
 
           if git diff --staged --quiet; then
             echo "No changes to commit"
@@ -85,29 +97,39 @@ jobs:
             DATE=$(date +%Y-%m-%d)
             if [[ "$ISSUE_CREATED" == "true" ]]; then
               git commit -m "Daily update: ${DATE}"
+            elif [[ "$CATALOG_CHANGED" == "true" ]]; then
+              git commit -m "Refresh research recommendations: ${DATE}"
             else
               git commit -m "Record arXiv scan: ${DATE}"
             fi
             git push
           fi
         env:
+          STATE_SAVED: ${{ steps.update.outputs.state_saved }}
           ISSUE_CREATED: ${{ steps.update.outputs.issue_created }}
+          CATALOG_CHANGED: ${{ steps.update.outputs.catalog_changed }}
 
       - name: Setup Pages
-        if: ${{ inputs.publish_only || steps.update.outputs.issue_created == 'true' }}
+        if: ${{ inputs.publish_only || steps.update.outputs.issue_created == 'true' || steps.update.outputs.catalog_changed == 'true' }}
         uses: actions/configure-pages@v4
 
       - name: Upload artifact
-        if: ${{ inputs.publish_only || steps.update.outputs.issue_created == 'true' }}
+        if: ${{ inputs.publish_only || steps.update.outputs.issue_created == 'true' || steps.update.outputs.catalog_changed == 'true' }}
         id: upload
         uses: actions/upload-pages-artifact@v3
         with:
           name: ${{ env.PAGES_ARTIFACT_NAME }}
           path: './docs'
 
+      - name: Report update failure
+        if: ${{ steps.update.outcome == 'failure' }}
+        run: |
+          echo "::error::The arXiv update did not complete. See the Run daily update step."
+          exit 1
+
   deploy:
     needs: update-and-upload
-    if: ${{ needs.update-and-upload.outputs.publish_required == 'true' }}
+    if: ${{ !cancelled() && needs.update-and-upload.outputs.artifact_id != '' }}
     runs-on: ubuntu-latest
     permissions:
       actions: read
