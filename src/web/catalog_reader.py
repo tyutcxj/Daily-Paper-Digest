@@ -1,6 +1,8 @@
 """Render the catalog's in-site article reading view."""
 
+import re
 from collections.abc import Mapping
+from datetime import date
 from html import escape
 from urllib.parse import urlsplit
 
@@ -10,6 +12,7 @@ ANALYSIS_FIELDS = (
     ("question", "研究问题"),
     ("methods", "主要方法"),
     ("results", "关键结果"),
+    ("contributions", "关键贡献"),
     ("limitations", "适用范围与局限"),
 )
 BASIS_LABELS = {
@@ -29,9 +32,8 @@ def reader_assets(site_prefix):
 
 def reader_markup(entry, material, *, kind):
     material = material or {}
-    conference = kind == "conferences"
-    catalog = "conferences.html" if conference else "reports.html"
-    catalog_name = "会议论文" if conference else "技术报告"
+    daily = kind == "daily"
+    backlink, catalog_name = _reader_backlink(entry, kind)
     title = _text(entry.get("title")) or "阅读文章"
     label = _text(entry.get("label"))
     document_type = _text(entry.get("document_type")) or catalog_name
@@ -50,12 +52,14 @@ def reader_markup(entry, material, *, kind):
     published_pdf = _external_url(material.get("published_pdf_url"))
     pdf_mode = material.get("pdf_mode")
     source_link = _link(source, "发布页", "box-arrow-up-right") if source else ""
-    default_view = "guide" if material.get("analysis") or material.get("reading_note") else "source"
+    has_guide = material.get("analysis") or material.get("reading_note") or material.get("legacy_summary")
+    guide_label = "摘要" if daily and abstract and not has_guide else "中文导读"
+    default_view = "guide" if has_guide or (daily and abstract) else "source"
 
     return f"""
       <article class="reader-workspace" data-reader data-reader-default="{default_view}">
         <nav class="reader-breadcrumb" aria-label="文章位置">
-          <a href="../{catalog}#recommendations-heading"><i class="bi bi-arrow-left" aria-hidden="true"></i> 返回{catalog_name}</a>
+          <a href="{backlink}"><i class="bi bi-arrow-left" aria-hidden="true"></i> 返回{catalog_name}</a>
         </nav>
         <header class="reader-header">
           <div>
@@ -67,13 +71,31 @@ def reader_markup(entry, material, *, kind):
         </header>
         <div class="reader-switcher" role="group" aria-label="阅读视图" hidden>
           <button type="button" data-reader-show="source" aria-controls="reader-source" aria-pressed="false">原文</button>
-          <button type="button" data-reader-show="guide" aria-controls="reader-guide" aria-pressed="true">中文导读</button>
+          <button type="button" data-reader-show="guide" aria-controls="reader-guide" aria-pressed="true">{guide_label}</button>
         </div>
         <div class="reader-layout">
           {_source_panel(pdf, source, abstract, pdf_mode=pdf_mode, published_pdf=published_pdf)}
-          {_guide_panel(material)}
+          {_guide_panel(material, daily=daily, guide_label=guide_label)}
         </div>
       </article>"""
+
+
+def _reader_backlink(entry, kind):
+    if kind == "conferences":
+        return "../conferences.html#recommendations-heading", "会议论文"
+    if kind != "daily":
+        return "../reports.html#recommendations-heading", "技术报告"
+
+    issue = entry.get("issue_date")
+    if not isinstance(issue, str) or not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", issue):
+        return "../history.html", "每日论文"
+    try:
+        issue = date.fromisoformat(issue).isoformat()
+    except ValueError:
+        return "../history.html", "每日论文"
+    anchor = entry.get("paper_anchor")
+    fragment = f"#{anchor}" if isinstance(anchor, str) and re.fullmatch(r"[a-zA-Z0-9_-]+", anchor) else ""
+    return f"../daily/{issue}.html{fragment}", "每日论文"
 
 
 def _source_panel(pdf, source, abstract, *, pdf_mode, published_pdf):
@@ -125,26 +147,34 @@ def _source_panel(pdf, source, abstract, *, pdf_mode, published_pdf):
           </section>"""
 
 
-def _guide_panel(material):
+def _guide_panel(material, *, daily, guide_label):
     cards = []
     analysis = material.get("analysis")
-    basis = ""
+    basis_key = material.get("basis") or ("abstract" if daily else None)
     if isinstance(analysis, Mapping):
-        basis = BASIS_LABELS.get(analysis.get("basis") or material.get("basis"), "")
+        basis_key = analysis.get("basis") or basis_key
         for field, label in ANALYSIS_FIELDS:
             content = _section_content(analysis.get(field))
             if content:
                 cards.append(f'<section class="reader-guide-card"><h3>{label}</h3>{content}</section>')
+    legacy_summary = _text(material.get("legacy_summary")) if daily else ""
+    if legacy_summary:
+        summary = "<br>".join(legacy_summary.splitlines())
+        cards.append(f'<section class="reader-guide-card"><h3>AI 摘要（存档）</h3><p>{summary}</p></section>')
+    basis = BASIS_LABELS.get(basis_key, "")
     basis_markup = f'<p class="reader-basis">AI 导读 · {basis}</p>' if cards and basis else ""
     note = _text(material.get("reading_note"))
     if not cards and note:
         cards.append(f'<section class="reader-guide-card"><h3>报告简介</h3><p>{note}</p></section>')
+    abstract = _text(material.get("abstract")) if daily else ""
+    if not cards and abstract:
+        cards.append(f'<section class="reader-guide-card"><h3>原文摘要</h3><p lang="en">{abstract}</p></section>')
     content = "".join(cards) or '<p class="reader-guide-status">中文导读暂不可用。</p>'
 
     return f"""
           <section class="reader-guide" id="reader-guide" aria-labelledby="reader-guide-title">
             <div class="reader-panel-head">
-              <h2 id="reader-guide-title"><i class="bi bi-stars" aria-hidden="true"></i> 中文导读</h2>
+              <h2 id="reader-guide-title"><i class="bi bi-stars" aria-hidden="true"></i> {guide_label}</h2>
               {basis_markup}
             </div>
             <div class="reader-guide-cards">{content}</div>

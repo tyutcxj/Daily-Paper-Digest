@@ -21,7 +21,7 @@ def public_https(value):
         return False
 
 
-def recommended_entries(feeds):
+def recommended_entries(feeds, *, limit=RECOMMENDATION_LIMIT):
     candidates = [entry for entries in feeds.values() for entry in entries]
     selected = []
     urls = set()
@@ -34,7 +34,7 @@ def recommended_entries(feeds):
         urls.add(url)
         titles.add(title.casefold())
         selected.append({**item, "title": title})
-        if len(selected) == RECOMMENDATION_LIMIT:
+        if len(selected) == limit:
             break
     return selected
 
@@ -47,7 +47,8 @@ def reader_id(entry):
 def reader_targets(recommendations, reports):
     readers = {}
     for kind in ("conferences", "reports"):
-        for entry in recommended_entries(recommendations.get(kind, {})):
+        limit = RECOMMENDATION_LIMIT if kind == "conferences" else None
+        for entry in recommended_entries(recommendations.get(kind, {}), limit=limit):
             readers[reader_id(entry)] = {"kind": kind, "entry": entry}
 
     for report in reports:

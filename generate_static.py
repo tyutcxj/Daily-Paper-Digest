@@ -3,9 +3,8 @@
 
 from argparse import ArgumentParser
 from collections import Counter
-from datetime import date, datetime
-from email.utils import parsedate_to_datetime
-from html import escape
+from datetime import date
+from html import escape, unescape
 import json
 from math import isfinite
 from pathlib import Path
@@ -13,7 +12,10 @@ import re
 import shutil
 from urllib.parse import quote, urlsplit
 
-from src.catalog_entries import READINGS_PATH, RECOMMENDATIONS_PATH, reader_id, reader_targets, recommended_entries
+from src.catalog_entries import (
+    READINGS_PATH, RECOMMENDATION_LIMIT, RECOMMENDATIONS_PATH, reader_id, reader_targets, recommended_entries,
+)
+from src.daily_reader import daily_reader, daily_reader_id
 from src.web.catalog_reader import reader_assets, reader_markup
 
 
@@ -65,18 +67,6 @@ def external_url(value):
     return escape(value) if url.scheme in {"https", "http"} and url.netloc else ""
 
 
-def publication_date(value):
-    if not value:
-        return ""
-    try:
-        return datetime.fromisoformat(value).date().isoformat()
-    except ValueError:
-        try:
-            return parsedate_to_datetime(value).date().isoformat()
-        except (TypeError, ValueError):
-            return ""
-
-
 def relevance(paper):
     score = paper.get("relevance_score")
     return score if isinstance(score, (int, float)) and isfinite(score) else None
@@ -87,7 +77,7 @@ def rank_key(paper):
     return score if score is not None else -float("inf")
 
 
-def paper_markup(paper, summary, index):
+def paper_markup(paper, summary, index, reader_href):
     title = escape(paper.get("title") or "未命名论文")
     source_authors = paper.get("authors") or []
     authors = source_authors
@@ -97,7 +87,6 @@ def paper_markup(paper, summary, index):
     if len(authors) > 3:
         short_authors += f" 等 {len(authors)} 位作者"
     authors_markup = f'<p class="paper-authors">{escape(short_authors)}</p>' if short_authors else ""
-    published = publication_date(paper.get("published"))
     abstract = RSS_HEADER.sub("", paper.get("abstract") or "").strip()
     excerpt = summary.strip() if summary else " ".join(abstract.split())
     summary_label = "AI 摘要" if summary else "原文摘要"
@@ -109,52 +98,22 @@ def paper_markup(paper, summary, index):
             <p class="summary-text">{escape(excerpt)}</p>
           </div>'''
 
-    identifier = f"paper-{index}"
     groups = escape("|".join(dict.fromkeys(paper.get("categories") or [])))
     tags = "".join(f'<span class="paper-tag">{escape(category)}</span>'
                    for category in (paper.get("categories") or [])[:3])
     score = relevance(paper)
     score_markup = (f'<span class="paper-score" title="相关度" aria-label="相关度 {score:.2f}">'
                     f'{icon("graph-up")} {score:.2f}</span>') if score is not None else ""
-    pdf = external_url(paper.get("pdf_url"))
-    arxiv = external_url(paper.get("id"))
-    pdf_link = (f'<a class="pdf-link" href="{pdf}" target="_blank" rel="noopener">'
-                f'{icon("file-earmark-pdf")} PDF</a>') if pdf else ""
-    arxiv_link = (f'<a class="detail-button" href="{arxiv}" target="_blank" rel="noopener">'
-                  f'arXiv {icon("box-arrow-up-right")}</a>') if arxiv else ""
-    card = f'''
+    return f'''
         <article class="paper-card" id="entry-{index}" data-filter-item data-groups="{groups}">
           <div class="paper-top"><div class="paper-tags">{tags}</div>{score_markup}</div>
-          <h3 class="paper-title"><button class="text-button" type="button" data-dialog="{identifier}">{title}</button></h3>
+          <h3 class="paper-title"><a class="text-button" href="{reader_href}">{title}</a></h3>
           {authors_markup}
           {summary_panel}
           <div class="paper-actions">
-            <button class="detail-button" type="button" data-dialog="{identifier}">查看详情 {icon("arrow-right")}</button>
-            {pdf_link}
+            <a class="detail-button" href="{reader_href}">原文与导读 {icon("arrow-right")}</a>
           </div>
         </article>'''
-
-    metadata = escape(", ".join(source_authors))
-    if published:
-        metadata += f' <span><time datetime="{published}">{published}</time></span>'
-    abstract_markup = (f'<section class="dialog-content"><h3>原文摘要</h3><p>{escape(abstract)}</p></section>'
-                       if abstract else "")
-    summary_markup = (f'<section class="dialog-summary"><h3>{icon("stars")} AI 摘要</h3>'
-                      f'<p>{escape(summary)}</p></section>') if summary else ""
-    dialog = f'''
-      <dialog class="paper-dialog" id="{identifier}" aria-labelledby="{identifier}-title">
-        <div class="dialog-header">
-          <h2 id="{identifier}-title">{title}</h2>
-          <form method="dialog"><button class="dialog-close" aria-label="关闭详情">{icon("x-lg")}</button></form>
-        </div>
-        <div class="dialog-body">
-          <p class="dialog-meta">{metadata}</p>
-          {summary_markup}
-          {abstract_markup}
-        </div>
-        <div class="dialog-footer">{arxiv_link}{pdf_link}</div>
-      </dialog>'''
-    return card, dialog
 
 
 def insights_html(papers, analysis, site_prefix, counts):
@@ -242,7 +201,7 @@ def page_heading(title, description="", trail=""):
 
 def page_html(title, site_prefix, main, *, active, latest_day, dialogs="", extra_head=""):
     latest_href = f"daily/{latest_day}.html" if latest_day else "history.html"
-    css_version = "guide-3" if active in {"conferences", "reports"} else "guide-1"
+    css_version = "guide-4"
     entries = (
         ("guide", "index.html", "论文导览", "journal-text"),
         ("daily", latest_href, "每日论文", "file-text"),
@@ -312,20 +271,26 @@ def filters_html(counts, total):
     return f'<div class="filter-controls" role="group" aria-label="按类别筛选">{"".join(buttons)}</div>'
 
 
+def daily_reader_href(day, index, *, site_prefix=""):
+    return f"{site_prefix}read/{daily_reader_id(day, index)}.html"
+
+
+def summaries_by_paper(items):
+    return {item["paper_id"]: item["summary"] for item in items
+            if item.get("paper_id") and isinstance(item.get("summary"), str) and item["summary"].strip()}
+
+
 def generate_html(papers, summaries, analysis, today=None, all_dates=None, is_daily_page=False):
     day = date.fromisoformat(today) if today else date.today()
     today = day.isoformat()
     all_dates = all_dates or []
     site_prefix = "../" if is_daily_page else ""
     daily_prefix = "" if is_daily_page else "daily/"
-    summaries_by_id = {item["paper_id"]: item.get("summary") or ""
-                       for item in (summaries or []) if item.get("paper_id")}
+    summaries_by_id = summaries_by_paper(summaries or [])
     cards = []
-    dialogs = []
     for index, paper in enumerate(sorted(papers, key=rank_key, reverse=True)):
-        card, dialog = paper_markup(paper, summaries_by_id.get(paper.get("id"), ""), index)
-        cards.append(card)
-        dialogs.append(dialog)
+        reader_href = daily_reader_href(today, index, site_prefix=site_prefix)
+        cards.append(paper_markup(paper, summaries_by_id.get(paper.get("id"), ""), index, reader_href))
     paper_cards = "".join(cards) or '<p class="empty-note">本期暂无论文</p>'
     counts = Counter(category for paper in papers
                      for category in dict.fromkeys(paper.get("categories") or []))
@@ -353,7 +318,7 @@ def generate_html(papers, summaries, analysis, today=None, all_dates=None, is_da
       {insights}
     </div>'''
     return page_html(f"{today} 每日论文", site_prefix, main, active="daily",
-                     latest_day=all_dates[0]["date"] if all_dates else today, dialogs="".join(dialogs))
+                     latest_day=all_dates[0]["date"] if all_dates else today)
 
 
 def conference_card(entry, tone, *, filterable=False):
@@ -382,7 +347,7 @@ def report_card(entry, *, filterable=False):
       <article class="catalog-card report-card"{attributes}>
         <div class="catalog-card-meta"><span class="catalog-badge">{family}</span>
           <time datetime="{entry["year"]}">{entry["year"]}</time></div>
-        <h3>{escape(entry["title"])}</h3>
+        <h3><a class="text-button" href="{url}">{escape(entry["title"])}</a></h3>
         <p class="catalog-name">{escape(entry["organization"])}</p>
         <p class="catalog-description">{escape(entry["description"])}</p>
         <div class="catalog-links"><a href="{url}">
@@ -411,7 +376,8 @@ def recommendation_date(entry):
 def recommendations_html(feeds, *, conferences):
     heading = "会议论文推荐" if conferences else "技术报告推荐"
     cards = []
-    for entry in recommended_entries(feeds):
+    limit = RECOMMENDATION_LIMIT if conferences else None
+    for entry in recommended_entries(feeds, limit=limit):
         url = f'read/{reader_id(entry)}.html'
         title = escape(entry["title"])
         label = escape(entry.get("label") or "")
@@ -467,7 +433,7 @@ def site_guide(papers, issue, conferences, reports):
     latest_day = issue["date"]
     picks = []
     for index, paper in enumerate(sorted(papers, key=rank_key, reverse=True)[:3]):
-        picks.append(f'<li><a href="daily/{latest_day}.html#entry-{index}">{escape(paper["title"])}</a></li>')
+        picks.append(f'<li><a href="{daily_reader_href(latest_day, index)}">{escape(paper["title"])}</a></li>')
     conference_preview = by_first_group(conferences, "field", 4)
     report_preview = by_first_group(sorted(reports, key=lambda item: item["year"], reverse=True), "family", 3)
     conference_markup = conference_cards(conference_preview)
@@ -529,7 +495,7 @@ def search_entries(issues):
             if title:
                 entries.setdefault(title.casefold(), {
                     "title": title, "date": day, "categories": paper.get("categories") or [],
-                    "href": f"daily/{day}.html#entry-{index}",
+                    "href": daily_reader_href(day, index),
                 })
     return list(entries.values())
 
@@ -572,6 +538,32 @@ def publish_readers(docs_dir, latest_day, targets, readings):
         filename.write_text(page, encoding="utf-8", newline="\n")
 
 
+def publish_daily_readers(read_dir, day, papers, issue_summaries, archived_summaries, generated_guides):
+    for index, paper in enumerate(sorted(papers, key=rank_key, reverse=True)):
+        paper_id = paper.get("id")
+        summary = issue_summaries.get(paper_id) or archived_summaries.get(paper_id, "")
+        reader = daily_reader(paper, summary, day, index)
+        entry = reader["entry"]
+        material = reader["material"]
+        if not summary:
+            material.update(generated_guides.get(paper_id, {}))
+        page = page_html(
+            entry["title"], "../", reader_markup(entry, material, kind="daily"),
+            active="daily", latest_day=day, extra_head=reader_assets("../"),
+        )
+        (read_dir / f"{daily_reader_id(day, index)}.html").write_text(page, encoding="utf-8", newline="\n")
+
+
+def published_keywords(path):
+    if not path.is_file():
+        return []
+    published = path.read_text(encoding="utf-8")
+    group = re.search(r'<div class="keyword-list">(.*?)</div>', published, re.DOTALL)
+    if not group:
+        return []
+    return [{"keyword": unescape(term)} for term in re.findall(r"<span>([^<]*)</span>", group[1])]
+
+
 def main(*, catalog_only=False):
     papers_dir = Path("data/papers")
     summaries_dir = Path("data/summaries")
@@ -579,6 +571,7 @@ def main(*, catalog_only=False):
     config_dir = Path(__file__).resolve().parent / "config"
     docs_dir = Path("docs")
     daily_dir = docs_dir / "daily"
+    read_dir = docs_dir / "read"
     images_dir = docs_dir / "data/analysis"
     conferences = load_json(config_dir / "conference_guide.json") or []
     reports = load_json(config_dir / "model_reports.json") or []
@@ -599,6 +592,7 @@ def main(*, catalog_only=False):
         return
 
     daily_dir.mkdir(parents=True, exist_ok=True)
+    read_dir.mkdir(parents=True, exist_ok=True)
     images_dir.mkdir(parents=True, exist_ok=True)
 
     issues = []
@@ -611,17 +605,31 @@ def main(*, catalog_only=False):
         return
 
     all_dates = [{"date": day, "count": len(papers)} for day, papers in issues]
+    issue_summaries = {}
+    archived_summaries = {}
+    for day, _ in issues:
+        summaries = load_json(summaries_dir / f"summaries_{day}.json") or []
+        issue_summaries[day] = summaries
+        for paper_id, text in summaries_by_paper(summaries).items():
+            archived_summaries.setdefault(paper_id, text)
+
+    guide_path = Path("data/daily_reader_guides.json")
+    generated_guides = (load_json(guide_path) or {}) if guide_path.is_file() else {}
     for day, papers in issues:
         date_key = day.replace("-", "")
-        summaries = load_json(summaries_dir / f"summaries_{day}.json") or []
+        summaries = issue_summaries[day]
+        daily_path = daily_dir / f"{day}.html"
         analysis = {}
         for candidate in sorted(analysis_dir.glob(f"analysis_{date_key}*.json"), reverse=True):
             analysis = load_json(candidate) or {}
             if analysis:
                 break
         analysis["wordcloud_path"] = publish_wordcloud(analysis.get("wordcloud_path"), date_key, images_dir)
+        if not analysis.get("keywords"):
+            analysis["keywords"] = published_keywords(daily_path)
         daily = generate_html(papers, summaries, analysis, today=day, all_dates=all_dates, is_daily_page=True)
-        (daily_dir / f"{day}.html").write_text(daily, encoding="utf-8", newline="\n")
+        daily_path.write_text(daily, encoding="utf-8", newline="\n")
+        publish_daily_readers(read_dir, day, papers, summaries_by_paper(summaries), archived_summaries, generated_guides)
 
     latest_day, latest_papers = issues[0]
     pages = {

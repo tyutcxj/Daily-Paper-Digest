@@ -15,6 +15,10 @@ on:
         description: '只补齐现有会议论文和报告的站内导读'
         type: boolean
         default: false
+      rebuild_site:
+        description: '用已归档的数据重建全站，并补齐缺失的每日论文导读'
+        type: boolean
+        default: false
 
 concurrency:
   group: daily-arxiv-${{ github.ref }}
@@ -53,13 +57,13 @@ jobs:
 
       # 等待一段时间避免 arXiv API 限流
       - name: Wait before fetching
-        if: ${{ !inputs.publish_only && !inputs.readers_only }}
+        if: ${{ !inputs.publish_only && !inputs.readers_only && !inputs.rebuild_site }}
         run: sleep 30
 
       # 共用 Zotero 推荐索引，分别更新研究推荐和 arXiv 日报
       - name: Run daily update
         id: update
-        if: ${{ !inputs.publish_only && !inputs.readers_only }}
+        if: ${{ !inputs.publish_only && !inputs.readers_only && !inputs.rebuild_site }}
         continue-on-error: true
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
@@ -71,7 +75,7 @@ jobs:
 
       - name: Refresh article reading guides
         id: readings
-        if: ${{ !inputs.publish_only }}
+        if: ${{ !inputs.publish_only && !inputs.rebuild_site }}
         continue-on-error: true
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
@@ -79,9 +83,18 @@ jobs:
           READERS_RETRY: ${{ inputs.readers_only }}
         run: python -m src.crawler.research_readings
 
+      - name: Backfill missing daily reading guides
+        id: daily_guides
+        if: ${{ (inputs.rebuild_site && !inputs.publish_only) || steps.update.outputs.issue_created == 'true' }}
+        continue-on-error: true
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_BASE_URL: ${{ secrets.OPENAI_BASE_URL }}
+        run: python -m src.summarizer.daily_reader_backfill
+
       # 生成静态网页
       - name: Generate static page
-        if: ${{ steps.update.outputs.issue_created == 'true' }}
+        if: ${{ (inputs.rebuild_site && !inputs.publish_only) || steps.update.outputs.issue_created == 'true' }}
         run: python generate_static.py
 
       - name: Refresh conference and report pages
@@ -90,7 +103,7 @@ jobs:
 
       # 提交数据和网页到仓库
       - name: Commit and push
-        if: ${{ steps.update.outputs.state_saved == 'true' || steps.update.outputs.catalog_changed == 'true' || steps.readings.outputs.changed == 'true' }}
+        if: ${{ (inputs.rebuild_site && !inputs.publish_only) || steps.update.outputs.state_saved == 'true' || steps.update.outputs.catalog_changed == 'true' || steps.readings.outputs.changed == 'true' }}
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
@@ -99,7 +112,13 @@ jobs:
             git add data/arxiv_scan_state.json
           fi
           if [[ "$ISSUE_CREATED" == "true" ]]; then
-            git add data/papers/ data/summaries/ docs/
+            git add data/papers/ data/summaries/
+          fi
+          if [[ "$ISSUE_CREATED" == "true" || "$REBUILD_SITE" == "true" ]]; then
+            git add docs/
+          fi
+          if [[ "$DAILY_GUIDES_CHANGED" == "true" ]]; then
+            git add data/daily_reader_guides.json
           fi
           if [[ "$CATALOG_CHANGED" == "true" ]]; then
             git add data/research_recommendations.json
@@ -117,6 +136,8 @@ jobs:
             DATE=$(date +%Y-%m-%d)
             if [[ "$ISSUE_CREATED" == "true" ]]; then
               git commit -m "Daily update: ${DATE}"
+            elif [[ "$REBUILD_SITE" == "true" ]]; then
+              git commit -m "Rebuild daily reading pages: ${DATE}"
             elif [[ "$CATALOG_CHANGED" == "true" || "$READINGS_CHANGED" == "true" ]]; then
               git commit -m "Refresh research catalog and reading guides: ${DATE}"
             else
@@ -129,13 +150,15 @@ jobs:
           ISSUE_CREATED: ${{ steps.update.outputs.issue_created }}
           CATALOG_CHANGED: ${{ steps.update.outputs.catalog_changed }}
           READINGS_CHANGED: ${{ steps.readings.outputs.changed }}
+          DAILY_GUIDES_CHANGED: ${{ steps.daily_guides.outputs.changed }}
+          REBUILD_SITE: ${{ inputs.rebuild_site }}
 
       - name: Setup Pages
-        if: ${{ inputs.publish_only || steps.update.outputs.issue_created == 'true' || steps.update.outputs.catalog_changed == 'true' || steps.readings.outputs.changed == 'true' }}
+        if: ${{ inputs.publish_only || inputs.rebuild_site || steps.update.outputs.issue_created == 'true' || steps.update.outputs.catalog_changed == 'true' || steps.readings.outputs.changed == 'true' }}
         uses: actions/configure-pages@v4
 
       - name: Upload artifact
-        if: ${{ inputs.publish_only || steps.update.outputs.issue_created == 'true' || steps.update.outputs.catalog_changed == 'true' || steps.readings.outputs.changed == 'true' }}
+        if: ${{ inputs.publish_only || inputs.rebuild_site || steps.update.outputs.issue_created == 'true' || steps.update.outputs.catalog_changed == 'true' || steps.readings.outputs.changed == 'true' }}
         id: upload
         uses: actions/upload-pages-artifact@v3
         with:
