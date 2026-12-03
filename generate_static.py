@@ -14,6 +14,16 @@ from urllib.parse import quote, urlsplit
 
 
 RSS_HEADER = re.compile(r"\AarXiv:\S+\s+Announce Type:[^\r\n]*\s+Abstract:\s*")
+ARXIV_LABELS = {
+    "cs.AI": "人工智能",
+    "cs.CL": "自然语言处理",
+    "cs.CV": "计算机视觉",
+    "cs.IR": "信息检索",
+    "cs.LG": "机器学习",
+    "cs.MM": "多媒体",
+    "cs.RO": "机器人",
+    "stat.ML": "统计机器学习",
+}
 
 
 def load_json(path):
@@ -68,6 +78,11 @@ def relevance(paper):
     return score if isinstance(score, (int, float)) and isfinite(score) else None
 
 
+def rank_key(paper):
+    score = relevance(paper)
+    return score if score is not None else -float("inf")
+
+
 def paper_markup(paper, summary, index):
     title = escape(paper.get("title") or "未命名论文")
     source_authors = paper.get("authors") or []
@@ -91,6 +106,7 @@ def paper_markup(paper, summary, index):
           </div>'''
 
     identifier = f"paper-{index}"
+    groups = escape("|".join(dict.fromkeys(paper.get("categories") or [])))
     tags = "".join(f'<span class="paper-tag">{escape(category)}</span>'
                    for category in (paper.get("categories") or [])[:3])
     score = relevance(paper)
@@ -103,7 +119,7 @@ def paper_markup(paper, summary, index):
     arxiv_link = (f'<a class="detail-button" href="{arxiv}" target="_blank" rel="noopener">'
                   f'arXiv {icon("box-arrow-up-right")}</a>') if arxiv else ""
     card = f'''
-        <article class="paper-card">
+        <article class="paper-card" id="entry-{index}" data-filter-item data-groups="{groups}">
           <div class="paper-top"><div class="paper-tags">{tags}</div>{score_markup}</div>
           <h3 class="paper-title"><button class="text-button" type="button" data-dialog="{identifier}">{title}</button></h3>
           {authors_markup}
@@ -137,9 +153,7 @@ def paper_markup(paper, summary, index):
     return card, dialog
 
 
-def insights_html(papers, analysis, site_prefix):
-    counts = Counter(category for paper in papers
-                     for category in dict.fromkeys(paper.get("categories") or []))
+def insights_html(papers, analysis, site_prefix, counts):
     sections = []
     if analysis.get("wordcloud_path"):
         filename = analysis["wordcloud_path"].replace("\\", "/").rsplit("/", 1)[-1]
@@ -174,14 +188,15 @@ def insights_html(papers, analysis, site_prefix):
             <div class="keyword-list">{keywords}</div>
           </section>''')
     if not sections:
-        return "", len(counts)
+        return ""
 
     markup = "".join(sections)
     return f'''
       <aside class="insight-rail" aria-labelledby="insight-heading">
         <div class="section-heading"><h2 id="insight-heading">本期速览</h2></div>
         {markup}
-      </aside>''', len(counts)
+      </aside>'''
+
 
 
 def date_selector(all_dates, today, daily_prefix):
@@ -192,42 +207,81 @@ def date_selector(all_dates, today, daily_prefix):
         day = escape(item["date"])
         selected = " selected" if day == today else ""
         options.append(f'<option value="{daily_prefix}{day}.html"{selected}>{day}</option>')
-    option_markup = "".join(options)
     return f'''
       <div class="date-control">
         {icon("calendar3")}
-        <select class="date-selector" id="digest-date" aria-label="切换日期">{option_markup}</select>
+        <select class="date-selector" id="digest-date" aria-label="切换日期">{"".join(options)}</select>
       </div>'''
 
 
-def page_html(title, site_prefix, main, date_control="", dialogs=""):
+def date_navigation(all_dates, today, daily_prefix):
+    dates = [item["date"] for item in all_dates]
+    if today not in dates:
+        return ""
+    index = dates.index(today)
+    older = ""
+    newer = ""
+    if index + 1 < len(dates):
+        older = (f'<a class="secondary-action" href="{daily_prefix}{dates[index + 1]}.html">'
+                 f'{icon("arrow-left")} 上一期</a>')
+    if index > 0:
+        newer = (f'<a class="secondary-action" href="{daily_prefix}{dates[index - 1]}.html">'
+                 f'下一期 {icon("arrow-right")}</a>')
+    return f'<nav class="issue-nav" aria-label="切换日报">{older}{date_selector(all_dates, today, daily_prefix)}{newer}</nav>'
+
+
+def page_heading(title, description="", trail=""):
+    breadcrumb = f'<p class="breadcrumb">{trail}</p>' if trail else ""
+    subtitle = f'<p class="page-description">{escape(description)}</p>' if description else ""
+    return f'<div class="page-heading">{breadcrumb}<h1>{escape(title)}</h1>{subtitle}</div>'
+
+
+def page_html(title, site_prefix, main, *, active, latest_day, dialogs=""):
+    latest_href = f"daily/{latest_day}.html" if latest_day else "history.html"
+    entries = (
+        ("guide", "index.html", "论文导览", "journal-text"),
+        ("daily", latest_href, "每日论文", "file-text"),
+        ("conferences", "conferences.html", "会议指南", "bar-chart"),
+        ("reports", "reports.html", "技术报告", "tags"),
+        ("history", "history.html", "历史归档", "clock-history"),
+    )
+    links = []
+    for key, href, label, glyph in entries:
+        current = ' aria-current="page"' if key == active else ""
+        links.append(f'<a class="site-nav-link" href="{site_prefix}{href}"{current}>'
+                     f'{icon(glyph)}<span>{label}</span></a>')
     page = f'''<!doctype html>
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f5ef">
-  <title>{title} · Daily arXiv</title>
-  <link rel="stylesheet" href="{site_prefix}assets/digest.css">
-  <script src="{site_prefix}assets/digest.js" defer></script>
+  <meta name="theme-color" content="#f1f6f8">
+  <title>{escape(title)} · Daily arXiv</title>
+  <link rel="stylesheet" href="{site_prefix}assets/digest.css?v=guide-1">
+  <script src="{site_prefix}assets/digest.js?v=guide-1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#content">跳到内容</a>
-  <header class="site-header" id="top">
+  <header class="site-header">
     <div class="page-shell header-inner">
       <a class="site-brand" href="{site_prefix}index.html">
         <span class="brand-mark">{icon("journal-text")}</span>
         <span>Daily <strong>arXiv</strong></span>
       </a>
-      <nav class="header-nav" aria-label="日报导航">
-        <a class="archive-link" href="{site_prefix}history.html">{icon("clock-history")} <span>历史归档</span></a>
-        {date_control}
-      </nav>
+      <form class="header-search" action="{site_prefix}search.html" role="search">
+        {icon("search")}
+        <input type="search" name="q" aria-label="搜索往期论文标题" placeholder="搜索往期论文标题" maxlength="160" required>
+        <button type="submit">搜索</button>
+      </form>
+      <a class="header-source" href="https://github.com/tyutcxj/Daily-Paper-Digest">{icon("github")}<span>GitHub</span></a>
     </div>
   </header>
-  <main class="page-shell" id="content">
-    {main}
-  </main>
+  <div class="page-shell workspace">
+    <aside class="site-rail">
+      <nav class="site-nav" aria-label="日报导航">{"".join(links)}</nav>
+    </aside>
+    <main class="workspace-content" id="content">{main}</main>
+  </div>
   {dialogs}
   <footer class="site-footer">
     <div class="page-shell footer-inner">
@@ -240,49 +294,164 @@ def page_html(title, site_prefix, main, date_control="", dialogs=""):
     return "\n".join(line.rstrip(" \t\r") for line in page.split("\n")) + "\n"
 
 
+def filters_html(counts, total):
+    if not counts:
+        return ""
+    buttons = [f'<button class="filter-chip" type="button" data-filter="" aria-pressed="true">'
+               f'全部 <span>{total}</span></button>']
+    buttons.extend(
+        f'<button class="filter-chip" type="button" data-filter="{escape(group)}" aria-pressed="false">'
+        f'{escape(ARXIV_LABELS.get(group, group))} <span>{count}</span></button>'
+        for group, count in counts.items()
+    )
+    return f'<div class="filter-controls" role="group" aria-label="按类别筛选">{"".join(buttons)}</div>'
+
+
 def generate_html(papers, summaries, analysis, today=None, all_dates=None, is_daily_page=False):
     day = date.fromisoformat(today) if today else date.today()
     today = day.isoformat()
+    all_dates = all_dates or []
     site_prefix = "../" if is_daily_page else ""
     daily_prefix = "" if is_daily_page else "daily/"
     summaries_by_id = {item["paper_id"]: item.get("summary") or ""
                        for item in (summaries or []) if item.get("paper_id")}
-    ranked = sorted(papers, key=lambda paper: relevance(paper) if relevance(paper) is not None else -float("inf"),
-                    reverse=True)
     cards = []
     dialogs = []
-    for index, paper in enumerate(ranked):
+    for index, paper in enumerate(sorted(papers, key=rank_key, reverse=True)):
         card, dialog = paper_markup(paper, summaries_by_id.get(paper.get("id"), ""), index)
         cards.append(card)
         dialogs.append(dialog)
     paper_cards = "".join(cards) or '<p class="empty-note">本期暂无论文</p>'
-    insights, category_count = insights_html(papers, analysis or {}, site_prefix)
+    counts = Counter(category for paper in papers
+                     for category in dict.fromkeys(paper.get("categories") or []))
+    insights = insights_html(papers, analysis or {}, site_prefix, counts)
     ranking_label = ""
     if any(paper.get("relevance_source") == "zotero" for paper in papers):
-        ranking_label = "<span>按 Zotero 相关度</span>"
+        ranking_label = "<span>按 Zotero 相关度排序</span>"
     elif any(relevance(paper) is not None for paper in papers):
-        ranking_label = "<span>按相关度降序</span>"
-    directions = f'<span><strong>{category_count}</strong> 个研究方向</span>' if category_count else ""
+        ranking_label = "<span>按相关度排序</span>"
     weekday = "一二三四五六日"[day.weekday()]
+    trail = f'<a href="{site_prefix}index.html">论文导览</a> <span aria-hidden="true">/</span> 每日论文'
     main = f'''
-    <section class="hero" aria-labelledby="issue-heading">
-      <div class="hero-copy">
-        <p class="hero-date"><time datetime="{today}">{day:%Y.%m.%d}</time> <span>星期{weekday}</span></p>
-        <h1 id="issue-heading">每日论文<span>精选</span></h1>
-        <p class="hero-description">从 arXiv 追踪与你研究方向相关的论文。</p>
-        <div class="hero-stats"><span><strong>{len(papers)}</strong> 篇论文</span>{directions}</div>
-      </div>
-      <div class="hero-media"><img src="{site_prefix}assets/digest-cover.webp" alt="" fetchpriority="high"></div>
-    </section>
+    {page_heading("每日论文", trail=trail)}
+    <div class="issue-toolbar">
+      <p class="issue-meta"><time datetime="{today}">{day:%Y-%m-%d}</time><span>星期{weekday}</span>
+        <span>{len(papers)} 篇论文</span>{ranking_label}</p>
+      {date_navigation(all_dates, today, daily_prefix)}
+    </div>
     <div class="digest-layout">
-      <section class="paper-section" aria-labelledby="paper-heading">
-        <div class="section-heading"><h2 id="paper-heading">本期论文</h2>{ranking_label}</div>
+      <section class="paper-section" aria-labelledby="paper-heading" data-filter-panel>
+        <div class="section-heading"><h2 id="paper-heading">本期论文</h2></div>
+        {filters_html(counts, len(papers))}
         <div class="paper-grid">{paper_cards}</div>
       </section>
       {insights}
     </div>'''
-    return page_html(f"{today} 每日论文", site_prefix, main,
-                     date_selector(all_dates, today, daily_prefix), "".join(dialogs))
+    return page_html(f"{today} 每日论文", site_prefix, main, active="daily",
+                     latest_day=all_dates[0]["date"] if all_dates else today, dialogs="".join(dialogs))
+
+
+def conference_card(entry, tone, *, filterable=False):
+    field = escape(entry["field"])
+    attributes = f' data-filter-item data-groups="{field}"' if filterable else ""
+    venue = external_url(entry["url"])
+    proceedings = external_url(entry.get("proceedings_url"))
+    proceedings_link = (f'<a href="{proceedings}" target="_blank" rel="noopener">'
+                        f'论文集 {icon("arrow-up-right")}</a>') if proceedings else ""
+    return f'''
+      <article class="catalog-card conference-card" data-tone="{tone}"{attributes}>
+        <div class="catalog-card-meta"><span class="catalog-badge">{field}</span></div>
+        <h3>{escape(entry["name"])}</h3>
+        <p class="catalog-name">{escape(entry["full_name"])}</p>
+        <p class="catalog-description">{escape(entry["description"])}</p>
+        <div class="catalog-links"><a href="{venue}" target="_blank" rel="noopener">官网 {icon("arrow-up-right")}</a>
+          {proceedings_link}</div>
+      </article>'''
+
+
+def report_card(entry, *, filterable=False):
+    family = escape(entry["family"])
+    attributes = f' data-filter-item data-groups="{family}"' if filterable else ""
+    url = external_url(entry["url"])
+    return f'''
+      <article class="catalog-card report-card"{attributes}>
+        <div class="catalog-card-meta"><span class="catalog-badge">{family}</span>
+          <time datetime="{entry["year"]}">{entry["year"]}</time></div>
+        <h3>{escape(entry["title"])}</h3>
+        <p class="catalog-name">{escape(entry["organization"])}</p>
+        <p class="catalog-description">{escape(entry["description"])}</p>
+        <div class="catalog-links"><a href="{url}" target="_blank" rel="noopener">
+          阅读报告 {icon("arrow-up-right")}</a></div>
+      </article>'''
+
+
+def conference_cards(entries, *, filterable=False):
+    fields = list(dict.fromkeys(entry["field"] for entry in entries))
+    return "".join(conference_card(entry, fields.index(entry["field"]), filterable=filterable)
+                   for entry in entries)
+
+
+def catalog_html(entries, latest_day, *, conferences):
+    title = "会议指南" if conferences else "技术报告"
+    description = ("按研究方向查阅会议官网和论文集。" if conferences else
+                   "按模型系列阅读技术报告与官方模型卡，查看训练方法、评测与能力边界。")
+    groups = Counter(entry["field" if conferences else "family"] for entry in entries)
+    cards = conference_cards(entries, filterable=True) if conferences else "".join(
+        report_card(entry, filterable=True) for entry in entries
+    )
+    trail = f'<a href="index.html">论文导览</a> <span aria-hidden="true">/</span> {title}'
+    main = f'''
+      {page_heading(title, description, trail)}
+      <section data-filter-panel aria-label="{title}">
+        {filters_html(groups, len(entries))}
+        <div class="catalog-grid {"conference-grid" if conferences else "report-grid"}">{cards}</div>
+      </section>'''
+    return page_html(title, "", main, active="conferences" if conferences else "reports", latest_day=latest_day)
+
+
+def by_first_group(entries, field, limit):
+    selected = {}
+    for entry in entries:
+        selected.setdefault(entry[field], entry)
+    return list(selected.values())[:limit]
+
+
+def site_guide(papers, issue, conferences, reports):
+    latest_day = issue["date"]
+    picks = []
+    for index, paper in enumerate(sorted(papers, key=rank_key, reverse=True)[:3]):
+        picks.append(f'<li><a href="daily/{latest_day}.html#entry-{index}">{escape(paper["title"])}</a></li>')
+    conference_preview = by_first_group(conferences, "field", 4)
+    report_preview = by_first_group(sorted(reports, key=lambda item: item["year"], reverse=True), "family", 3)
+    conference_markup = conference_cards(conference_preview)
+    report_markup = "".join(report_card(entry) for entry in report_preview)
+    main = f'''
+      {page_heading("论文导览", "浏览 arXiv 研究日报、会议论文集与模型技术报告。")}
+      <section class="guide-feature" aria-labelledby="latest-heading">
+        <div class="feature-copy">
+          <p class="feature-date">{icon("calendar3")} <time datetime="{latest_day}">{latest_day}</time></p>
+          <h2 id="latest-heading">最新一期日报</h2>
+          <p class="feature-meta">{issue["count"]} 篇论文 · AI 摘要与 PDF</p>
+          <div class="feature-actions">
+            <a class="primary-action" href="daily/{latest_day}.html">阅读本期 {icon("arrow-right")}</a>
+            <a class="secondary-action" href="history.html">往期归档</a>
+          </div>
+        </div>
+        <div class="feature-papers">
+          <h3>本期精选</h3><ol>{"".join(picks)}</ol>
+        </div>
+      </section>
+      <section class="guide-section" aria-labelledby="guide-conferences">
+        <div class="section-heading"><h2 id="guide-conferences">会议指南</h2>
+          <a class="section-link" href="conferences.html">查看全部 {icon("arrow-right")}</a></div>
+        <div class="catalog-grid conference-grid">{conference_markup}</div>
+      </section>
+      <section class="guide-section" aria-labelledby="guide-reports">
+        <div class="section-heading"><h2 id="guide-reports">技术报告</h2>
+          <a class="section-link" href="reports.html">查看全部 {icon("arrow-right")}</a></div>
+        <div class="catalog-grid report-grid">{report_markup}</div>
+      </section>'''
+    return page_html("论文导览", "", main, active="guide", latest_day=latest_day)
 
 
 def generate_history_html(all_dates):
@@ -301,20 +470,36 @@ def generate_history_html(all_dates):
         )
         month_sections.append(f'<section class="archive-month"><h2>{month}</h2>'
                               f'<div class="archive-grid">{cards}</div></section>')
-    archive = "".join(month_sections)
+    main = page_heading("历史归档", f"共 {len(all_dates)} 期日报，按月份浏览。") + "".join(month_sections)
+    return page_html("历史归档", "", main, active="history", latest_day=all_dates[0]["date"] if all_dates else None)
+
+
+def search_entries(issues):
+    entries = {}
+    for day, papers in issues:
+        for index, paper in enumerate(sorted(papers, key=rank_key, reverse=True)):
+            title = " ".join((paper.get("title") or "").split())
+            if title:
+                entries.setdefault(title.casefold(), {
+                    "title": title, "date": day, "categories": paper.get("categories") or [],
+                    "href": f"daily/{day}.html#entry-{index}",
+                })
+    return list(entries.values())
+
+
+def generate_search_html(latest_day):
     main = f'''
-      <section class="archive-head">
-        <h1>历史归档</h1>
-        <p>共 {len(all_dates)} 期论文日报</p>
-      </section>
-      {archive}'''
-    return page_html("历史归档", "", main)
+      {page_heading("搜索论文", "按标题关键词搜索已收录的 arXiv 论文。")}
+      <p class="search-summary" id="search-summary" role="status"></p>
+      <ul class="search-results" id="search-results" data-source="data/paper-search.json"></ul>'''
+    return page_html("搜索论文", "", main, active="search", latest_day=latest_day)
 
 
 def main():
     papers_dir = Path("data/papers")
     summaries_dir = Path("data/summaries")
     analysis_dir = Path("data/analysis")
+    config_dir = Path(__file__).resolve().parent / "config"
     docs_dir = Path("docs")
     daily_dir = docs_dir / "daily"
     images_dir = docs_dir / "data/analysis"
@@ -330,8 +515,10 @@ def main():
         print("未找到论文数据")
         return
 
+    conferences = load_json(config_dir / "conference_guide.json") or []
+    reports = load_json(config_dir / "model_reports.json") or []
     all_dates = [{"date": day, "count": len(papers)} for day, papers in issues]
-    for index, (day, papers) in enumerate(issues):
+    for day, papers in issues:
         date_key = day.replace("-", "")
         summaries = load_json(summaries_dir / f"summaries_{day}.json") or []
         analysis = {}
@@ -342,12 +529,20 @@ def main():
         analysis["wordcloud_path"] = publish_wordcloud(analysis.get("wordcloud_path"), date_key, images_dir)
         daily = generate_html(papers, summaries, analysis, today=day, all_dates=all_dates, is_daily_page=True)
         (daily_dir / f"{day}.html").write_text(daily, encoding="utf-8", newline="\n")
-        if index == 0:
-            latest = generate_html(papers, summaries, analysis, today=day, all_dates=all_dates)
-            (docs_dir / "index.html").write_text(latest, encoding="utf-8", newline="\n")
 
-    (docs_dir / "history.html").write_text(generate_history_html(all_dates), encoding="utf-8", newline="\n")
-    print(f"生成完成，共 {len(all_dates)} 期日报")
+    latest_day, latest_papers = issues[0]
+    pages = {
+        "index.html": site_guide(latest_papers, all_dates[0], conferences, reports),
+        "history.html": generate_history_html(all_dates),
+        "conferences.html": catalog_html(conferences, latest_day, conferences=True),
+        "reports.html": catalog_html(reports, latest_day, conferences=False),
+        "search.html": generate_search_html(latest_day),
+    }
+    for name, html in pages.items():
+        (docs_dir / name).write_text(html, encoding="utf-8", newline="\n")
+    index = json.dumps(search_entries(issues), ensure_ascii=False, separators=(",", ":"))
+    (docs_dir / "data/paper-search.json").write_text(index + "\n", encoding="utf-8", newline="\n")
+    print(f"生成完成，共 {len(all_dates)} 期日报、{len(conferences)} 个会议和 {len(reports)} 篇技术报告")
 
 
 if __name__ == "__main__":
