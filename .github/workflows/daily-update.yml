@@ -5,18 +5,24 @@ on:
   schedule:
     - cron: '0 1 * * *'
 
-  # 允许手动触发
   workflow_dispatch:
-
-# 设置权限
-permissions:
-  contents: write
-  pages: write
-  id-token: write
+    inputs:
+      publish_only:
+        description: '仅发布已提交的网页，跳过论文更新'
+        type: boolean
+        default: false
 
 jobs:
-  update-and-deploy:
+  update-and-upload:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pages: read
+    env:
+      PAGES_ARTIFACT_NAME: github-pages-${{ github.run_attempt }}
+    outputs:
+      artifact_name: ${{ env.PAGES_ARTIFACT_NAME }}
+      artifact_id: ${{ steps.upload.outputs.artifact_id }}
 
     steps:
       # 检出代码
@@ -25,18 +31,21 @@ jobs:
 
       # 设置 Python
       - name: Set up Python
+        if: ${{ !inputs.publish_only }}
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
 
       # 安装依赖
       - name: Install dependencies
+        if: ${{ !inputs.publish_only }}
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
       # 创建 .env 文件
       - name: Create .env file
+        if: ${{ !inputs.publish_only }}
         run: |
           echo "OPENAI_API_KEY=${{ secrets.OPENAI_API_KEY }}" >> .env
           echo "OPENAI_BASE_URL=${{ secrets.OPENAI_BASE_URL }}" >> .env
@@ -45,18 +54,22 @@ jobs:
 
       # 等待一段时间避免 arXiv API 限流
       - name: Wait before fetching
+        if: ${{ !inputs.publish_only }}
         run: sleep 30
 
       # 运行主程序获取论文
       - name: Run daily update
+        if: ${{ !inputs.publish_only }}
         run: python main.py
 
       # 生成静态网页
       - name: Generate static page
+        if: ${{ !inputs.publish_only }}
         run: python generate_static.py
 
       # 提交数据和网页到仓库
       - name: Commit and push
+        if: ${{ !inputs.publish_only }}
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
@@ -72,15 +85,61 @@ jobs:
             git push
           fi
 
-      # 部署到 GitHub Pages
       - name: Setup Pages
         uses: actions/configure-pages@v4
 
       - name: Upload artifact
+        id: upload
         uses: actions/upload-pages-artifact@v3
         with:
+          name: ${{ env.PAGES_ARTIFACT_NAME }}
           path: './docs'
+
+  deploy:
+    needs: update-and-upload
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Wait for Pages artifact
+        env:
+          ARTIFACT_NAME: ${{ needs.update-and-upload.outputs.artifact_name }}
+          ARTIFACT_ID: ${{ needs.update-and-upload.outputs.artifact_id }}
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          if [[ -z "$ARTIFACT_NAME" || -z "$ARTIFACT_ID" ]]; then
+            echo "::error::The upload did not return a Pages artifact name and ID."
+            exit 1
+          fi
+
+          artifact_url="$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=$ARTIFACT_NAME"
+          for attempt in {1..6}; do
+            if artifacts=$(curl --fail --silent --show-error --max-time 8 \
+                  --header "Authorization: Bearer $GH_TOKEN" "$artifact_url") &&
+                jq -e --arg id "$ARTIFACT_ID" \
+                  '[.artifacts[] | select(.expired == false) | .id | tostring] == [$id]' \
+                  <<< "$artifacts" > /dev/null; then
+              echo "Pages artifact $ARTIFACT_NAME ($ARTIFACT_ID) is available."
+              exit 0
+            fi
+
+            echo "Pages artifact $ARTIFACT_NAME is not visible yet (attempt $attempt/6)."
+            if [[ "$attempt" -lt 6 ]]; then
+              sleep 5
+            fi
+          done
+
+          echo "::error::The uploaded Pages artifact did not become visible."
+          exit 1
 
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: ${{ needs.update-and-upload.outputs.artifact_name }}
