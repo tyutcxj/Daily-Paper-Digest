@@ -435,6 +435,7 @@
     }
   },
   "article-4cd8fde22db0b147": {
+    "analysis_version": 1,
     "attempted_on": "2026-12-03",
     "entry": {
       "date": "2025",
@@ -448,6 +449,21 @@
     "kind": "reports",
     "material": {
       "abstract": "General reasoning represents a long-standing and formidable challenge in artificial intelligence. Recent breakthroughs, exemplified by large language models (LLMs) and chain-of-thought prompting, have achieved…",
+      "analysis": {
+        "limitations": [
+          "论文指出，这一版本的结构化输出和工具调用能力仍有限。复杂问题的长推理还会增加推理成本。"
+        ],
+        "methods": [
+          "R1-Zero 直接从 DeepSeek-V3-Base 开始使用 GRPO，依据答案正确性和输出格式给予规则奖励。",
+          "R1 引入少量冷启动数据，随后进行推理强化学习、拒绝采样与监督微调，再进行覆盖通用任务的强化学习。"
+        ],
+        "overview": "报告对比了直接强化学习训练的 DeepSeek-R1-Zero 与多阶段训练的 DeepSeek-R1，并评估能否把推理能力蒸馏到更小的模型。",
+        "question": "可验证的奖励能否让基座模型学会更强的数学和编程推理？训练流程如何同时改善推理能力、输出可读性和指令遵循？",
+        "results": [
+          "作者报告的 DeepSeek-R1 单次作答成绩为 AIME 2024 Pass@1 79.8%、MATH-500 Pass@1 97.3%。",
+          "作者还将 R1 生成的推理数据用于微调 Qwen、Llama 底座的较小模型，并报告了蒸馏模型在数学和代码任务上的成绩。"
+        ]
+      },
       "authors": [
         "DeepSeek-AI",
         "Guo, Daya",
