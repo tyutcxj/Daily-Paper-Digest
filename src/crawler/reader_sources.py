@@ -86,6 +86,39 @@ def load_reader_source(entry):
     return source
 
 
+def reusable_abstract(url):
+    """Recognize official abstract metadata with established reuse terms."""
+    if not isinstance(url, str):
+        return False
+    try:
+        parsed = urlsplit(url)
+        if parsed.scheme != "https" or parsed.username is not None or parsed.password is not None:
+            return False
+    except ValueError:
+        return False
+    if parsed.hostname == "arxiv.org":
+        return parsed.path.startswith("/abs/") and bool(arxiv_key(url))
+    if parsed.hostname == "proceedings.mlr.press":
+        return bool(re.fullmatch(r"/v\d+/[^/]+\.html", parsed.path))
+    if parsed.hostname == "aclanthology.org":
+        match = re.fullmatch(r"/(20\d{2})\.[\w.-]+/?", parsed.path)
+        return bool(match and int(match[1]) >= 2016)
+    return False
+
+
+def load_full_reader_abstract(url):
+    if not reusable_abstract(url):
+        return {}
+    metadata, _ = _document(url)
+    if metadata.get("abstract") and reusable_abstract(metadata.get("abstract_url")):
+        return {
+            "abstract": metadata["abstract"],
+            "abstract_full": True,
+            "abstract_url": metadata["abstract_url"],
+        }
+    return {}
+
+
 def _allowed(url):
     if not isinstance(url, str):
         return False
@@ -180,7 +213,7 @@ def _document(url):
     if not abstract:
         abstract = _following_text(page, "Abstract")
     if abstract:
-        result["abstract"] = abstract[:6000]
+        result.update(abstract=abstract, abstract_url=target)
 
     pdf_candidates = [urljoin(target, item) for item in _meta(page, "citation_pdf_url")]
     if not pdf_candidates and hostname == "arxiv.org" and (identifier := arxiv_key(target)):

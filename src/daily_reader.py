@@ -4,8 +4,6 @@ import re
 from datetime import date
 from urllib.parse import unquote, urlsplit
 
-from .catalog_entries import abstract_excerpt
-
 ARXIV_ID = re.compile(r"(\d{4}\.\d{4,5}|[a-z-]+(?:\.[a-z]{2})?/\d{7})(v\d+)?", re.IGNORECASE)
 ARXIV_HOSTS = {"arxiv.org", "www.arxiv.org", "export.arxiv.org"}
 ARXIV_PATHS = {"abs", "pdf", "html", "e-print"}
@@ -54,7 +52,7 @@ def daily_reader(paper, summary, issue_date, index):
         "issue_date": issue_date,
         "paper_anchor": f"entry-{index}",
     }
-    material = {"abstract": abstract_excerpt(abstract)}
+    material = {"abstract": abstract, "abstract_full": bool(abstract)}
     if reference:
         material.update(pdf_url=f"https://arxiv.org/pdf/{reference}", pdf_mode="frame")
     if isinstance(summary, dict):

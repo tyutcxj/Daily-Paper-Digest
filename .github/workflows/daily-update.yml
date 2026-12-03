@@ -75,12 +75,13 @@ jobs:
 
       - name: Refresh article reading guides
         id: readings
-        if: ${{ !inputs.publish_only && !inputs.rebuild_site }}
+        if: ${{ !inputs.publish_only }}
         continue-on-error: true
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           OPENAI_BASE_URL: ${{ secrets.OPENAI_BASE_URL }}
           READERS_RETRY: ${{ inputs.readers_only }}
+          READERS_ABSTRACTS_ONLY: ${{ inputs.rebuild_site }}
         run: python -m src.crawler.research_readings
 
       - name: Backfill missing daily reading guides
@@ -92,18 +93,24 @@ jobs:
           OPENAI_BASE_URL: ${{ secrets.OPENAI_BASE_URL }}
         run: python -m src.summarizer.daily_reader_backfill
 
+      - name: Prepare licensed paper cover images
+        id: card_media
+        if: ${{ !inputs.publish_only }}
+        continue-on-error: true
+        run: python -m src.crawler.card_media
+
       # 生成静态网页
       - name: Generate static page
-        if: ${{ (inputs.rebuild_site && !inputs.publish_only) || steps.update.outputs.issue_created == 'true' }}
+        if: ${{ (inputs.rebuild_site && !inputs.publish_only) || steps.update.outputs.issue_created == 'true' || steps.card_media.outputs.changed == 'true' }}
         run: python generate_static.py
 
       - name: Refresh conference and report pages
-        if: ${{ (steps.update.outputs.catalog_changed == 'true' || steps.readings.outputs.changed == 'true') && steps.update.outputs.issue_created != 'true' }}
+        if: ${{ !inputs.rebuild_site && steps.card_media.outputs.changed != 'true' && steps.update.outputs.issue_created != 'true' && (steps.update.outputs.catalog_changed == 'true' || steps.readings.outputs.changed == 'true') }}
         run: python generate_static.py --catalog-only
 
       # 提交数据和网页到仓库
       - name: Commit and push
-        if: ${{ (inputs.rebuild_site && !inputs.publish_only) || steps.update.outputs.state_saved == 'true' || steps.update.outputs.catalog_changed == 'true' || steps.readings.outputs.changed == 'true' }}
+        if: ${{ (inputs.rebuild_site && !inputs.publish_only) || steps.update.outputs.state_saved == 'true' || steps.update.outputs.catalog_changed == 'true' || steps.readings.outputs.changed == 'true' || steps.card_media.outputs.changed == 'true' }}
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
@@ -114,8 +121,11 @@ jobs:
           if [[ "$ISSUE_CREATED" == "true" ]]; then
             git add data/papers/ data/summaries/
           fi
-          if [[ "$ISSUE_CREATED" == "true" || "$REBUILD_SITE" == "true" ]]; then
+          if [[ "$ISSUE_CREATED" == "true" || "$REBUILD_SITE" == "true" || "$CARD_MEDIA_CHANGED" == "true" ]]; then
             git add docs/
+          fi
+          if [[ "$CARD_MEDIA_CHANGED" == "true" ]]; then
+            git add data/card_media.json
           fi
           if [[ "$DAILY_GUIDES_CHANGED" == "true" ]]; then
             git add data/daily_reader_guides.json
@@ -138,6 +148,8 @@ jobs:
               git commit -m "Daily update: ${DATE}"
             elif [[ "$REBUILD_SITE" == "true" ]]; then
               git commit -m "Rebuild daily reading pages: ${DATE}"
+            elif [[ "$CARD_MEDIA_CHANGED" == "true" ]]; then
+              git commit -m "Refresh paper card covers: ${DATE}"
             elif [[ "$CATALOG_CHANGED" == "true" || "$READINGS_CHANGED" == "true" ]]; then
               git commit -m "Refresh research catalog and reading guides: ${DATE}"
             else
@@ -151,14 +163,15 @@ jobs:
           CATALOG_CHANGED: ${{ steps.update.outputs.catalog_changed }}
           READINGS_CHANGED: ${{ steps.readings.outputs.changed }}
           DAILY_GUIDES_CHANGED: ${{ steps.daily_guides.outputs.changed }}
+          CARD_MEDIA_CHANGED: ${{ steps.card_media.outputs.changed }}
           REBUILD_SITE: ${{ inputs.rebuild_site }}
 
       - name: Setup Pages
-        if: ${{ inputs.publish_only || inputs.rebuild_site || steps.update.outputs.issue_created == 'true' || steps.update.outputs.catalog_changed == 'true' || steps.readings.outputs.changed == 'true' }}
+        if: ${{ inputs.publish_only || inputs.rebuild_site || steps.update.outputs.issue_created == 'true' || steps.update.outputs.catalog_changed == 'true' || steps.readings.outputs.changed == 'true' || steps.card_media.outputs.changed == 'true' }}
         uses: actions/configure-pages@v4
 
       - name: Upload artifact
-        if: ${{ inputs.publish_only || inputs.rebuild_site || steps.update.outputs.issue_created == 'true' || steps.update.outputs.catalog_changed == 'true' || steps.readings.outputs.changed == 'true' }}
+        if: ${{ inputs.publish_only || inputs.rebuild_site || steps.update.outputs.issue_created == 'true' || steps.update.outputs.catalog_changed == 'true' || steps.readings.outputs.changed == 'true' || steps.card_media.outputs.changed == 'true' }}
         id: upload
         uses: actions/upload-pages-artifact@v3
         with:

@@ -5,6 +5,7 @@ import logging
 import os
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime
+from urllib.parse import urlsplit
 from zoneinfo import ZoneInfo
 
 from src.catalog_entries import (
@@ -18,7 +19,7 @@ from src.catalog_entries import (
 from src.summarizer.catalog_analysis import ANALYSIS_VERSION, CatalogAnalyzer
 from src.utils import load_config, setup_logging
 
-from .reader_sources import load_reader_source
+from .reader_sources import load_full_reader_abstract, load_reader_source, reusable_abstract
 
 logger = logging.getLogger(__name__)
 BASIS_PRIORITY = {"abstract": 1, "official_page": 2, "full_text": 3}
@@ -51,7 +52,9 @@ def _read_target(target, previous, analyzer, today):
         logger.warning("原文提取暂不可用（%s）", type(error).__name__)
         source = {}
 
-    if source.get("abstract"):
+    if source.get("abstract") and reusable_abstract(source.get("abstract_url")):
+        material.update(abstract=source["abstract"], abstract_full=True, abstract_url=source["abstract_url"])
+    elif source.get("abstract") and not material.get("abstract_full"):
         material["abstract"] = abstract_excerpt(source["abstract"])
     if source.get("authors"):
         material["authors"] = source["authors"]
@@ -84,11 +87,47 @@ def _read_target(target, previous, analyzer, today):
     return {**record, "material": material}
 
 
-def refresh_readings(targets, analyzer, today, *, path=READINGS_PATH, batch_limit=24, retry_incomplete=False):
+def _update_full_abstracts(records, targets, today):
+    tasks = {}
+    with ThreadPoolExecutor(max_workers=3) as executor:
+        for key, target in targets.items():
+            if key not in records:
+                continue
+            record = records[key]
+            material = record.get("material", {})
+            last_check = record.get("abstract_checked_on")
+            if material.get("abstract_full") or (last_check and (today - date.fromisoformat(last_check)).days < 7):
+                continue
+            url = target["entry"]["url"]
+            if not reusable_abstract(url) and material.get("published_pdf_url") and material.get("pdf_url"):
+                preprint = urlsplit(material["pdf_url"])
+                if preprint.hostname == "arxiv.org" and preprint.path.startswith("/pdf/"):
+                    url = f"https://arxiv.org/abs/{preprint.path.removeprefix('/pdf/').removesuffix('.pdf')}"
+            if reusable_abstract(url):
+                tasks[key] = executor.submit(load_full_reader_abstract, url)
+
+        for key, task in tasks.items():
+            record = records[key]
+            try:
+                full = task.result()
+            except Exception as error:
+                logger.warning("原文摘要暂不可补全（%s）", type(error).__name__)
+                full = {}
+            records[key] = {
+                **record,
+                "abstract_checked_on": today.isoformat(),
+                "material": {**record.get("material", {}), **full},
+            }
+
+
+def refresh_readings(targets, analyzer, today, *, path=READINGS_PATH, batch_limit=24,
+                     retry_incomplete=False, abstracts_only=False):
     """Keep existing links valid and cap how many new guides are analyzed per run."""
     current = _load(path)
     updated = current.copy()
-    due = [key for key in targets if _needs_refresh(current.get(key), today, retry_incomplete)]
+    due = [] if abstracts_only else [
+        key for key in targets if _needs_refresh(current.get(key), today, retry_incomplete)
+    ]
     due.sort(key=lambda key: key in current)
     with ThreadPoolExecutor(max_workers=3) as executor:
         tasks = {
@@ -109,8 +148,11 @@ def refresh_readings(targets, analyzer, today, *, path=READINGS_PATH, batch_limi
                 "entry": {field: target["entry"][field] for field in ENTRY_FIELDS if target["entry"].get(field)},
             }
 
+    _update_full_abstracts(updated, targets, today)
     summarized = sum(bool(updated.get(key, {}).get("material", {}).get("analysis")) for key in targets)
-    logger.info("当前站内阅读：%d 篇，已生成中文导读 %d 篇", len(targets), summarized)
+    full_abstracts = sum(bool(updated.get(key, {}).get("material", {}).get("abstract_full")) for key in targets)
+    logger.info("当前站内阅读：%d 篇，已生成中文导读 %d 篇，完整原文摘要 %d 篇",
+                len(targets), summarized, full_abstracts)
     if updated == current:
         return False
 
@@ -127,13 +169,16 @@ def main():
     targets = reader_targets(_load(RECOMMENDATIONS_PATH), _load(CONFIGURED_REPORTS))
     if not targets:
         return
-    try:
-        analyzer = CatalogAnalyzer(config.get("llm", {}))
-    except Exception as error:
-        logger.warning("导读模型暂不可用（%s），继续获取公开原文信息", type(error).__name__)
-        analyzer = None
+    abstracts_only = os.getenv("READERS_ABSTRACTS_ONLY") == "true"
+    analyzer = None
+    if not abstracts_only:
+        try:
+            analyzer = CatalogAnalyzer(config.get("llm", {}))
+        except Exception as error:
+            logger.warning("导读模型暂不可用（%s），继续获取公开原文信息", type(error).__name__)
     today = datetime.now(ZoneInfo("Asia/Shanghai")).date()
-    if refresh_readings(targets, analyzer, today, retry_incomplete=os.getenv("READERS_RETRY") == "true"):
+    if refresh_readings(targets, analyzer, today, retry_incomplete=os.getenv("READERS_RETRY") == "true",
+                        abstracts_only=abstracts_only):
         if output := os.getenv("GITHUB_OUTPUT"):
             with open(output, "a", encoding="utf-8") as status:
                 status.write("changed=true\n")

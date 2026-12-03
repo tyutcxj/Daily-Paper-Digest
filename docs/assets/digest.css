@@ -553,9 +553,9 @@ button, select, input { font: inherit; }
 }
 
 .recommendation-card {
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-  gap: 5px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
   min-width: 0;
   padding: 10px 12px;
   border: 1px solid var(--line);
@@ -585,7 +585,75 @@ button, select, input { font: inherit; }
 .recommendation-card a { text-decoration: none; }
 .recommendation-card a:hover { color: var(--blue); text-decoration: underline; }
 .recommendation-card h3 i { color: var(--blue); font-size: 11px; }
-.recommendation-link { justify-self: start; color: var(--blue); font-size: 12px; font-weight: 690; }
+.recommendation-link {
+  align-self: flex-start;
+  margin-top: auto;
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 690;
+}
+
+.card-figure {
+  overflow: hidden;
+  margin: 8px 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #f4f7f8;
+}
+
+.card-figure img {
+  display: block;
+  width: 100%;
+  height: clamp(130px, 18vw, 218px);
+  padding: 7px;
+  object-fit: contain;
+}
+
+.card-figure figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 8px;
+  padding: 5px 8px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  background: var(--white);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.card-figure-position { font-weight: 720; }
+
+.card-figure-author { overflow-wrap: anywhere; }
+
+.card-figure-credits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 8px;
+}
+
+.card-figure-credits a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.card-reading-note {
+  margin: 5px 0 9px;
+  padding: 7px 9px;
+  border-left: 2px solid #9fc8c6;
+  border-radius: 0 5px 5px 0;
+  color: #334e5d;
+  background: #f1f7f8;
+  font-size: 13px;
+  line-height: 1.56;
+  overflow-wrap: anywhere;
+}
+
+.card-reading-note strong {
+  margin-inline-end: 3px;
+  color: var(--blue);
+  font-size: 12px;
+}
 
 .issue-toolbar {
   display: flex;

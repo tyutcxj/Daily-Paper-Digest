@@ -25,7 +25,7 @@ BASIS_LABELS = {
 def reader_assets(site_prefix):
     prefix = escape(site_prefix)
     return (
-        f'  <link rel="stylesheet" href="{prefix}assets/reader.css?v=1">\n'
+        f'  <link rel="stylesheet" href="{prefix}assets/reader.css?v=2">\n'
         f'  <script src="{prefix}assets/reader.js?v=1" defer></script>\n'
     )
 
@@ -47,7 +47,9 @@ def reader_markup(entry, material, *, kind):
     author_names = "、".join(filter(None, map(_text, authors))) if isinstance(authors, (tuple, list)) else ""
     authors_markup = f'<p class="reader-authors">{author_names}</p>' if author_names else ""
     abstract = _text(material.get("abstract"))
+    abstract_label = "原文摘要" if material.get("abstract_full") else "摘要摘录"
     source = _external_url(entry.get("url"))
+    abstract_source = _external_url(material.get("abstract_url")) or source
     pdf = _external_url(material.get("pdf_url"))
     published_pdf = _external_url(material.get("published_pdf_url"))
     pdf_mode = material.get("pdf_mode")
@@ -74,7 +76,8 @@ def reader_markup(entry, material, *, kind):
           <button type="button" data-reader-show="guide" aria-controls="reader-guide" aria-pressed="true">{guide_label}</button>
         </div>
         <div class="reader-layout">
-          {_source_panel(pdf, source, abstract, pdf_mode=pdf_mode, published_pdf=published_pdf)}
+          {_source_panel(pdf, source, abstract, pdf_mode=pdf_mode, published_pdf=published_pdf,
+                        abstract_label=abstract_label, abstract_source=abstract_source)}
           {_guide_panel(material, daily=daily, guide_label=guide_label)}
         </div>
       </article>"""
@@ -98,16 +101,19 @@ def _reader_backlink(entry, kind):
     return f"../daily/{issue}.html{fragment}", "每日论文"
 
 
-def _source_panel(pdf, source, abstract, *, pdf_mode, published_pdf):
+def _source_panel(pdf, source, abstract, *, pdf_mode, published_pdf, abstract_label, abstract_source):
     embed_pdf = pdf and pdf_mode in {"frame", "fetch"}
     abstract_markup = ""
+    abstract_link = _link(abstract_source, "摘要来源", "box-arrow-up-right") if abstract_source else ""
     if abstract and pdf and embed_pdf:
         abstract_markup = f"""
               <details class="reader-abstract">
-                <summary>摘要摘录</summary><p lang="en">{abstract}</p>
+                <summary>{abstract_label}</summary><p lang="en">{abstract}</p>{abstract_link}
               </details>"""
     elif abstract:
-        abstract_markup = f'<div class="reader-abstract"><h3>摘要摘录</h3><p lang="en">{abstract}</p></div>'
+        abstract_markup = (
+            f'<div class="reader-abstract"><h3>{abstract_label}</h3><p lang="en">{abstract}</p>{abstract_link}</div>'
+        )
     pdf_label = "预印本 PDF" if published_pdf else "打开 PDF"
     pdf_link = _link(pdf, pdf_label, "box-arrow-up-right") if pdf else ""
     published_link = _link(published_pdf, "会议版 PDF", "box-arrow-up-right") if published_pdf else ""
@@ -125,8 +131,9 @@ def _source_panel(pdf, source, abstract, *, pdf_mode, published_pdf):
                 <noscript><p>开启 JavaScript 可在这里预览，或使用上方的 PDF 链接。</p></noscript>
               </div>"""
         original = f"""
+              {abstract_markup}
               {preview}
-              {abstract_markup}"""
+              """
     else:
         message = "可通过上方的 PDF 链接打开全文。" if pdf else "这篇文章暂未提供可在站内预览的 PDF。"
         source_link = _link(source, "在发布页查看全文", "box-arrow-up-right") if source and not pdf else ""

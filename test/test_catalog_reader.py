@@ -27,6 +27,9 @@ class CatalogReaderTest(TestCase):
         self.targets = reader_targets({"conferences": self.feeds}, [])
         self.key = reader_id(self.entry)
         self.today = date(2026, 12, 3)
+        abstract_lookup = patch("src.crawler.research_readings.load_full_reader_abstract", return_value={})
+        abstract_lookup.start()
+        self.addCleanup(abstract_lookup.stop)
 
     def test_reader_backfill_keeps_guide_and_omits_source_text(self):
         analyzer = Mock()
@@ -68,3 +71,24 @@ class CatalogReaderTest(TestCase):
         self.assertEqual(load.call_count, 2)
         self.assertEqual(analyzer.analyze.call_count, 1)
         self.assertIn("摘要", self.cache.read_text(encoding="utf-8"))
+
+    def test_abstract_refresh_does_not_repeat_the_analysis_or_load_the_pdf(self):
+        reader = {
+            **self.targets[self.key],
+            "attempted_on": self.today.isoformat(),
+            "material": {"abstract": "An excerpt", "analysis": {"overview": "已有导读"}},
+        }
+        self.cache.write_text(json.dumps({self.key: reader}), encoding="utf-8")
+        full = {"abstract": "A full abstract. It keeps the last sentence.", "abstract_full": True,
+                "abstract_url": self.entry["url"]}
+        with patch("src.crawler.research_readings.load_full_reader_abstract", return_value=full), patch(
+            "src.crawler.research_readings.load_reader_source"
+        ) as source:
+            self.assertTrue(refresh_readings(self.targets, None, self.today, path=self.cache, abstracts_only=True))
+        source.assert_not_called()
+        saved = json.loads(self.cache.read_text(encoding="utf-8"))
+        self.assertEqual(saved[self.key]["material"]["analysis"], reader["material"]["analysis"])
+        publish_readers(self.directory, "2026-12-03", self.targets, saved)
+        page = (self.directory / "read" / f"{self.key}.html").read_text(encoding="utf-8")
+        self.assertIn("原文摘要", page)
+        self.assertIn(full["abstract"], page)

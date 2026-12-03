@@ -22,10 +22,17 @@ class DailyReaderTest(TestCase):
         self.assertEqual(entry["authors"], ["A. Lee", "B. Park"])
         self.assertEqual(material["pdf_url"], "https://arxiv.org/pdf/2612.01182v3")
         self.assertEqual(material["abstract"], "An existing abstract.")
+        self.assertTrue(material["abstract_full"])
         self.assertEqual(material["basis"], "abstract")
         self.assertEqual(material["analysis"]["methods"], ["主要方法一。\n补充步骤。"])
         self.assertEqual(material["analysis"]["contributions"], ["提出评测基准。"])
         self.assertNotIn("results", material["analysis"])
+
+    def test_reader_preserves_the_end_of_the_original_abstract(self):
+        full_abstract = " ".join(["source evidence"] * 30) + ". The final sentence reports limitations."
+        reader = daily_reader({"abstract": full_abstract}, None, "2026-12-03", 1)
+        self.assertEqual(reader["material"]["abstract"], full_abstract)
+        self.assertTrue(reader["material"]["abstract_full"])
 
     def test_alternative_summary_shapes_and_unknown_material(self):
         paper = {"id": "http://arxiv.org/abs/2605.22823v1", "title": "Earlier paper"}
