@@ -1,0 +1,574 @@
+[
+  {
+    "id": "https://arxiv.org/abs/2612.01182",
+    "title": "Evaluating Jev-Style Decision Models Against LLM Judges for Data Selection",
+    "authors": [
+      "Lovedeep Gondara, Jekaterina Novikova, Sagarika Suresh, Jack Ji, Jithin Pradeep"
+    ],
+    "abstract": "Jev-style typed decision models return a probability distribution over the options of a typed question in a single forward pass, and are promoted as usable without task-specific training, calibrated, and cheap to run. The only Jev model is closed-source, yet open-source reconstructions and similar System One models have followed, and these models are increasingly used in place of LLM judges. They have been compared with LLM judges on accuracy and agreement, but whether their probabilities predict the quality of the data they select, measured against human labels that keep annotator disagreement, has not been tested. We study this question for high-quality data selection, a basic task in which LLM judges are widely used. On two datasets, we compare hosted Jev, four open Jev-style models, their own backbone LLMs used as option readouts and as generative judges, and a large LLM judge, and measure whether the probability a scorer assigns to the data it selects matches the share of annotators who judge that data good. Every scorer overstates the quality of its top-quarter selection. The open models are not reliably more faithful than their backbones and do not reproduce hosted Jev's calibration, and the large LLM judge is more faithful than hosted Jev. Platt scaling on 100 calibration items brings every scorer's mean selection calibration error below 0.05, and on the full calibration split only 3 of 54 tested differences remain significant. Hosted Jev selects data at least as well as the large LLM judge at a fraction of its API cost, but so does the option readout of an open 4--12B backbone LLM, which, like an open Jev-style model, avoids generation and runs at comparable latency. The efficiency advantage is therefore consistent with single-pass scoring rather than with decision fine-tuning.",
+    "categories": [
+      "cs.AI",
+      "cs.LG"
+    ],
+    "published": "Wed, 02 Dec 2026 00:00:00 -0500",
+    "updated": "Wed, 02 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.01182",
+    "primary_category": "cs.AI",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.01182"
+      }
+    ],
+    "relevance_score": 0.339419876221422,
+    "max_similarity": 0.3732210506735661,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2609.26268",
+    "title": "Supervised Evidential Learning in Next-Token Prediction",
+    "authors": [
+      "Ge Wang"
+    ],
+    "abstract": "Next-token prediction is central to large language and multimodal models, yet how to define and learn the evidence supporting a prediction remains an open challenge. Predictive confidence and evidence strength are distinct: the same probability may have vastly different supporting evidence. Separating the Dirichlet mean \\(m\\) from concentration \\(S\\) does not identify evidence. Theoretical analysis clarifies why exposure-independent prediction and evidential losses do not directly identify training exposure. We introduce Evidential Next-Token Prediction (ENTOP), a formulation with explicit, training-derived evidence targets. Across two novels and three context lengths, exposure supervision yields modest confidence-adjusted count associations on contexts withheld from evidence supervision, unlike implicit evidential learning. A 65-parameter readout detects unseen 8-grams (AUROC \\(0.759\\pm0.006\\) versus \\(0.493\\pm0.003\\) for predictive entropy). Controlled interventions support a form-based frequency-prior interpretation rather than exact exposure histories. A constant predictor better estimates concentration targets under natural type weighting, and exposure evidence does not improve error deferral. Contextual consistency, a preliminary step towards semantic evidence, provides a distinct target and small complementary gains over predictive entropy in error deferral, although direct reference scoring remains better. These findings distinguish evidence representation, identification, calibration and decision utility.",
+    "categories": [
+      "cs.AI"
+    ],
+    "published": "Wed, 02 Dec 2026 00:00:00 -0500",
+    "updated": "Wed, 02 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2609.26268",
+    "primary_category": "cs.AI",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2609.26268"
+      }
+    ],
+    "relevance_score": 0.3109992523256778,
+    "max_similarity": 0.3402357057111588,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.02022",
+    "title": "GeoSCORE: Geometry-Aware Scoring for Structured Visual Prediction in Large Multimodal Models",
+    "authors": [
+      "Thanh-Dat Truong, Huu-Thien Tran, Nemanja Djuric, Marios Savvides, Khoa Luu"
+    ],
+    "abstract": "Structured visual prediction in Large Multimodal Models (LMMs) is increasingly formulated as autoregressive token generation. While this formulation provides a unified interface for visual learning tasks, exact-token supervision does not explicitly distinguish geometrically similar predictions from distant errors. Moreover, different token sequences may describe the same visual structure, although their likelihood losses differ. This paper presents a new Geometry-aware Scoring (GeoSCORE) approach to structured visual prediction in LMMs. In particular, we first characterize two limitations of sequence cross-entropy in LMMs: (1) geometric indifference at fixed target likelihood and (2) sensitivity to equivalent serializations under the geometric loss $d(g(s),g(s^*))$, where $g$ decodes sequences into visual structures and $d$ measures their geometric discrepancy. To address these limitations, we introduce a GeoSCORE objective that matches the mean geometric representation of decoded predictions to that of the annotation. Our theoretical analysis establishes representation invariance, an excess-score identity characterizing agreement in expected task-loss profiles, and a geometric tolerance bound for metric losses. Additionally, we derive an unbiased autoregressive gradient estimator to optimize our GeoSCORE without differentiating through discrete decoding. Our experiments on visual grounding, referring object pointing, and keypoint localization benchmarks have shown the State-of-the-Art (SOTA) performance of our approach.",
+    "categories": [
+      "cs.CV"
+    ],
+    "published": "Wed, 02 Dec 2026 00:00:00 -0500",
+    "updated": "Wed, 02 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.02022",
+    "primary_category": "cs.CV",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.02022"
+      }
+    ],
+    "relevance_score": 0.2690609057926613,
+    "max_similarity": 0.3007611822859452,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.02243",
+    "title": "What and Where: Side-Decoupled Language-Image Pre-Training",
+    "authors": [
+      "Jinghua Hou, Zhe Liu, Yuxiang Lu, Zhenya Yang, Hengshuang Zhao"
+    ],
+    "abstract": "Multimodal large language models (MLLMs) predominantly rely on CLIP-style vision encoders trained with image-text contrastive learning, leading to a limitation when MLLMs are deployed in the physical world. Recent works attempt to enhance the spatial capability of CLIP-style vision encoders. However, by incorporating both semantic and spatial information into the same patch tokens, these methods ultimately end up sacrificing one capability in exchange for the other. Taking inspiration from biological vision, where semantic (\"what\") and spatial (\"where\") information are processed by separate cortical pathways, we model the two information as decoupled token sets within a single encoder. We present Side-Decoupled Language-Image Pre-Training (SdLIP), a vision foundation model that decouples visual representation into a full set of patch tokens and a small set of learnable composer tokens. The composer tokens interact with the patch tokens and are aligned to language through captioning supervision on image-text pairs, while the patch tokens are preserved through spatial alignment with the pre-trained SSL backbone. SdLIP surpasses the spatial capability of DINOv3 backbone on depth estimation and semantic segmentation, matches SigLIP2 on general VQA, and achieves the best overall spatial intelligence while substantially improving robotic intelligence. These results suggest that decoupling the \"what\" and the \"where\" into complementary token sets inside one encoder is a practical method toward stronger visual representation for physical intelligence.",
+    "categories": [
+      "cs.AI",
+      "cs.CV"
+    ],
+    "published": "Wed, 02 Dec 2026 00:00:00 -0500",
+    "updated": "Wed, 02 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.02243",
+    "primary_category": "cs.AI",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.02243"
+      }
+    ],
+    "relevance_score": 0.2583839391581559,
+    "max_similarity": 0.27773240361634466,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2611.12521",
+    "title": "Can the Confidence and Decisions of System 1 Models Be Trusted? An Explainability and Perturbation Audit of Jev-Style Decision Models",
+    "authors": [
+      "Julien Delaunay"
+    ],
+    "abstract": "Typed decision models are a new kind of language model that skips text generation altogether: given a structured input and a set of declared questions, they return a probability distribution over the allowed answers in a single forward pass. This output format makes them natural targets for perturbation-based explanation methods, but it also makes their numbers easy to over-trust. We audit seven open-weight decision models from three architecture families and compare them with generative baselines built on the same backbone and on a different one, across five benchmarks covering natural language inference, syntactic shortcuts, clinical triage, prompt-injection detection, and planted decision rules. On the interface side, we show that the confidence score returned by the runtime is a fixed rescaling of the top probability rather than an independent uncertainty estimate, that asking several questions in one request can silently change answers on some models, and that binary questions need explicitly stated boundaries to be well calibrated. Compared with querying their own backbone in a single pass, decision models are more accurate at equal cost, and unlike chain-of-thought reasoning they never run out of token budget, a failure that makes reasoning-based guardrails fail open on attacks. On the explanation side, computing KernelSHAP in log-odds space brings no consistent benefit on natural text, but it recovers redundant (OR) feature interactions more reliably when probabilities saturate, at the expense of conjunctive (AND) ones.",
+    "categories": [
+      "cs.LG",
+      "cs.CL"
+    ],
+    "published": "Wed, 02 Dec 2026 00:00:00 -0500",
+    "updated": "Wed, 02 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2611.12521",
+    "primary_category": "cs.LG",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2611.12521"
+      }
+    ],
+    "relevance_score": 0.24106615965652206,
+    "max_similarity": 0.2679740297470777,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2611.16413",
+    "title": "RICapBench: A Fine-Grained Visual Understanding Benchmark Dataset for Vision-Language Models in Remote Sensing",
+    "authors": [
+      "Xue Wang, Yubin Xu, Kun Tan"
+    ],
+    "abstract": "Advances in vision-language models (VLMs) have improved remote sensing image analysis and supported geospatial decision-making. However, fine-grained understanding of remote sensing imagery remains challenging for VLMs. Large variations in object scale, complex geospatial relations among instances, and limited visual detail hinder precise instance localization, visible attribute identification, and spatial relation understanding, potentially leading to descriptions that lack visual grounding. Existing datasets and benchmarks insufficiently assess end-to-end instance localization and captioning without target-specific textual cues. To support this evaluation, we introduce RICapBench, a dataset and benchmark that unifies instance localization and fine-grained captioning in remote sensing. RICapBench contains 245,466 instance-level annotations and 498,005 spatial relation tuples spanning general remote sensing, UAV remote sensing, and dense small-object scenarios. Each annotation pairs an object's oriented bounding box with a natural language description of its visible attributes and spatial relations to surrounding instances and environmental elements. To evaluate the accuracy and completeness of spatial relation captioning, we propose a remote sensing spatial relation parser and the RelCap-F1 metric. We combine RelCap-F1 with instance localization and attribute captioning metrics into a composite metric, RICScore. Our evaluation of 15 advanced open-source and closed-source VLMs identifies instance localization as a major bottleneck for these models. LocateAnything achieves the highest RICScore of 31.68, but scores lower on spatial relation captioning than other task-fine-tuned open-source VLMs. Code and dataset are available at https://github.com/Xldln/RICapBench.",
+    "categories": [
+      "cs.CV"
+    ],
+    "published": "Wed, 02 Dec 2026 00:00:00 -0500",
+    "updated": "Wed, 02 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2611.16413",
+    "primary_category": "cs.CV",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2611.16413"
+      }
+    ],
+    "relevance_score": 0.23028999198974487,
+    "max_similarity": 0.23410718109968584,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2603.07874",
+    "title": "Toward Unified Multimodal Representation Learning: Contrastive Alignment of Text, Image, and Point Cloud",
+    "authors": [
+      "Ximeng Tao, Dimitar Filev, Gaurav Pandey"
+    ],
+    "abstract": "Contrastive Language-Image Pre-training (CLIP) has shown impressive performance in aligning visual and textual representations. Recent works have extended this paradigm to 3D vision, where a common strategy is to align point-cloud representations with text and image features through pairwise contrastive objectives. However, such pairwise formulations optimize modality pairs separately rather than multimodal tuples jointly. In this paper, we propose Contrastive Tensor Pre-training (CTP), a joint contrastive learning framework that extends the pairwise similarity matrix to a multimodal similarity tensor for text--image--point-cloud alignment. We further study two key aspects of joint multimodal learning. First, we show that a simple geometric scorer can effectively align the three modality representations. Second, we identify partial-match negatives introduced by joint tuple construction and show that masking them improves joint alignment. Experiments on real-world automotive LiDAR from nuScenes and dense point clouds from ULIP-ShapeNet show that CTP outperforms a matched pairwise baseline in both zero-shot classification and instance-level retrieval. The learned representations also transfer to KITTI and Waymo without target-domain training, further supporting the cross-dataset generalization of CTP.",
+    "categories": [
+      "cs.LG",
+      "cs.CV"
+    ],
+    "published": "Wed, 02 Dec 2026 00:00:00 -0500",
+    "updated": "Wed, 02 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2603.07874",
+    "primary_category": "cs.LG",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2603.07874"
+      }
+    ],
+    "relevance_score": 0.2276037126450069,
+    "max_similarity": 0.24542392450186895,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.02008",
+    "title": "$\\delta$-APO: Domain Adaptive Policy Optimization for Large Multimodal Learning",
+    "authors": [
+      "Thanh-Dat Truong, Huu-Thien Tran, Vinh-Tiep Nguyen, Ashley Dowling, Bhiksha Raj, Khoa Luu"
+    ],
+    "abstract": "Large Multimodal Models (LMMs) encounter distribution shifts when deployed in environments without target response annotations. Unsupervised domain adaptation addresses this setting, but adapting variable-length responses requires feedback that guides transfer while preserving multimodal correctness. To address this problem, we propose Domain-Adaptive Policy Optimization DAPO or ($\\delta$-APO), which derives sequence-level rewards from labeled source pairs and unlabeled target inputs without a learned reward model. Our $\\delta$-APO approach presents two complementary signals: a domain discrepancy reward that guides target behavior toward correct source behavior, and a compatibility reward that discourages input-inconsistent alignment. Both arise as analytical witnesses of explicit Maximum Mean Discrepancy objectives over frozen reference-model representations. Group Relative Policy Optimization uses these rewards to update the LMM without human preferences or a learned value function. We establish that the dual rewards recover the adaptation policy gradient, characterize compatibility separation, and derive a target-risk bound under behavior sufficiency. Experimental results across different multimodal domain adaptation benchmarks show the State-of-the-Art (SOTA) performance of our proposed method.",
+    "categories": [
+      "cs.LG",
+      "cs.CV"
+    ],
+    "published": "Wed, 02 Dec 2026 00:00:00 -0500",
+    "updated": "Wed, 02 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.02008",
+    "primary_category": "cs.LG",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.02008"
+      }
+    ],
+    "relevance_score": 0.2041058723817658,
+    "max_similarity": 0.2241814030914271,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.00098",
+    "title": "EvoMA: Evolving Entity Memory Agent for Consistent Long Video Generation",
+    "authors": [
+      "Yifei Jia, Pengjun Fang, Yazhou Xing, Jingyi Fa, Junhong Ruan, Runtao Liu, Yingqing He, Yaguang Wu, Xiangjun Huang, Qifeng Chen"
+    ],
+    "abstract": "Consistent long video generation requires preserving entity identity while tracking evolving states. Existing planning-based methods typically predefine entity-state trajectories and visual references, which can diverge from the actual content of generated clips and continuing user inputs. We introduce EvoMA, an Evolving Entity Memory Agent that treats memory management as an online decision-making process. EvoMA maintains a structured memory that separates persistent identities from evolving states and records state histories for characters, scenes, and objects using textual descriptions and visual references. A vision-language agent updates and queries this memory through an observe-think-act-verify loop, dynamically performing add, update, noop, and retrieve operations based on newly generated clips. Memory changes are verified against visual evidence before being committed, while retrieved entity-state references guide subsequent generation. We further train the memory agent with reinforcement learning to improve both memory updates and state retrieval. Experiments show that EvoMA improves identity consistency and state alignment in long and interactive video generation.",
+    "categories": [
+      "cs.CV"
+    ],
+    "published": "Wed, 02 Dec 2026 00:00:00 -0500",
+    "updated": "Wed, 02 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.00098",
+    "primary_category": "cs.CV",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.00098"
+      }
+    ],
+    "relevance_score": 0.19397842546872537,
+    "max_similarity": 0.21062438630289138,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2605.17101",
+    "title": "SEMA-RAG: A Self-Evolving Multi-Agent Retrieval-Augmented Generation Framework for Medical Reasoning",
+    "authors": [
+      "Yongfeng Huang, Ruiying Chen, James Cheng"
+    ],
+    "abstract": "Retrieval-Augmented Generation (RAG) is widely employed to mitigate risks such as hallucinations and knowledge obsolescence in medical question answering, yet its predominantly single-round, static retrieval paradigm misaligns with the multi-stage process of clinical reasoning. This compressed workflow induces two structural deficiencies: question-to-query translation often lacks clinically grounded semantic interpretation, and retrieval lacks iterative sufficiency feedback, making it difficult to form reliable evidence chains. We argue that both issues stem from a deeper cause: overloading a single reasoning chain with heterogeneous tasks of interpretation, exploration, and adjudication. The remedy is to reconstruct the workflow via task decoupling and dynamic multi-round exploration. To this end, we propose SEMA-RAG, a Self-Evolving Multi-Agent RAG framework for medical question answering, which assigns these roles to three specialist agents: the Interpreter Agent for clinical schema interpretation, the Explorer Agent for sufficiency-driven self-evolving retrieval, and the Arbiter Agent for evidence adjudication and answer selection. Across five benchmarks and five LLM backbones, SEMA-RAG improves the strongest baseline by +6.46 accuracy points on average, measured per backbone. Our code is publicly available at https://github.com/cheryyy710/SEMA-RAG.",
+    "categories": [
+      "cs.AI",
+      "cs.CL"
+    ],
+    "published": "Wed, 02 Dec 2026 00:00:00 -0500",
+    "updated": "Wed, 02 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2605.17101",
+    "primary_category": "cs.AI",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2605.17101"
+      }
+    ],
+    "relevance_score": 0.18405946922771668,
+    "max_similarity": 0.18530296534161772,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.00503",
+    "title": "Fact-Checking Evaluation Must be Ambiguity-Aware",
+    "authors": [
+      "Sukanya Krishna, Dorsaf Sallami, Maimuna S. Majumder, Finale Doshi-Velez, Jean-Francois Godbout, Reihaneh Rabbany"
+    ],
+    "abstract": "Current fact-checking benchmarks evaluate systems as if every claim has a single correct label, even when the claim is vague, underspecified, or supported by conflicting evidence. Our position is that this practice is not merely incomplete but actively misleading. It rewards systems for matching benchmark labels while ignoring whether the verification task was well-posed in the first place. We argue that ambiguity must be evaluated explicitly, not hidden inside accuracy and F1 score. To support this position, we introduce an ambiguity-aware evaluation framework and pilot experiments that first measure how well-posed the claim-evidence pair is and then evaluate whether the model responds appropriately, with a clear verdict when warranted and with uncertainty, abstention, or clarification when the input is ambiguous. This evaluation is intended as a targeted proof of concept supporting our argument, rather than as comprehensive experimental validation.",
+    "categories": [
+      "cs.AI",
+      "cs.CL"
+    ],
+    "published": "Wed, 02 Dec 2026 00:00:00 -0500",
+    "updated": "Wed, 02 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.00503",
+    "primary_category": "cs.AI",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.00503"
+      }
+    ],
+    "relevance_score": 0.18254594585654077,
+    "max_similarity": 0.20592456529010103,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.01114",
+    "title": "KQT-Med: Medical Question Answering via Knowledge Quantum Transformers",
+    "authors": [
+      "Peng Guo (Laboratoire Images, Signaux et Syst\\`emes Intelligents), Yujian Liang (Laboratoire Images, Signaux et Syst\\`emes Intelligents), Xiang Zhu (Laboratoire Images, Signaux et Syst\\`emes Intelligents)"
+    ],
+    "abstract": "The advent of Large Language Models (LLMs) and other advances in Artificial Intelligence (AI) has revolutionized natural language processing across a wide range of domains. However, applying these to high-stakes domains, such as medical question answering, presents significant challenges, particularly in ensuring factual accuracy and navigating complex, multi-step reasoning. This paper explores the use of KQT-Med, a system that utilizes specialized quantum machine learning to collaborate and automate the Medical Question Answering task. We integrate the generative capabilities of LLMs with the structured reasoning of quantum technique to retrieve information, generate answers, and confirm their accuracy. Our method achieves strong performance on the MedQA-USMLE and MedMCQA datasets, demonstrating notable performances of 90.40% on MedQA-USMLE and 81.40% on MedMCQA, highlighting its reliability and consistency in high-stakes medical applications.",
+    "categories": [
+      "cs.CV"
+    ],
+    "published": "Wed, 02 Dec 2026 00:00:00 -0500",
+    "updated": "Wed, 02 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.01114",
+    "primary_category": "cs.CV",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.01114"
+      }
+    ],
+    "relevance_score": 0.17866693767890535,
+    "max_similarity": 0.19128172508296154,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2605.11659",
+    "title": "Reviving In-domain Fine-tuning Methods for Source-Free Cross-domain Few-shot Learning",
+    "authors": [
+      "Yaze Zhao, Yicong Liu, Yixiong Zou, Yuhua Li, Ruixuan Li"
+    ],
+    "abstract": "Cross-Domain Few-Shot Learning (CDFSL) aims to adapt large-scale pretrained models to specialized target domains with limited samples, yet the few-shot fine-tuning of vision-language models like CLIP remains underexplored. By establishing multiple fine-tuning baselines of CLIP for CDFSL, we find adapter-based methods (e.g., LoRA) consistently outperform prompt-based ones (e.g., MaPLe), contrary to in-domain scenarios. To make those effective in-domain methods competitive again in CDFSL, we analyze this phenomenon and discover LoRA's superiority stems from rectifying the collapsed attention of visual CLS token, enhancing modality alignment and class separation by focusing on text-related visual regions. Further, we find textual EOS token exhibit much better attention to visual samples, and CLIP's standard contrastive loss weakly constrains modality alignment. Based on these insights, we propose Semantic Probe, a plug-and-play attention rectification framework for both adapter- and prompt-based methods. Extensive experiments on four CDFSL benchmarks validate our rationale, achieving strong performance and benefiting both fine-tuning paradigms. Codes will be released.",
+    "categories": [
+      "cs.AI",
+      "cs.CV"
+    ],
+    "published": "Wed, 02 Dec 2026 00:00:00 -0500",
+    "updated": "Wed, 02 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2605.11659",
+    "primary_category": "cs.AI",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2605.11659"
+      }
+    ],
+    "relevance_score": 0.17779329448676987,
+    "max_similarity": 0.19123122621837926,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2611.35465",
+    "title": "VideoNPC: Agentic Navigation with Multimodal Memory and Predictive Control for Long-Video Understanding",
+    "authors": [
+      "Wei-Yao Wang, Kazuya Tateishi, Takashi Shibuya, Shusuke Takahashi, Yuki Mitsufuji"
+    ],
+    "abstract": "Agentic long-video understanding requires an agent to locate sparse, temporally distributed evidence to answer complex questions. Despite advances, existing video agents commonly rely on text-centric, flat memories and select actions myopically, without evaluating whether an action can reduce uncertainty in subsequent retrieval steps before executing it. In this paper, we propose VideoNPC, an agentic Navigation framework that includes a multimodal navigational memory with Predictive Control for long-video understanding. To organize long videos for relational navigation, the memory consists of a multimodal index that encodes visual streams and text captions into a unified space and a locator-concept-evidence graph that retrieves multifaceted and grounded relations. In parallel, we introduce model predictive retrieval control (MPRC), which asks the agent to plan candidate proposals and tool-execution actions and then selects one for execution using a verifier that evaluates the expected utility gain estimated by a dynamics model. Unlike conventional direct reason-then-act pipelines, MPRC anticipates downstream information consequences through receding-horizon planning. Experiments on EgoSchema, LVBench, VideoMME, and LongVideoBench demonstrate that VideoNPC achieves relative improvements of 5.4% over agentic baselines and 7.8% over its strongest base model, highlighting the benefits of combining multimodal navigational memory with uncertainty-aware receding-horizon planning.",
+    "categories": [
+      "cs.AI",
+      "cs.CV"
+    ],
+    "published": "Wed, 02 Dec 2026 00:00:00 -0500",
+    "updated": "Wed, 02 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2611.35465",
+    "primary_category": "cs.AI",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2611.35465"
+      }
+    ],
+    "relevance_score": 0.17746178920911168,
+    "max_similarity": 0.18927236307659606,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.00962",
+    "title": "DecideSQL: Probabilistic Semantic Query Processing with Decision Models",
+    "authors": [
+      "Oktie Hassanzadeh, Long Vu, Dharmashankar Subramanian"
+    ],
+    "abstract": "Semantic query engines let SQL filter and aggregate rows by what their text says, by prompting a large language model (LLM) for every row they read. Most return the rows the model accepts without a probability for each answer, and those that bound their errors do so relative to an LLM or to labels collected for one query, not to a reading of the text that the user chooses. Decision models, small models that return the probability of a yes instead of generating text, make per-answer probabilities cheap, and probabilistic databases have long known how to query such probabilities. We present DecideSQL, a semantic query engine on DuckDB that treats a natural-language predicate as a probabilistic relation whose probabilities a model supplies on demand. A decision store keys every decision by its decider, question and text, so a stored decision is not requested again, and Explain counts the decisions a query needs before any model is called. Calibration maps turn a model's scores into the probability that a reference of the user's choice says yes, where the reference can be the labels that came with the data or what the text says. References are stored like deciders, so one SQL query yields both an answer and the reference's answer. Answer probabilities are SQL aggregates that implement the independent project of safe plans, and for the benchmark's queries a label planner follows each answer's lineage to the decisions whose labels would most reduce its expected error. DecideSQL is an open-source Python package with a web interface, and it served as the testbed of an experimental study of decision models. On that study's benchmark, it answers every query from its store in tens of milliseconds on a laptop, and Explain predicts exactly the decisions of every query that carries probabilities to its answers.",
+    "categories": [
+      "cs.AI",
+      "cs.DB"
+    ],
+    "published": "Wed, 02 Dec 2026 00:00:00 -0500",
+    "updated": "Wed, 02 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.00962",
+    "primary_category": "cs.AI",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.00962"
+      }
+    ],
+    "relevance_score": 0.17500298540742443,
+    "max_similarity": 0.19036636449002248,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.01798",
+    "title": "GenViC: Learning to Generate, Verify, and Commit for Agentic Long Audio-Video Generation",
+    "authors": [
+      "Yijun Liu, Zeyue Xue, Yanwen Ma, Xiaoxiao Ma, Junhao Zhuang, Jiaqi Shi, Yuming Li, Zijian Lin, Shijia Ge, Xuying Zhang, Haoran Li"
+    ],
+    "abstract": "Long, coherent multi-shot audio-video generation requires more than independently generating and concatenating short clips. Each realized shot may introduce identity, action, dialogue, or audio errors that enter persistent memory and propagate to subsequent shots. Existing agentic systems provide planning, retrieval, and refinement operations, but their post-generation reactions and memory updates are typically controlled by fixed pipelines or test-time search rather than learned from requirement-level feedback. We introduce GenViC, an agentic framework that learns a Director for a Generate-Verify-Commit (GVC) decision process above a frozen memory-text-to-audio-video (MT2AV) generator. The Adaptive GVC Director Policy maps the evolving multimodal state and verification evidence to executable actions for memory selection, prompt rewriting, generation, acceptance, repair, and commitment. The State-Aware AV Verification and Memory Consolidation evaluates each candidate against visual, action, and audio requirements and admits only accepted, quality-screened results to trusted memory. The Restorable-Prefix Group Policy Optimization restores verified story prefixes and compares same-prefix current-shot trajectories using multi-dimensional rewards, avoiding expensive replay from the beginning of each story. The Director is first initialized through supervised fine-tuning on human tool-use demonstrations and is subsequently optimized with group relative policy optimization (GRPO). Across the compared methods, GenViC achieves the best overall performance, with particularly strong gains in requirement-level visual and action compliance. Human evaluation also assigns GenViC the highest multi-method preference. Demonstrations with Seedance 2.0 further suggest that the GVC decision interface can be paired with a different audio-video generator.",
+    "categories": [
+      "cs.AI"
+    ],
+    "published": "Wed, 02 Dec 2026 00:00:00 -0500",
+    "updated": "Wed, 02 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.01798",
+    "primary_category": "cs.AI",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.01798"
+      }
+    ],
+    "relevance_score": 0.17354246710200738,
+    "max_similarity": 0.1901615268722312,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2605.18736",
+    "title": "Spectral Progressive Diffusion for Efficient Image and Video Generation",
+    "authors": [
+      "Howard Xiao, Brian Chao, Lior Yariv, Gordon Wetzstein"
+    ],
+    "abstract": "Diffusion models have been shown to implicitly generate visual content autoregressively in the frequency domain, where low-frequency components are generated earlier in the denoising process while high-frequency details emerge only in later timesteps. This structure offers a natural opportunity for efficient generation, as high-resolution computation on noise-dominated frequencies is largely redundant. We propose Spectral Progressive Diffusion, a general framework that progressively grows resolution along the denoising trajectory of pretrained diffusion models. To this end, we develop a spectral noise expansion mechanism and derive an optimal resolution schedule from the model's power spectrum. Our framework supports training-free acceleration and a novel fine-tuning recipe that further improves efficiency and quality. We demonstrate significant speedups on state-of-the-art pretrained image and video generation models while preserving visual quality.",
+    "categories": [
+      "cs.CV"
+    ],
+    "published": "Wed, 02 Dec 2026 00:00:00 -0500",
+    "updated": "Wed, 02 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2605.18736",
+    "primary_category": "cs.CV",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2605.18736"
+      }
+    ],
+    "relevance_score": 0.17063577248420903,
+    "max_similarity": 0.18463131067588046,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.02042",
+    "title": "CruxSearch: Benchmarking Reasoning-Intensive Multimodal Agentic Search",
+    "authors": [
+      "Li Huang, Eric Tao, Minhao Sun, Liyan Liu, Zhijing Wu, Xiaohan Yu, Lang Mei, Chao Feng, Jinchao Ma, Sichen Kang, Siyu Mo, Ziao Ma, Ying Wang, Chong Chen"
+    ],
+    "abstract": "Multimodal search agents gather evidence from the open web and reason over incomplete observations. While recent benchmarks heavily involve image retrieval and inspection, visual evidence often serves as a superficial component rather than a driver for compositional or cross-modal validation reasoning. As a result, agents can succeed without intensive reasoning, leaving intermediate inference untested. To bridge this gap, we introduce CruxSearch, a benchmark of 223 tasks featuring a Reasoning-in-the-Loop design that demands intensive reasoning throughout the search process. The benchmark spans four task families: Correction, Reduction, Clue Unification, and X-View Closure. These tasks respectively involve correcting factual image edits through web-based verification, narrowing candidate sets via visual constraints, connecting independent clues through shared entities or events, and aligning complementary views. Experiments across 19 proprietary and open-source models show that current agents remain far from solving reasoning-intensive multimodal search, with even the top-performing Claude-Opus-5.5 achieving only 62.78% accuracy. These results underscore persistent challenges in iterative visual seeking, candidate refinement, and cross-modal verification.",
+    "categories": [
+      "cs.CV"
+    ],
+    "published": "Wed, 02 Dec 2026 00:00:00 -0500",
+    "updated": "Wed, 02 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.02042",
+    "primary_category": "cs.CV",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.02042"
+      }
+    ],
+    "relevance_score": 0.16857468648758192,
+    "max_similarity": 0.17932239172900755,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2409.18142",
+    "title": "A Survey on Multimodal Benchmarks: In the Era of Large AI Models",
+    "authors": [
+      "Lin Li, Yihan Shao, Guikun Chen, Haochen Shi, Jiaming Lei, Hanrong Shi, Jun Xiao, Long Chen"
+    ],
+    "abstract": "The rapid evolution of Multimodal Large Language Models (MLLMs) has brought substantial advancements in artificial intelligence, significantly enhancing the capability to understand and generate multimodal content. As MLLMs advance toward omni-modal perception, reflective self-improvement, unified synthesis, and autonomous agency, evaluation has undergone a fundamental departure from traditional static, task-isolated leaderboards. In this paper, we present a systematic and comprehensive overview of 358 peer-reviewed multimodal benchmarks published between 2024 and 2026. Specifically, we structure this rapidly expanding landscape into five core evaluation pillars, namely understanding, reasoning, generation, trustworthiness and safety, and application, examining their task formulations, capability frontiers, and specialized evaluation metrics across diverse modalities and deployment scenarios. Beyond cataloging individual suites, we review end-to-end dataset construction and quality-control pipelines, and critically analyze key methodological pitfalls governing cross-benchmark comparison validity, including unimodal shortcuts, acausal decision protocols, closed-loop sandbox bottlenecks, and cross-stage biases in LLM-based data synthesis and judging. Building on this analysis, we distill actionable benchmark design blueprints and a pre-release validity checklist to guide reliable evaluation design. We hope that this survey will contribute to the ongoing advancement of MLLM research by offering a comprehensive overview of benchmarking practices and identifying promising directions for future work. An associated GitHub repository collecting the latest papers is available at https://github.com/HKUST-LongGroup/Awesome-MLLM-Benchmarks.",
+    "categories": [
+      "cs.AI",
+      "cs.MM"
+    ],
+    "published": "Wed, 02 Dec 2026 00:00:00 -0500",
+    "updated": "Wed, 02 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2409.18142",
+    "primary_category": "cs.AI",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2409.18142"
+      }
+    ],
+    "relevance_score": 0.16596555777028787,
+    "max_similarity": 0.1673254251556535,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2602.08259",
+    "title": "A Statistical Framework for Alignment with Biased AI Feedback",
+    "authors": [
+      "Xintao Xia, Zhiqiu Xia, Linjun Zhang, Zhanrui Cai"
+    ],
+    "abstract": "Modern alignment pipelines are increasingly replacing expensive human preference labels with evaluations from large language models (LLM-as-a-Judge). However, AI labels can be systematically biased compared to high-quality human feedback datasets. In this paper, we develop two debiased alignment methods within a general framework that accommodates heterogeneous response-generation distributions and external human-feedback sources. Debiased Direct Preference Optimization (DB-DPO) augments standard DPO with a residual-based correction and density-ratio reweighting to mitigate systematic bias, while retaining DPO's computational efficiency. Debiased Identity Preference Optimization (DIPO) directly estimates human preference probabilities without imposing a parametric reward model. We provide theoretical guarantees for both methods: DB-DPO offers a practical and computationally efficient solution for large-scale alignment, whereas the DIPO preference-probability estimator attains the semiparametric efficiency bound for fixed target and reference policies under the stated regularity, nuisance, and evaluator-accuracy conditions. This efficiency claim concerns policy evaluation, not the policy-learning procedure. Empirical studies on sentiment generation, summarization, and single-turn dialogue demonstrate that the proposed methods improve the reported alignment metrics and approach oracle baselines trained on all available clean labels, including model-based proxies where human labels are unavailable.",
+    "categories": [
+      "cs.LG",
+      "stat.ML"
+    ],
+    "published": "Wed, 02 Dec 2026 00:00:00 -0500",
+    "updated": "Wed, 02 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2602.08259",
+    "primary_category": "cs.LG",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2602.08259"
+      }
+    ],
+    "relevance_score": 0.16420616322054823,
+    "max_similarity": 0.1835760032818769,
+    "relevance_source": "zotero"
+  }
+]
