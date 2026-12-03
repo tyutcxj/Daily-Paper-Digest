@@ -13,6 +13,9 @@ import re
 import shutil
 from urllib.parse import quote, urlsplit
 
+from src.catalog_entries import READINGS_PATH, RECOMMENDATIONS_PATH, reader_id, reader_targets, recommended_entries
+from src.web.catalog_reader import reader_assets, reader_markup
+
 
 RSS_HEADER = re.compile(r"\AarXiv:\S+\s+Announce Type:[^\r\n]*\s+Abstract:\s*")
 ARXIV_LABELS = {
@@ -237,9 +240,9 @@ def page_heading(title, description="", trail=""):
     return f'<div class="page-heading">{breadcrumb}<h1>{escape(title)}</h1>{subtitle}</div>'
 
 
-def page_html(title, site_prefix, main, *, active, latest_day, dialogs=""):
+def page_html(title, site_prefix, main, *, active, latest_day, dialogs="", extra_head=""):
     latest_href = f"daily/{latest_day}.html" if latest_day else "history.html"
-    css_version = "guide-2" if active in {"conferences", "reports"} else "guide-1"
+    css_version = "guide-3" if active in {"conferences", "reports"} else "guide-1"
     entries = (
         ("guide", "index.html", "论文导览", "journal-text"),
         ("daily", latest_href, "每日论文", "file-text"),
@@ -261,7 +264,7 @@ def page_html(title, site_prefix, main, *, active, latest_day, dialogs=""):
   <title>{escape(title)} · Daily arXiv</title>
   <link rel="stylesheet" href="{site_prefix}assets/digest.css?v={css_version}">
   <script src="{site_prefix}assets/digest.js?v=guide-1" defer></script>
-</head>
+{extra_head}</head>
 <body>
   <a class="skip-link" href="#content">跳到内容</a>
   <header class="site-header">
@@ -374,7 +377,7 @@ def conference_card(entry, tone, *, filterable=False):
 def report_card(entry, *, filterable=False):
     family = escape(entry["family"])
     attributes = f' data-filter-item data-groups="{family}"' if filterable else ""
-    url = external_url(entry["url"])
+    url = f'read/{reader_id(entry)}.html'
     return f'''
       <article class="catalog-card report-card"{attributes}>
         <div class="catalog-card-meta"><span class="catalog-badge">{family}</span>
@@ -382,8 +385,8 @@ def report_card(entry, *, filterable=False):
         <h3>{escape(entry["title"])}</h3>
         <p class="catalog-name">{escape(entry["organization"])}</p>
         <p class="catalog-description">{escape(entry["description"])}</p>
-        <div class="catalog-links"><a href="{url}" target="_blank" rel="noopener">
-          阅读报告 {icon("arrow-up-right")}</a></div>
+        <div class="catalog-links"><a href="{url}">
+          站内阅读 {icon("arrow-right")}</a></div>
       </article>'''
 
 
@@ -407,33 +410,20 @@ def recommendation_date(entry):
 
 def recommendations_html(feeds, *, conferences):
     heading = "会议论文推荐" if conferences else "技术报告推荐"
-    selected = sorted((entry for entries in feeds.values() for entry in entries), key=rank_key, reverse=True)
-    seen_urls = set()
-    seen_titles = set()
     cards = []
-    for entry in selected:
-        title = " ".join((entry.get("title") or "").split())
-        title_key = title.casefold()
-        url = external_url(entry.get("url"))
-        if not title or not url or url in seen_urls or title_key in seen_titles:
-            continue
-        seen_urls.add(url)
-        seen_titles.add(title_key)
+    for entry in recommended_entries(feeds):
+        url = f'read/{reader_id(entry)}.html'
+        title = escape(entry["title"])
         label = escape(entry.get("label") or "")
         kind = "" if conferences else escape(entry.get("document_type") or "")
         when = recommendation_date(entry)
         metadata = "".join(f"<span>{part}</span>" for part in (label, kind, when) if part)
-        pdf = external_url(entry.get("pdf_url"))
-        pdf_link = (f'<a class="recommendation-pdf" href="{pdf}" target="_blank" rel="noopener">'
-                    f'{icon("file-earmark-pdf")} PDF</a>') if pdf else ""
         cards.append(f'''
         <li class="recommendation-card">
           <div class="recommendation-meta">{metadata}</div>
-          <h3><a href="{url}" target="_blank" rel="noopener">{escape(title)} {icon("arrow-up-right")}</a></h3>
-          {pdf_link}
+          <h3><a href="{url}">{title}</a></h3>
+          <a class="recommendation-link" href="{url}">原文与导读 {icon("arrow-right")}</a>
         </li>''')
-        if len(cards) == 12:
-            break
 
     results = (f'<ul class="recommendation-grid">{"".join(cards)}</ul>' if cards else
                '<p class="recommendation-empty">暂无符合研究方向的推荐。</p>')
@@ -553,13 +543,33 @@ def generate_search_html(latest_day):
 
 
 def publish_catalogs(docs_dir, conferences, reports, latest_day):
-    recommendations_path = Path("data/research_recommendations.json")
-    recommendations = (load_json(recommendations_path) or {}) if recommendations_path.is_file() else {}
+    recommendations = (load_json(RECOMMENDATIONS_PATH) or {}) if RECOMMENDATIONS_PATH.is_file() else {}
+    readings = (load_json(READINGS_PATH) or {}) if READINGS_PATH.is_file() else {}
     docs_dir.mkdir(parents=True, exist_ok=True)
     for name, entries, is_conference in (("conferences", conferences, True), ("reports", reports, False)):
         html = catalog_html(entries, latest_day, conferences=is_conference,
                             recommendations=recommendations.get(name))
         (docs_dir / f"{name}.html").write_text(html, encoding="utf-8", newline="\n")
+    publish_readers(docs_dir, latest_day, reader_targets(recommendations, reports), readings)
+
+
+def publish_readers(docs_dir, latest_day, targets, readings):
+    read_dir = docs_dir / "read"
+    read_dir.mkdir(parents=True, exist_ok=True)
+    for identifier, target in {**readings, **targets}.items():
+        if not re.fullmatch(r"article-[0-9a-f]{16}", identifier):
+            continue
+        filename = read_dir / f"{identifier}.html"
+        if identifier not in targets and filename.is_file():
+            continue
+        entry = target["entry"]
+        kind = target["kind"]
+        material = {"reading_note": entry.get("reading_note"), **readings.get(identifier, {}).get("material", {})}
+        page = page_html(
+            entry["title"], "../", reader_markup(entry, material, kind=kind),
+            active=kind, latest_day=latest_day, extra_head=reader_assets("../"),
+        )
+        filename.write_text(page, encoding="utf-8", newline="\n")
 
 
 def main(*, catalog_only=False):
@@ -574,7 +584,16 @@ def main(*, catalog_only=False):
     reports = load_json(config_dir / "model_reports.json") or []
     paper_files = sorted(papers_dir.glob("papers_*.json"), reverse=True)
     if catalog_only:
-        latest_day = next((file.stem.removeprefix("papers_") for file in paper_files if load_json(file)), None)
+        docs_dir.mkdir(parents=True, exist_ok=True)
+        latest_day = None
+        for file in paper_files:
+            if papers := load_json(file):
+                latest_day = file.stem.removeprefix("papers_")
+                latest = {"date": latest_day, "count": len(papers)}
+                (docs_dir / "index.html").write_text(
+                    site_guide(papers, latest, conferences, reports), encoding="utf-8", newline="\n",
+                )
+                break
         publish_catalogs(docs_dir, conferences, reports, latest_day)
         print("已更新会议与技术报告页面")
         return

@@ -11,6 +11,10 @@ on:
         description: '仅发布已提交的网页，跳过论文和报告更新'
         type: boolean
         default: false
+      readers_only:
+        description: '只补齐现有会议论文和报告的站内导读'
+        type: boolean
+        default: false
 
 concurrency:
   group: daily-arxiv-${{ github.ref }}
@@ -49,13 +53,13 @@ jobs:
 
       # 等待一段时间避免 arXiv API 限流
       - name: Wait before fetching
-        if: ${{ !inputs.publish_only }}
+        if: ${{ !inputs.publish_only && !inputs.readers_only }}
         run: sleep 30
 
       # 共用 Zotero 推荐索引，分别更新研究推荐和 arXiv 日报
       - name: Run daily update
         id: update
-        if: ${{ !inputs.publish_only }}
+        if: ${{ !inputs.publish_only && !inputs.readers_only }}
         continue-on-error: true
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
@@ -65,18 +69,28 @@ jobs:
           ZOTERO_COLLECTION_KEYS: ${{ secrets.ZOTERO_COLLECTION_KEYS }}
         run: python main.py
 
+      - name: Refresh article reading guides
+        id: readings
+        if: ${{ !inputs.publish_only }}
+        continue-on-error: true
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_BASE_URL: ${{ secrets.OPENAI_BASE_URL }}
+          READERS_RETRY: ${{ inputs.readers_only }}
+        run: python -m src.crawler.research_readings
+
       # 生成静态网页
       - name: Generate static page
         if: ${{ steps.update.outputs.issue_created == 'true' }}
         run: python generate_static.py
 
       - name: Refresh conference and report pages
-        if: ${{ steps.update.outputs.catalog_changed == 'true' && steps.update.outputs.issue_created != 'true' }}
+        if: ${{ (steps.update.outputs.catalog_changed == 'true' || steps.readings.outputs.changed == 'true') && steps.update.outputs.issue_created != 'true' }}
         run: python generate_static.py --catalog-only
 
       # 提交数据和网页到仓库
       - name: Commit and push
-        if: ${{ steps.update.outputs.state_saved == 'true' || steps.update.outputs.catalog_changed == 'true' }}
+        if: ${{ steps.update.outputs.state_saved == 'true' || steps.update.outputs.catalog_changed == 'true' || steps.readings.outputs.changed == 'true' }}
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
@@ -88,7 +102,13 @@ jobs:
             git add data/papers/ data/summaries/ docs/
           fi
           if [[ "$CATALOG_CHANGED" == "true" ]]; then
-            git add data/research_recommendations.json docs/conferences.html docs/reports.html
+            git add data/research_recommendations.json
+          fi
+          if [[ "$READINGS_CHANGED" == "true" ]]; then
+            git add data/research_readings.json
+          fi
+          if [[ "$CATALOG_CHANGED" == "true" || "$READINGS_CHANGED" == "true" ]]; then
+            git add docs/index.html docs/conferences.html docs/reports.html docs/read/
           fi
 
           if git diff --staged --quiet; then
@@ -97,8 +117,8 @@ jobs:
             DATE=$(date +%Y-%m-%d)
             if [[ "$ISSUE_CREATED" == "true" ]]; then
               git commit -m "Daily update: ${DATE}"
-            elif [[ "$CATALOG_CHANGED" == "true" ]]; then
-              git commit -m "Refresh research recommendations: ${DATE}"
+            elif [[ "$CATALOG_CHANGED" == "true" || "$READINGS_CHANGED" == "true" ]]; then
+              git commit -m "Refresh research catalog and reading guides: ${DATE}"
             else
               git commit -m "Record arXiv scan: ${DATE}"
             fi
@@ -108,13 +128,14 @@ jobs:
           STATE_SAVED: ${{ steps.update.outputs.state_saved }}
           ISSUE_CREATED: ${{ steps.update.outputs.issue_created }}
           CATALOG_CHANGED: ${{ steps.update.outputs.catalog_changed }}
+          READINGS_CHANGED: ${{ steps.readings.outputs.changed }}
 
       - name: Setup Pages
-        if: ${{ inputs.publish_only || steps.update.outputs.issue_created == 'true' || steps.update.outputs.catalog_changed == 'true' }}
+        if: ${{ inputs.publish_only || steps.update.outputs.issue_created == 'true' || steps.update.outputs.catalog_changed == 'true' || steps.readings.outputs.changed == 'true' }}
         uses: actions/configure-pages@v4
 
       - name: Upload artifact
-        if: ${{ inputs.publish_only || steps.update.outputs.issue_created == 'true' || steps.update.outputs.catalog_changed == 'true' }}
+        if: ${{ inputs.publish_only || steps.update.outputs.issue_created == 'true' || steps.update.outputs.catalog_changed == 'true' || steps.readings.outputs.changed == 'true' }}
         id: upload
         uses: actions/upload-pages-artifact@v3
         with:
