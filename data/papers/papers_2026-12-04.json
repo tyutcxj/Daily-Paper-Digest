@@ -1,0 +1,550 @@
+[
+  {
+    "id": "https://arxiv.org/abs/2612.02918",
+    "title": "Prune First, Optimize Globally: Scalable Semantic Query Processing with UniBays",
+    "authors": [
+      "Zhengle Wang, Hanxu Yan, Weizheng Wang, Kyoungmin Kim, Fuheng Zhao, Chunwei Liu"
+    ],
+    "abstract": "Semantic database systems extend SQL with foundation-model inference over unstructured data, but scaling mixed relational-semantic queries remains bottlenecked by a massive time-scale gap: relational operators run in nanoseconds to microseconds, whereas frontier LLMs take seconds per call at high monetary cost. Existing engines apply over-parameterized generative models to discrete relational predicates (Booleans, Enums, and Scores) and optimize semantic operators in isolation without global quality control. We present UniBays, a scalable semantic database system that couples high-throughput, non-generative decision models with principled pruning and global optimization. Because decision models still lag relational operators and output uncalibrated raw scores, UniBays executes queries in three stages: (1) Yannakakis-inspired relational reduction over the query skeleton to eliminate unqualified tuples before semantic evaluation; (2) a reusable, proposition-based semantic index that derives record-level necessary conditions to screen candidates across queries and data snapshots; and (3) a quality-aware global optimizer over Boolean query lineage that uses online score-bin calibration, batched inference, and selective frontier-LLM escalation to jointly minimize cost and latency under query-level precision and recall targets. Evaluated on SemBench and two new workloads (Shelob-Maintenance and Shelob-Ops built on TPC-DS) against Palimpzest, LOTUS, and SEMA, UniBays achieves the lowest latency on all 21 SemBench queries (56.8x-82.4x faster, 3.2x-7.9x cheaper, and highest mean quality at 0.858). On Shelob--whose multi-join candidate spaces reach over a billion combinations and where baselines hit the 2,000 s timeout on most queries--UniBays completes all 27 query instances in 5.8-209.4 s with F1 scores of 0.77-1.00.",
+    "categories": [
+      "cs.AI",
+      "cs.DB"
+    ],
+    "published": "Thu, 03 Dec 2026 00:00:00 -0500",
+    "updated": "Thu, 03 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.02918",
+    "primary_category": "cs.AI",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.02918"
+      }
+    ],
+    "relevance_score": 0.3089700952587571,
+    "max_similarity": 0.3492268694196116,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2611.38688",
+    "title": "StreamDLM: Streaming Video Understanding with Diffusion Large Language Model",
+    "authors": [
+      "Zifeng Wang, Jiangtao Wu, Junkun Chen, Jiacong Fang, Jingyi Liu, Haojie Zheng, Kaiqi Liu, Peixuan Zhang, Si Li, Boxin Shi, Shuchen Weng"
+    ],
+    "abstract": "Streaming video understanding requires continuously perceiving ongoing events and interacting with users as frames arrive. To achieve low-latency response generation, diffusion language models (DLMs) offer a compelling parallel alternative to sequential autoregressive (AR) decoding. In this paper, we introduce StreamDLM, the first block-diffusion vision-language model for streaming video understanding. To decide response timing, pre-answer gating separates response control from answer denoising via a gating step with class-balanced supervision. To maintain context consistency, blockwise context management freezes the context within each block, refreshes it across blocks, and compresses and evicts older history. To train efficiently over long-horizon streams, shared context packing packs multiple blocks over a de-duplicated shared KV prefix, reducing computational redundancy. Across streaming benchmarks, StreamDLM achieves state-of-the-art performance in proactive response, real-time interaction, and historical question answering, with lower first-output latency and higher throughput than autoregressive streaming models.",
+    "categories": [
+      "cs.CV"
+    ],
+    "published": "Thu, 03 Dec 2026 00:00:00 -0500",
+    "updated": "Thu, 03 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2611.38688",
+    "primary_category": "cs.CV",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2611.38688"
+      }
+    ],
+    "relevance_score": 0.21901247569127466,
+    "max_similarity": 0.2394030881792586,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.02464",
+    "title": "SOM-Gold: Comparative Representation Learning Framework for Hyperspectral Mineral Exploration",
+    "authors": [
+      "Cheng Wang, Ayush Bansal, Ehsan Farahbakhsh, Rohitash Chandra"
+    ],
+    "abstract": "Unsupervised machine learning methods have played a prominent role in hyperspectral mineral exploration, where labelled geological data are scarce and expensive to acquire. A conventional approach in this setting is to apply dimensionality reduction followed by a separate clustering step. The Self-Organising Map (SOM) provides an alternative by learning a topology-preserving representation and grouping spectrally similar observations within a single unsupervised framework. In this paper, we present a comparative representation learning framework for hyperspectral mineral exploration, comparing SOMs with selected dimensionality reduction methods combined with $k$-means clustering. The dimensionality reduction methods include principal component analysis (PCA), canonical autoencoders (CAE), and stacked autoencoders (SAE). We utilise EnMAP hyperspectral imagery covering approximately 900~km$^2$ of the Tibooburra gold district in northwestern New South Wales, Australia. Our objective is to discriminate metamorphic Kanimblan basement from surrounding sedimentary cover, where known alluvial gold workings are concentrated around basement margins. The results show that overall accuracy favours the dimentionality reduction with $k$-means approaches (0.879--0.897), largely reflecting the dominance of the Cenozoic cover. In contrast, the SOM achieves the highest balanced accuracy (0.563) and Kanimblan basement recall (0.766), compared with the dimensionality-reduction approaches. These findings demonstrate the importance of exploration-oriented evaluation for unsupervised hyperspectral mapping and highlight the potential of topology-preserving representation learning for reconnaissance mineral exploration.",
+    "categories": [
+      "cs.AI",
+      "cs.LG",
+      "cs.CV"
+    ],
+    "published": "Thu, 03 Dec 2026 00:00:00 -0500",
+    "updated": "Thu, 03 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.02464",
+    "primary_category": "cs.AI",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.02464"
+      }
+    ],
+    "relevance_score": 0.20602615109528197,
+    "max_similarity": 0.21969846153461214,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.03399",
+    "title": "FFSeg: Freeze-and-Fuse for Remote Sensing Reasoning Segmentation",
+    "authors": [
+      "Yifan Zhang, Haoying Zeng, Zhiguo Jiang, Gemine Vivone, Haopeng Zhang"
+    ],
+    "abstract": "Reasoning segmentation maps an implicit text question to a pixel mask of the intended region, and is central to remote sensing applications such as disaster response, infrastructure inspection, and land-use analysis. Optical remote sensing scenes make this hard, with large canvases, extreme scale variation, dense small objects, and cluttered backgrounds. A practical recipe lets a Vision-Language Model (VLM) propose geometric prompts for a Segment Anything Model (SAM), yet current pipelines typically keep only one decoded mask and overlook SAM's multi-scale hypotheses. In this paper, we propose FFSeg, a plug-and-play module for prompt prediction methods. First, the ScaleFuse module soft-fuses SAM's multiple outputs under question conditioning, producing a confidence map that can trust different scales in different regions. Second, the DualLook module re-prompts a frozen geometry VLM on the full image and on a zoomed crop, and a gated SoftFuse head merges the ScaleFuse confidence with the revised branches into the final mask. Plugged into prompt prediction methods, FFSeg lifts these hosts on the EarthReason dataset, surpassing the strongest baseline on each metric while lifting Visual Question Answering (VQA) instead of degrading it and transferring well in zero-shot evaluation on three referring remote sensing datasets. Code is available at https://github.com/zhangyifan25/FFSeg.",
+    "categories": [
+      "cs.CV"
+    ],
+    "published": "Thu, 03 Dec 2026 00:00:00 -0500",
+    "updated": "Thu, 03 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.03399",
+    "primary_category": "cs.CV",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.03399"
+      }
+    ],
+    "relevance_score": 0.18175341481835,
+    "max_similarity": 0.18471867543309833,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.03543",
+    "title": "Meta-Learned Test-Time Adaptation of Latent World Models via Counterfactual Supervision",
+    "authors": [
+      "Riku Inoue, Yu Mitsuzumi, Tomoyasu Shimada, Shogo Sato, Kazuhiko Murasaki, Hideo Saito"
+    ],
+    "abstract": "Latent world models enable closed-loop planning by predicting future states under candidate action sequences, but distribution shifts can degrade these predictions. To mitigate this degradation, test-time adaptation updates the world model using recent executed transitions. However, planning relies on predictions under unexecuted candidate action sequences, and these updates do not necessarily improve those predictions. We analyze this mismatch by comparing predictions before and after each update at the same planning state using identical candidate action sequences. We find that updates reduce candidate prediction error on average, but their benefits weaken and the fraction of degraded predictions increases as candidate actions differ more from the preceding executed action and as prediction horizons increase. A further analysis shows that supervising adaptation with the future observations that would result from executing the candidates improves closed-loop task success. However, these ground-truth futures are unavailable at test time because the candidates have not been executed. They can instead be obtained through simulator branching during training and used as counterfactual supervision. We therefore propose MeTAPlan, which uses this supervision during meta-training to learn how to scale updates computed from executed transitions, separately for each parameter group. At test time, the learned scaling model predicts these scaling factors without requiring ground-truth futures. With AdaJEPA, MeTAPlan improves closed-loop task success over baseline test-time adaptation by 1.1, 3.0, and 5.6 percentage points on unseen object shapes, visual shifts, and unseen maze layouts, respectively.",
+    "categories": [
+      "cs.LG",
+      "cs.CV",
+      "cs.RO"
+    ],
+    "published": "Thu, 03 Dec 2026 00:00:00 -0500",
+    "updated": "Thu, 03 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.03543",
+    "primary_category": "cs.LG",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.03543"
+      }
+    ],
+    "relevance_score": 0.17417135565883454,
+    "max_similarity": 0.1880191312063381,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.03295",
+    "title": "SARNet: Rethinking Correspondence Granularity for Cross-Domain Few-Shot Segmentation",
+    "authors": [
+      "Chunlin Wen, Tao Zhang, Yu Zhang, Hongyuan Zhu, Siya Mi, Xiu-Shen Wei, Qingyong Hu"
+    ],
+    "abstract": "Cross-Domain Few-Shot Segmentation (CD-FSS) transfers segmentation knowledge learned from large-scale source domains to target domains with only a few annotated samples. However, most previous methods primarily focus on adapting or generalizing source-trained features to target domains. We argue that focusing solely on feature generalization is insufficient; an important but overlooked factor lies in cross-domain support-query correspondence, specifically in its granularity selection. From this perspective, we revisit CD-FSS and identify two critical limitations: (i) modeling correspondence at the coarse image-level granularity is prone to source-domain bias, and (ii) establishing correspondence at the fine-grained fragment-level introduces semantic ambiguity and local noise due to over-segmentation. Motivated by these insights, we advocate a shift toward semantic-level correspondence modeling, where semantically consistent regions provide more stable and accurate cross-domain correspondence than alternative granularities. Building on this paradigm, we propose a Semantic-aware Aggregation and Refinement Network (SARNet) with two components: a Semantic-level Mask Aggregation Module (SMAM) that aggregates consistent and discriminative semantic cues into domain-general semantic masks, and a Semantic-level Feature Refinement Module (SFRM) that captures semantic global context and inter-region relationships for domain robustness. By establishing more generalizable and stable semantic-level correspondences, SARNet achieves state-of-the-art performance on four cross-domain benchmarks.",
+    "categories": [
+      "cs.CV"
+    ],
+    "published": "Thu, 03 Dec 2026 00:00:00 -0500",
+    "updated": "Thu, 03 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.03295",
+    "primary_category": "cs.CV",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.03295"
+      }
+    ],
+    "relevance_score": 0.16160446901550257,
+    "max_similarity": 0.17914007120827768,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.03025",
+    "title": "Pale Blue Dot on a Dime: Compute-Efficient Foundation Model Pretraining for Remote Sensing",
+    "authors": [
+      "Charith Wickrema, Eliza Mace, Heidys Cabrera, Shivangi Sarkar, Sravya Kotamraju, Eric Hughes, Guido Zarrella"
+    ],
+    "abstract": "The rapid proliferation of Earth observation platforms has produced an unprecedented volume of unlabeled satellite imagery, creating new opportunities for self-supervised pretraining of remote sensing foundation models. In practice, however, training is increasingly constrained by compute rather than data availability. Ground sample distance and the uneven distribution of visual structure across the Earth's surface make training-content selection an important part of compute allocation. We present a compute-aware framework for remote sensing foundation model pretraining that combines scaling studies, dataset mixing, and interest-guided sampling to improve representation quality under constrained computational budgets. Our sampling approach precomputes lightweight interest sidecars for large raster scenes using GPU-based image statistics and uses offline epoch plans to prioritize structurally informative chips throughout training while remaining fully compatible with existing masked autoencoder pipelines. In the recorded campaign comparison, offline interest-guided pretraining reaches a validation-loss threshold of 0.15 using approximately 49% of the reported tokens required by conventional sampling. At the shared reported 5,000-step checkpoint, the interest-guided campaign achieves 13.00 percentage points higher EuroSAT classification accuracy and 11.50 points higher DIOR-R detection mAP. Together with our scaling and dataset-mixing studies, these results inform practical training decisions under constrained compute budgets.",
+    "categories": [
+      "cs.CV"
+    ],
+    "published": "Thu, 03 Dec 2026 00:00:00 -0500",
+    "updated": "Thu, 03 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.03025",
+    "primary_category": "cs.CV",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.03025"
+      }
+    ],
+    "relevance_score": 0.1575765645039123,
+    "max_similarity": 0.15912434071775192,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.03276",
+    "title": "EmbodiEvo: Continual Experience Evolution for Self-Improving Embodied Agents",
+    "authors": [
+      "Zhifeng Gu, Ying Chen, Zhe Hu, Rui Jiang, Zhengjie Zhang, Lei Yi, Wenwei Zhang, Yixiao Ge, Bing Wang"
+    ],
+    "abstract": "As environments and task demands change, previously useful experience may become less effective, requiring embodied agents to continually evolve their stored experience. Experiences are inherently interdependent: revising one can alter when and how others apply, calling for experiences and their relations to evolve together. We present EmbodiEvo, a self-improvement framework that uses execution feedback to drive continual experience evolution. At its core is a Compositional Experience Graph that explicitly represents experiences and their relations. State-Grounded Experience Composition retrieves paths connecting current and target states, composing experiences from different tasks to guide execution in new tasks. Joint Experience Evolution uses execution trajectories and usage feedback to jointly plan updates to experiences and their relations while accounting for their dependencies. Extensive experiments demonstrate that EmbodiEvo continually improves held-out task success, outperforming the strongest baselines by 9.0%, 5.7%, and 10.0% on EB-Habitat, EB-ALFRED, and EmbodiedCLBench benchmarks, respectively.",
+    "categories": [
+      "cs.AI",
+      "cs.RO",
+      "cs.CV",
+      "cs.LG"
+    ],
+    "published": "Thu, 03 Dec 2026 00:00:00 -0500",
+    "updated": "Thu, 03 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.03276",
+    "primary_category": "cs.AI",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.03276"
+      }
+    ],
+    "relevance_score": 0.1567529100067437,
+    "max_similarity": 0.16794015276574153,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.04051",
+    "title": "PACE: Progress Actively-internalized Conditioning Execution for Long-horizon Manipulation",
+    "authors": [
+      "Fei Ni, Zhuo Chen, Xianze Yao, Zerui Chen, Changrui Chen, Yifu Yuan, Shan Luo, Jianye Hao, Jiankang Deng"
+    ],
+    "abstract": "Vision-language-action (VLA) models have made rapid progress in robotic manipulation, yet the policy acts with no sense of the pace at which its own execution unfolds, whether it is advancing, stalling, or has quietly gone wrong, especially for long-horizon tasks. Recent methods supply progress through external reward models or as an auxiliary prediction inside the policy, but the signal runs alongside action generation rather than actively shaping it. Moreover, progress is inherently tied to the terminal state, making estimation fragile when the policy lacks an internal awareness of where the task should end. To this end, we propose PACE, which actively internalizes task progress as a predictive interface bridging commitment and execution, equipping the policy with a calibrated sense of the pace at which it advances toward task completion. Specifically, we first equip the VLA with a foresight anchor, a predicted terminal representation from observation and instruction, from which progress emerges as a geometric projection. Building on this anchor, the model perceives a compact past-present-future progress state capturing how much the last step advanced, how far execution has come, and how far the next step should go. This predicted progress further actively conditions the action decoder to guide the prediction, while the gap between committed and realized increments provides a built-in consistency check for lightweight failure detection. Experiments across LIBERO, SimplerEnv, and real-world single-arm and bimanual platforms show that PACE achieves 98.7% on LIBERO and 74% on real-world manipulation, with consistent gains especially on long-horizon tasks. Robustness and stable generalization across diverse scenarios confirm the advantage of internalizing progress within the policy, validating a calibrated sense of execution pace as an effective paradigm for long-horizon robot control.",
+    "categories": [
+      "cs.LG",
+      "cs.RO",
+      "cs.CV"
+    ],
+    "published": "Thu, 03 Dec 2026 00:00:00 -0500",
+    "updated": "Thu, 03 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.04051",
+    "primary_category": "cs.LG",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.04051"
+      }
+    ],
+    "relevance_score": 0.15616869681165563,
+    "max_similarity": 0.1677407529443138,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2605.08787",
+    "title": "Lost in Volume: The CT-SpatialVQA Benchmark for Evaluating Semantic-Spatial Understanding of 3D Medical Vision-Language Models",
+    "authors": [
+      "Mashrafi Monon, Umaima Rahman, Asif Hanif, Numan Saeed, Mohammad Yaqub"
+    ],
+    "abstract": "Recent advances in 3D medical vision-language models have enabled joint reasoning over volumetric images and text, showing strong performance in medical visual question-answering (VQA) and report generation. Despite this progress, it remains unclear whether these models learn spatially grounded anatomy from 3D volumes or rely primarily on learned priors and language correlations. This uncertainty stems from the lack of systematic evaluation of semantic-spatial reasoning in volumetric medical VLMs for clinically reliable decision support. To address this gap, we introduce CT-SpatialVQA, a benchmark designed to evaluate semantic-spatial reasoning in 3D CT data. The benchmark comprises 9077 clinically grounded question-answer (QA) pairs derived directly from 1601 radiology reports and CT volumes, which are validated via a robust LLM-assisted pipeline with a 95% human consensus agreement rate. Our dataset requires explicit anatomical localization, laterality awareness, structural comparison, and 3D inter-structure relational reasoning. We also introduce a standardized evaluation protocol and benchmark eight 3D medical VLMs, finding severe degradation on semantic-spatial reasoning tasks, averaging 34% accuracy and often below random, highlighting the need for deeper integration of volumetric evidence for trustworthy clinical use.",
+    "categories": [
+      "cs.CV"
+    ],
+    "published": "Thu, 03 Dec 2026 00:00:00 -0500",
+    "updated": "Thu, 03 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2605.08787",
+    "primary_category": "cs.CV",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2605.08787"
+      }
+    ],
+    "relevance_score": 0.15592118531166904,
+    "max_similarity": 0.1656167412161812,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.03548",
+    "title": "From World Dynamics to Task Progress: Task-State World Models for Embodied Decision-Making",
+    "authors": [
+      "Peng-zhe Mao, Yu-Wei Zhan, Qihe Pan, Xiao-Qian Liu, Zhen-Duo Chen, Xin Luo, Wenzheng Chen, Xin-Shun Xu"
+    ],
+    "abstract": "Long-horizon embodied tasks require effective action selection and reliable task-completion assessment. Existing methods based on multimodal large language models (MLLMs) make decisions from instructions and interaction histories, but typically lack explicit modeling of task-progress dynamics, limiting reliable completion assessment and termination. Environment-centric world models predict environmental changes, yet environmental dynamics are not equivalent to task progress, and such predictions alone are insufficient to determine task completion. To this end, we propose World Dynamics to Task Progress (W2P), a task-state-driven framework for reliable embodied decision-making. We formulate task progress as an instruction-conditioned latent dynamical process driven by observations and executed actions. A Task-State World Model maintains an evolving task state and predicts subsequent states conditioned on actions, providing temporal evidence for completion assessment and action selection. To combine this evidence with current scene semantics, we introduce a Dual-Evidence Decision Fusion module that injects task-state evidence into MLLM representations and fuses the two sources using differentiated strategies for termination decisions and candidate action selection. We further introduce Trajectory-Guided Curriculum Learning, which first learns from successful and never-complete trajectories, then emphasizes missed stopping opportunities, and finally jointly optimizes action selection and decision fusion. Experiments demonstrate state-of-the-art performance on CVDN, R2R, REVERIE, and ScanQA, as well as generalization gains on EmbodiedBench and VSI-Bench.",
+    "categories": [
+      "cs.AI"
+    ],
+    "published": "Thu, 03 Dec 2026 00:00:00 -0500",
+    "updated": "Thu, 03 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.03548",
+    "primary_category": "cs.AI",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.03548"
+      }
+    ],
+    "relevance_score": 0.15204070975063666,
+    "max_similarity": 0.15886686085210242,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.02668",
+    "title": "Generating Assignments for Domain-Specific Programming Languages with Retrieval-Augmented Generation",
+    "authors": [
+      "Rahad Arman Nabid, Jeni Sorathiya, Stephen MacNeil"
+    ],
+    "abstract": "Large language models (LLMs) can help instructors quickly draft programming assignments, but it can be challenging to ensure that these assignments are fully aligned with course goals, course-specific software, and programming patterns. This is especially true when instructors use pedagogical libraries or teaspoon languages. We investigate the use of retrieval-augmented generation (RAG) to generate assignments based on BRIDGES, a research toolkit and API designed to support the visualization of data structures. Results show that RAG reduces both the iterations needed to produce functional assignments and the hallucination rate, although some hallucinations persist. These preliminary results suggest that RAG may help streamline assignment creation for libraries and languages that are not well represented in LLM training data.",
+    "categories": [
+      "cs.AI",
+      "cs.IR",
+      "cs.HC",
+      "cs.PL"
+    ],
+    "published": "Thu, 03 Dec 2026 00:00:00 -0500",
+    "updated": "Thu, 03 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.02668",
+    "primary_category": "cs.AI",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.02668"
+      }
+    ],
+    "relevance_score": 0.15170911401870224,
+    "max_similarity": 0.15379149176090967,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.03468",
+    "title": "Cross-Domain Few-Shot Segmentation via Dual-level Distillation on SAM3",
+    "authors": [
+      "Jiahao Nie, Yun Xing, Wenbin An, Yi Yu, Qixin Zhang, Yap-Peng Tan, Alex C. Kot, Ling Shao, Shijian Lu"
+    ],
+    "abstract": "Cross-Domain Few-Shot Segmentation (CD-FSS) aims to segment target objects in unseen domains using only a few annotated references. Recent Segment Anything Model (SAM)-based methods require less task-specific training but rely on pairwise visual matching, whose reliability decreases when reference and target appearances differ, leading to substantial variation in per-target IoU. SAM3 supports promptable concept segmentation and provides a semantic prompt space for learning a reusable category prototype. This prototype produces stable predictions across targets but cannot fully represent the different appearances. Based on these insights, we propose Dual-level Distillation on SAM3 (D$^2$-SAM3), a lightweight framework that uses self-distillation at complementary category and image levels. (i) Category Prototype Distillation transfers GT-box-prompted predictions into a reusable category prototype; (ii) Visual Residual Distillation calibrates reference-target visual correspondence separately for each category and expresses the resulting visual prediction as a residual relative to the prototype-based prediction; and (iii) Reliability-aware Fusion controls this residual based on correspondence reliability and uncertainty of the prototype-based prediction. Together, they produce a category-stable yet target-adaptive representation. With SAM3 frozen, D$^2$-SAM3 optimizes only approximately 8.2K parameters per category. Extensive experiments demonstrate strong CD-FSS performance, robustness to reference selection, and generalization across tasks and semantic granularities.",
+    "categories": [
+      "cs.CV"
+    ],
+    "published": "Thu, 03 Dec 2026 00:00:00 -0500",
+    "updated": "Thu, 03 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.03468",
+    "primary_category": "cs.CV",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.03468"
+      }
+    ],
+    "relevance_score": 0.15038810252945195,
+    "max_similarity": 0.16673113635882206,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.03856",
+    "title": "AutoCache: Agent-Designed Caching for Image and Video Generation",
+    "authors": [
+      "Canyu Shen, Yang Chen, Gezhi Zhu, Xuemei Zhou, Teng Long, Vincent Tao Hu"
+    ],
+    "abstract": "Diffusion sampling is expensive because it repeatedly evaluates a large backbone. Caching accelerates it by reusing computations across steps. Existing methods use hand-designed signals and decision rules to determine when reuse is appropriate. These choices require expertise to develop. We introduce AutoCache, a training-free framework that uses a large language model (LLM) search agent to automatically discover caching policies for image and video generation. Each policy extracts signals from the sampling state and decides whether to compute the full backbone or reuse its cached residual. AutoCache searches these policies through repeated proposal and evaluation. The selected policies run directly during sampling without additional LLM calls. Across Qwen-Image-2.1, FLUX3-Image-Klein-Base, and Wan2.1-T2V-1.3B, one selected policy per backbone achieves 1.99--3.14$\\times$ speedups over uncached inference while improving reference fidelity over the evaluated caching baselines. Our code will be released.",
+    "categories": [
+      "cs.CV"
+    ],
+    "published": "Thu, 03 Dec 2026 00:00:00 -0500",
+    "updated": "Thu, 03 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.03856",
+    "primary_category": "cs.CV",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.03856"
+      }
+    ],
+    "relevance_score": 0.1486858147063522,
+    "max_similarity": 0.16495111891571984,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2610.36311",
+    "title": "Confidence Is Not a Promise: A Reference Audit of Typed Decision Models",
+    "authors": [
+      "Pedro Carvalho Brom, Li Weigang"
+    ],
+    "abstract": "Typed decision models return a probability distribution over options supplied by the caller, and software tends to act on that number as if it were a guarantee. We measure what it licenses, comparing the open-weight Laya, in five checkpoints, with Jev 1.13, available only through an API. A probability licenses a statement about groups of decisions, not about one decision, and a gate that promises an accuracy among the cases it decides alone keeps that promise only with a lower bound checked on data like its traffic. Across 190 exchangeable evaluations, a threshold chosen by point estimate breaks the promise in 147, Learn then Test keeps it in all of them, and a Beta lower-bound rule decides more items on average than Learn then Test in 128 and fewer in none, without its guarantee. Calibrated in English, Jev keeps a promise of 95% in 8 of 51 locales. Ordinary typing noise breaks a promise calibrated on clean text, and, in exploratory runs, training with noise raises the noisy accuracy with no loss on clean text. In four further domains, a fine-tuned Laya needs from 250 to 8,000 labels to be non-inferior to Jev, and does not get there on LIAR2. Under drift, the preregistered claim for a Bayesian retraining loop is not supported: the loop avoids needless retraining where the change does not degrade the model, at a cost equivalent to recalibration alone, and re-qualifying the threshold in every window keeps the promise more often where it does. On the monthly series of M3, neither decider predicts the direction of the next value better than a constant answer. Confidence separates right from wrong answers with an AUROC from 0.80 to 0.96, but it does not select faithful explanations, and exact coalition games of single decisions show what an explanation can still say through an API that rounds to two decimals. We release the frozen answers with a datasheet, a promise check and the code.",
+    "categories": [
+      "cs.LG",
+      "stat.ML"
+    ],
+    "published": "Thu, 03 Dec 2026 00:00:00 -0500",
+    "updated": "Thu, 03 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2610.36311",
+    "primary_category": "cs.LG",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2610.36311"
+      }
+    ],
+    "relevance_score": 0.14841883879628204,
+    "max_similarity": 0.15096016986009203,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.03246",
+    "title": "Calibrating Answer Preferences with Evidence-Aware Rewardsin Video Retrieval-Augmented Generation",
+    "authors": [
+      "Jisu Shin, Yuho Lee, Taewon Yun, Seunghwan Bang, Hwanjun Song"
+    ],
+    "abstract": "Video retrieval-augmented generation (Video-RAG) enables multimodal large language models to answer questions about long videos using retrieved segments. Existing studies largely focus on retrieval. Yet generation remains challenging even when the ground-truth evidence is retrieved, as visually similar distractors from the same video inevitably come with it. In a controlled Video-RAG setup that always includes the evidence and varies only the number of distractors, single-pass accuracy declines as more chunks are retrieved, while sampling several responses often recovers the correct answer. The correct answer is thus often among the generator's candidates but is not the one it prefers. We propose ANCHOR, an evidence-grounded preference calibration framework that ranks the candidates sampled for the same input by outcome-level correctness and by their grounding in the annotated evidence, and reinforces the higher-ranked ones. On two backbones, ANCHOR consistently improves accuracy under distractors without extra inference cost, and its gains extend to an out-of-distribution benchmark and to agentic Video-RAG pipelines.",
+    "categories": [
+      "cs.CV"
+    ],
+    "published": "Thu, 03 Dec 2026 00:00:00 -0500",
+    "updated": "Thu, 03 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.03246",
+    "primary_category": "cs.CV",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.03246"
+      }
+    ],
+    "relevance_score": 0.14801159743941011,
+    "max_similarity": 0.1492956981779391,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2610.06616",
+    "title": "Image-First Video Encoding",
+    "authors": [
+      "Jusheng Zhang, Wenhao Wang, Longqi Cai, Liangzhe Yuan, Yuxiao Wang, Ming-Hsuan Yang"
+    ],
+    "abstract": "We find that a simple encoding order is effective for the evaluated Qwen video-language models: independently encode frames, then jointly retain their source tokens. Across 13 benchmarks and three backbones, this training-free image-first pathway maintains comparable Full Image aggregate accuracy using 28%-35% of its visual tokens. Framewise candidates remain separately selectable until a question- aware budget is applied. Frame quotas and within-frame DPP diversity allocate this budget; a temporal correspondence earns a reward only when both endpoints survive. Selected vectors remain unmerged, with positions and intermediate streams gathered by the same source indices. On Qwen3-VL-8B, the selector improves over FastVID by 2.78 points on a common Image pool, and over additive endpoint rewards by 1.44 points with kernels and the graph fixed. Single-H200 E2E latency falls from 516.4 to 314.9 ms under EOS-terminated generation. An optional refiner adds context at unchanged output length.",
+    "categories": [
+      "cs.CV"
+    ],
+    "published": "Thu, 03 Dec 2026 00:00:00 -0500",
+    "updated": "Thu, 03 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2610.06616",
+    "primary_category": "cs.CV",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2610.06616"
+      }
+    ],
+    "relevance_score": 0.14792774783236548,
+    "max_similarity": 0.16370630339312497,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2608.28394",
+    "title": "BEACON: Behavior-Anchored Cross-Source Knowledge Graph Construction for Cyber Threat Intelligence",
+    "authors": [
+      "Changze Li, Yutong Cheng, Tsania Camila Finnisa, Qian Cui, Wei Ding, Peng Gao"
+    ],
+    "abstract": "Cyber threat intelligence (CTI) is foundational to modern cyber defense, yet much of it resides in unstructured reports whose volume and heterogeneity far exceed manual analysis, motivating research on automatically constructing knowledge graphs from CTI reports. However, existing approaches mainly extract partial information within a single report, leaving the cross-source setting unexplored, where the same threat is given unrelated names. Our key insight is that attack behaviors, once mapped to MITRE ATT&amp;CK (a standardized catalog of attack techniques), can anchor the rest of a report. Attack behaviors are the adversarial actions a report describes, while contextual entities (e.g., threat actors, campaigns, and affected products) and Indicators of Compromise (IoCs; e.g., IP addresses) are their participants and traces. Attaching them to these anchors places every per-report graph in one canonical space.\n  We realize this insight in BEACON, an LLM-driven framework for cross-source CTI knowledge graph construction. Its first stage extracts each report into a graph under a propose-then-verify paradigm, grounding candidates in report evidence and official ATT&amp;CK definitions, to suppress LLM misclassification and hallucination. Its second stage merges these graphs with a hierarchical alignment strategy that applies signals in decreasing order of determinism, from character-level and semantic similarity to overlapping technique neighborhoods, iterating as merges pool neighborhoods. No existing benchmark links entities to technique anchors or provides cross-source alignment ground truth. We therefore construct and release two human-annotated datasets from 34 sources: to our knowledge the largest for report-level CTI extraction (8,395 elements) and the first for cross-source consolidation (3,487). On them, BEACON outperforms all baselines by at least 23% and 9%, respectively.",
+    "categories": [
+      "cs.CL",
+      "cs.CR"
+    ],
+    "published": "Thu, 03 Dec 2026 00:00:00 -0500",
+    "updated": "Thu, 03 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2608.28394",
+    "primary_category": "cs.CL",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2608.28394"
+      }
+    ],
+    "relevance_score": 0.14467442876769523,
+    "max_similarity": 0.15398253106532386,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2608.04106",
+    "title": "LoRetta: A Foundation Model and Extensive Dataset for Global-Scale Remote Sensing Dense Image Matching",
+    "authors": [
+      "Siwei Yu, Han Guo, Zhenwei Shi, Zhengxia Zou"
+    ],
+    "abstract": "Dense image matching establishes pixel-wise correspondences and underpins broad applications in computer vision and photogrammetry. However, extending dense matching to global-scale remote sensing remains challenging because image pairs may differ in acquisition time, season, viewpoint, spatial resolution, and land-cover state. The resulting large geometric offsets, partial overlap, and intrinsically unmatchable regions make direct dense correspondence prediction unreliable and inefficient. We thus reformulate dense matching as localization-and-registration: first localizing the matchable overlap and affine geometry, then refining dense residuals within the aligned frame. Based on this formulation, we propose LoRetta, a foundation model coupling matchability-aware affine localization with guided dense registration. We also introduce LEVIR-GM, a global-scale multi-temporal optical matching benchmark with dataset-native matchability labels (103K aligned, 827K augmented pairs, six continents, five years, 0.5-1024 m resolution). We further establish a unified evaluation protocol for sparse, semi-dense, and dense matchers. On LEVIR-GM, LoRetta achieves an area under the curve (AUC) of 83.3%, outperforming the strongest baseline RoMa v2 by 1.6 points, with larger percentage of correct keypoints (PCK) gains of 6.5 and 8.2 points at 1 and 2 pixels, while reducing inference latency by 47.8%. Astronaut-to-satellite and unmanned aerial vehicle (UAV)-to-satellite geolocalization and large-image registration experiments further demonstrate its transferability as a reusable geometric aligner.",
+    "categories": [
+      "cs.CV",
+      "eess.IV"
+    ],
+    "published": "Thu, 03 Dec 2026 00:00:00 -0500",
+    "updated": "Thu, 03 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2608.04106",
+    "primary_category": "cs.CV",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2608.04106"
+      }
+    ],
+    "relevance_score": 0.14445610185605498,
+    "max_similarity": 0.14477398262643704,
+    "relevance_source": "zotero"
+  }
+]
