@@ -1,0 +1,543 @@
+[
+  {
+    "id": "https://arxiv.org/abs/2612.06996",
+    "title": "PreFeR: Preservation-aware Feature Refinement for Partially Relevant Video Retrieval",
+    "authors": [
+      "Qihao Lv, Mingyang Gao, Zhi Gao, Wei Wu, Xiaomeng Fan, Yuwei Wu, Yunde Jia"
+    ],
+    "abstract": "Partially relevant video retrieval (PRVR) aims to retrieve untrimmed videos that contain a moment matching a text query. Existing methods built on CLIP frame features face a granularity mismatch: CLIP aligns one image with one caption, whereas a PRVR query describes a moment that unfolds across frames. However, conventional temporal modeling matches queries solely against adapted features, causing video-level supervision to distort original frame-level semantics and weaken cross-domain generalization versus frozen CLIP. To bridge this mismatch, we propose PreFeR, which injects temporal context into pretrained frame features while retaining them for final similarity scoring. Specifically, a detail-preserving branch refines frame features with local temporal context via a bounded residual update to align with token-pooled content queries. Meanwhile, complementary temporal branches learn residual updates at frame and clip scales for sentence-level query matching. We further introduce a balanced contrastive objective to decouple multiple positive queries and equalize negative video weights. Experiments on four benchmarks demonstrate competitive in-domain retrieval performance and strong cross-domain transfer, with substantial gains over baseline methods in limited-data settings.",
+    "categories": [
+      "cs.CV"
+    ],
+    "published": "Mon, 07 Dec 2026 00:00:00 -0500",
+    "updated": "Mon, 07 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.06996",
+    "primary_category": "cs.CV",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.06996"
+      }
+    ],
+    "relevance_score": 0.2673803519679271,
+    "max_similarity": 0.30094322457043077,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.07622",
+    "title": "Flow Equivariant State Space Model",
+    "authors": [
+      "Chengrong Ye, Xinyan Gong, Lingwei Zhang, Yue Song"
+    ],
+    "abstract": "Selective state space models such as Mamba process data efficiently, but their recurrent state is updated at fixed spatial coordinates. As a result, evidence from a moving object can be accumulated across inconsistent locations rather than in the object's moving reference frame. To address this problem, we introduce Flow-SSM, a flow-equivariant selective state space model that lifts recurrent memory to candidate motion branches and transports each branch along its corresponding flow before applying the selective update. To handle real-world sequences where broad motion and local deformation often occur at different scales, we further introduce Hierarchical Flow-SSM, which organizes flow-aligned memory in a coarse-to-fine hierarchy rather than a single flat representation. We validate our architecture progressively: demonstrating exact transformation capture on Moving and Rotating MNIST, interpretable flow structures on KTH action videos, improved prediction on UCF-101 natural videos with unconstrained motion, and the necessity of our multi-scale design for complex forecasting on the SEVIR weather dataset. Beyond merely improving predictive accuracy, our analyses confirm that the explicit flow alignment and hierarchical communication contribute measurably to the observed gains. These results support transported recurrence as an effective inductive bias for spatiotemporal sequence modeling. Code of this paper is available at https://github.com/ycr-sjtu05/Flow-Equivariant-State-Space-Model",
+    "categories": [
+      "cs.LG",
+      "cs.CV"
+    ],
+    "published": "Mon, 07 Dec 2026 00:00:00 -0500",
+    "updated": "Mon, 07 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.07622",
+    "primary_category": "cs.LG",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.07622"
+      }
+    ],
+    "relevance_score": 0.2364515197879104,
+    "max_similarity": 0.26779707869389,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.07124",
+    "title": "ReMind: Selective Memory Access for Streaming Video Understanding",
+    "authors": [
+      "Yi Lu, Yutong Feng, Tong Bu, Zhebo Wang, Zhaofei Yu, Ge Li"
+    ],
+    "abstract": "Streaming video understanding requires vision-language models (VLMs) to interpret continuous video streams in real time, answering queries about both the current scene and past events. Existing methods focus on retaining richer historical memory, but unconditionally feeding it to VLM context causes two forms of interference: unnecessary history degrades real-time perception when recent frames already suffice, and irrelevant content amongst retrieved frames obscures key evidence when past recall is needed. Inspired by selective attention and working memory mechanisms in human cognition, we propose ReMind, a selective memory access framework that decides whether history is needed and which recalled observations to use. When recent observations suffice, ReMind answers directly; otherwise, it retrieves candidates from multimodal episodic memory, selects query-relevant historical frames, and assembles them with event captions and intact recent observations into a compact working memory for answering. As a prototype to validate this workflow, the base ReMind uses a single frozen VLM to execute all stages in a generative manner. To accelerate query routing and evidence selection, ReMind-J introduces Jev for direct routing and parallel frame selection. Experiments on OVO-Bench and StreamingBench across three VLM backbones demonstrate enhanced real-time perception and historical tracing capability, with ablations confirming the benefits of both adaptive routing and post-retrieval selection. On OVO-Bench with Qwen3-VL-8B, ReMind-J achieves an approximately $4\\times$ speedup over generative ReMind with comparable accuracy, while its fine-tuned variant, ReMind-JS, reaches 78.50% Overall accuracy at lower mean answer latency than the baseline.",
+    "categories": [
+      "cs.CV"
+    ],
+    "published": "Mon, 07 Dec 2026 00:00:00 -0500",
+    "updated": "Mon, 07 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.07124",
+    "primary_category": "cs.CV",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.07124"
+      }
+    ],
+    "relevance_score": 0.20033289610482685,
+    "max_similarity": 0.21921670618937542,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2610.14671",
+    "title": "SPARE: Shared Perception and Adaptive Retrieval of Evidence for Streaming Video Understanding",
+    "authors": [
+      "Senbin Xu, Zijun Zhang, Xinhua Wu, Li He, Li Qiao, Zhen Gao, Yan Zhang, Rongrong Ji"
+    ],
+    "abstract": "Streaming video understanding requires answering questions from the observed video, with evidence drawn from recent observations or earlier events. Historical context can improve recall but may interfere with judgments based on recent frames. Its usefulness depends on both when it is introduced and which clips are selected, while relevance alone does not guarantee sufficient evidence for an answer. We propose SPARE, a framework that combines adaptive historical retrieval with visual encoder sharing. A lightweight gate predicts whether recent observations provide sufficient evidence to answer the question. When additional evidence is predicted to be necessary, a multimodal embedding model retrieves relevant historical clips to supplement the current context. LoRA instruction tuning trains the understanding model to use recent observations and retrieved history jointly and abstain when the evidence remains insufficient. To reduce redundant visual parameters, the understanding and retrieval branches share a visual encoder while retaining separate language backbones. Four linear adapters align the shared features with the retrieval model through distillation at the visual token and final retrieval embedding levels. With visual-only inputs, SPARE achieves 77.78% on the evaluated Real-time and Backward task groups of OVO-Bench and 73.31% on StreamingBench. Compared with Qwen3-VL-8B-Instruct evaluated at 2 fps, SPARE improves accuracy by 20.68 percentage points on OVO-Bench and 14.15 percentage points on StreamingBench.",
+    "categories": [
+      "cs.CV"
+    ],
+    "published": "Mon, 07 Dec 2026 00:00:00 -0500",
+    "updated": "Mon, 07 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2610.14671",
+    "primary_category": "cs.CV",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2610.14671"
+      }
+    ],
+    "relevance_score": 0.19482018581908667,
+    "max_similarity": 0.20721305243843074,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.07552",
+    "title": "When Can You Trust a Jev Probability? Typed Decision Models as Measurements",
+    "authors": [
+      "Rafet Sifa, Rajkumar Ramamurthy, Tobias Deu{\\ss}er, David Berghaus"
+    ],
+    "abstract": "Typed decision models such as Jev answer a question about an input with a probability for each declared answer instead of text. Asked of every record in a collection, such a question becomes a probabilistic semantic predicate whose mean estimates how often a concept holds, provided it is calibrated on that collection. Many of the current models obtain the probabilities by restricting the next-token distribution of a language model to the declared answers. The reliability of these probabilities therefore depends on training and on the inputs. We study which objectives for supervised fine-tuning and reinforcement learning yield calibrated probabilities. Cross-entropy training grows overconfident as it fits the labels, and rewarding only correct answers puts all probability on one answer. Temperature scaling largely fixes calibration in both cases, but after the correctness reward, the confidence no longer separates right from wrong answers. A Brier-score term in the reward keeps most of this separation. Experiments confirm these findings. They also show that models trained with a single label per example are hardly less confident on inputs on which human annotators disagree than on clear ones, and that Jev and other decision models stay confident when the evidence is removed from the input. We conclude with requirements for using typed decisions as measurements and a list of open problems.",
+    "categories": [
+      "cs.AI",
+      "cs.LG",
+      "cs.CL"
+    ],
+    "published": "Mon, 07 Dec 2026 00:00:00 -0500",
+    "updated": "Mon, 07 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.07552",
+    "primary_category": "cs.AI",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.07552"
+      }
+    ],
+    "relevance_score": 0.18455155866838746,
+    "max_similarity": 0.1894569352596329,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2511.18823",
+    "title": "VideoPerceiver: Enhancing Fine-Grained Temporal Perception in Video Multimodal Large Language Models",
+    "authors": [
+      "Fufangchen Zhao, Jian Gao, Danfeng Yan"
+    ],
+    "abstract": "We propose VideoPerceiver, a novel video multimodal large language model (VMLLM) that enhances fine-grained perception in video understanding, addressing VMLLMs' limited ability to reason about brief actions in short clips or rare transient events in long videos. VideoPerceiver adopts a two-stage training framework. During supervised fine-tuning (SFT), we construct \"key-information-missing\" videos by extracting event-action keywords from captions, identifying corresponding key frames, and replacing them with adjacent frames. We jointly encode original and modified video tokens with text tokens, aligning intermediate visual representations with keywords via an auxiliary contrastive loss to enhance sensitivity to fine-grained motion cues. In reinforcement learning (RL), both video variants are fed into the model to generate descriptions, and a novel relative reward ensures responses from complete videos outperform those from degraded inputs, explicitly training the model to recover temporally precise action details. We also curate a dataset of 80,000 videos with fine-grained actions and transient events. Experiments show VideoPerceiver substantially outperforms state-of-the-art VMLLMs on fine-grained action understanding and rare event captioning benchmarks, while maintaining strong performance on standard tasks. By prioritizing task-relevant visual features, our work redefines video-language model training for fine-grained perception.",
+    "categories": [
+      "cs.CV"
+    ],
+    "published": "Mon, 07 Dec 2026 00:00:00 -0500",
+    "updated": "Mon, 07 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2511.18823",
+    "primary_category": "cs.CV",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2511.18823"
+      }
+    ],
+    "relevance_score": 0.1785773454453845,
+    "max_similarity": 0.18677885901119226,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.07612",
+    "title": "BLIP-Live-Jev: Learning Jev-Style Response Decision Controller for Proactive Streaming Video Assistance",
+    "authors": [
+      "Kanchana Ranasinghe, Artemis Panagopoulou, Wenting Zhao, Shelby Heinecke, Huan Wang, Silvio Savarese, Honglu Zhou"
+    ],
+    "abstract": "Proactive streaming video assistants must repeatedly decide when to speak, while avoiding premature, repetitive, or incorrect statements. Continuous monitoring is essential, but useful responses are sparse. We present BLIP-Live-Jev, a framework that separates a dedicated Jev-style response controller from a response generation model. Formulating response decisions as an LLM-based classification task combines the strengths of pretrained VLMs with the inference efficiency gained by avoiding iterative generation. We first construct a training pipeline with supervised tuning followed by RL tuning, leveraging this inference efficiency to perform whole-episode rollouts on videos up to 300 seconds long. This trains response control over complete interactions without updating the answer model. We evaluate our resulting controller model on 14 tasks across three benchmarks, achieving a strong balance between inference cost and performance. Results show improved interaction quality on long egocentric videos including state-of-the-art performance on ESTP-Bench, up to 9x faster amortized inference when integrated with a Qwen3.5 model, and up to 96% lower token usage when integrated with Gemini and OpenAI APIs. Our code and models are released publicly.",
+    "categories": [
+      "cs.CV"
+    ],
+    "published": "Mon, 07 Dec 2026 00:00:00 -0500",
+    "updated": "Mon, 07 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.07612",
+    "primary_category": "cs.CV",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.07612"
+      }
+    ],
+    "relevance_score": 0.17796656618798748,
+    "max_similarity": 0.19075241094467502,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.07145",
+    "title": "MedKAD: Knowledge-Aligned On-Policy Distillation for Medical Visual Question Answering",
+    "authors": [
+      "Yunhang Qian, Bo Yin, Huang Fengrui, Haozhen Gong, Xiaobin Hu"
+    ],
+    "abstract": "On-policy distillation (OPD) transfers model capabilities through token-level teacher supervision on student-generated responses. In medical visual question answering, however, providing the teacher with a ground-truth answer does not guarantee a correct medical explanation, and medically flawed reasoning may still be passed to the student through distillation. We refer to this problem as the \"medical grounding gap in distillation\". To address it, we supplement an answer-conditioned teacher with question-relevant medical knowledge and analyze its effect on teacher predictions. We find that medical knowledge affects teacher predictions disproportionately at a subset of positions, but substantial prediction changes need not provide a useful learning direction. Positions with high medical-knowledge alignment carry more consequential distillation signals than positions with large prediction shifts. Building on this finding, we propose MedKAD, which uses positive alignment between knowledge-induced prediction shifts and the student's learning direction to identify knowledge support consistent with the student's learning objective. MedKAD assigns additional distillation weight to these positions while retaining uniform supervision across all positions. Experiments on OmniMedVQA across eight imaging modalities, five question types, and three Qwen3-VL teacher-student configurations show that MedKAD consistently outperforms standard OPD. The mean accuracy across eight modalities improves by more than 10 percentage points in each configuration, demonstrating broad applicability and consistent performance advantages across medical tasks and model scales. Our code and data are available at https://github.com/yunhang8658/MedKAD.",
+    "categories": [
+      "cs.CV"
+    ],
+    "published": "Mon, 07 Dec 2026 00:00:00 -0500",
+    "updated": "Mon, 07 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.07145",
+    "primary_category": "cs.CV",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.07145"
+      }
+    ],
+    "relevance_score": 0.1769099511375866,
+    "max_similarity": 0.1822073074741892,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.07150",
+    "title": "ChunkingVDR: Bridging Page-Level and Token-Level Visual Document Retrieval with Structured Page Chunks",
+    "authors": [
+      "Zeliang Li, Xiaofen Xing, Kailing Guo, JinChen Tang, Xiangmin Xu"
+    ],
+    "abstract": "Visual Document Retrieval (VDR) builds retrieval systems by encoding page image into embedding with vision-language models. Existing methods face a fundamental trade-off. Token-level multi-vector models enable fine-grained evidence matching through late interaction, but require substantial storage and incur high retrieval latency. Page-level single-vector models are more efficient, but compress the entire page into a single global representation, causing local evidence to be overlooked. To address this issue, we propose **ChunkingVDR**, a chunk-level multi-vector VDR framework. It first constructs an axial chunk pyramid by partitioning pages along horizontal and vertical reading axes. A lightweight residual alignment adapter then calibrates query and chunk representations through multi-node contrastive learning. Finally, a two-route multi-scale retrieval algorithm aggregates query-relevant evidence across scales. Without costly token-level late interaction, ChunkingVDR enables local-evidence-aware retrieval. Experiments on the ViDoRe v3 benchmark show that ChunkingVDR consistently improves mainstream single-vector backbones, with average gains of $2.10$ and $3.09$ points under the $8$B and $2$B settings, respectively. ChunkingVDR-8B achieves $96\\%$ of the retrieval performance of the best token-level multi-vector model while using only $1.99\\%$ of its storage and $12.05\\%$ of its latency, achieving a better balance between performance and efficiency.",
+    "categories": [
+      "cs.CV",
+      "cs.IR"
+    ],
+    "published": "Mon, 07 Dec 2026 00:00:00 -0500",
+    "updated": "Mon, 07 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.07150",
+    "primary_category": "cs.CV",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.07150"
+      }
+    ],
+    "relevance_score": 0.17446173965562173,
+    "max_similarity": 0.18696460027829062,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.07324",
+    "title": "From RAGs to rich responses. Enhancing LLM reliability through retrieval-augmented generation",
+    "authors": [
+      "Holle Meding, Aurel Daugs"
+    ],
+    "abstract": "How can Large Language Models (LLMs) be made reliable for historical research? This article tests a retrieval-augmented generation (RAG) pipeline combining models with vector-based retrieval from a corpus of the German newspaper DER SPIEGEL. Results show that while RAG reduces hallucinations, results vary in quality. We argue that its value depends on domain expertise, parameter optimisation, and transparent documentation, supporting but not replacing historical interpretation.",
+    "categories": [
+      "cs.AI",
+      "cs.CL"
+    ],
+    "published": "Mon, 07 Dec 2026 00:00:00 -0500",
+    "updated": "Mon, 07 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.07324",
+    "primary_category": "cs.AI",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.07324"
+      }
+    ],
+    "relevance_score": 0.16982944065603117,
+    "max_similarity": 0.1712713939302063,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.07981",
+    "title": "PIVOT: A Unified Agentic Framework for Streaming Long-Video Understanding",
+    "authors": [
+      "Qiushi Lyu, Qianlan Yang, Ziqi Pang, Dongxu Li, Wentao Wu, Aleksei Timofeev, Zhe Gan, Yu-Xiong Wang, Liang-Yan Gui"
+    ],
+    "abstract": "Streaming long-video understanding is a realistic setting for always-on video assistants, where visual input arrives continuously and users may ask questions at arbitrary times. We study streaming long-video question understanding (QA) under a unified temporal formulation in which multiple questions are revealed over time and may concern the past, present, or future relative to their query times. The model receives no task-type labels and must operate under strict sequential access and bounded shared memory, deciding whether each active question is already answerable or should remain open for future evidence. To evaluate this formulation, we propose Ref2Stream (Reference-to-Stream), a general benchmark-conversion protocol that turns temporally grounded offline video QA benchmarks into streaming QA benchmarks. Instantiated on LVBench, Ref2Stream yields LVBench-Ref2Stream, which mixes past, present, and future questions under strict sequential access and evaluates both answer accuracy and answer latency. Existing streaming video methods typically improve efficiency or response timing through predefined compression, retrieval, or response policies, while offline video agents perform adaptive evidence gathering but assume access to the full video and target question. We introduce PIVOT (Planning over Incremental Video Observations for Timely Answering), a unified agentic framework that incrementally updates bounded memory from the observed stream and uses a planner-controlled action loop to retrieve relevant memory, analyze current evidence, reflect on candidate answers, and decide whether to answer or defer. Our work suggests that agentic reasoning is a promising direction for building streaming long-video systems that can adaptively gather evidence and answer only when sufficient information has been observed. We release our code and benchmark at: https://github.com/AlfredLyu/PIVOT.",
+    "categories": [
+      "cs.CV"
+    ],
+    "published": "Mon, 07 Dec 2026 00:00:00 -0500",
+    "updated": "Mon, 07 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.07981",
+    "primary_category": "cs.CV",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.07981"
+      }
+    ],
+    "relevance_score": 0.16283403113925143,
+    "max_similarity": 0.1697398830604894,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.05248",
+    "title": "CoTAC: Codec-Prior-Guided Token Triage and Compression for Streaming Video Understanding",
+    "authors": [
+      "Yinghao Zeng, Qianyu Wang, Yuanchao Bai, Junjun Jiang, Xianming Liu"
+    ],
+    "abstract": "Multimodal large language models (MLLMs) have made substantial progress in video understanding. However, continuously accumulated visual tokens in streaming inputs create growing computation and memory costs. Most existing streaming methods typically select or compress tokens only after visual encoding or prefill, leaving substantial frontend overhead during online inference. Recent studies have explored codec priors, which naturally encode the spatiotemporal redundancy of videos, but these methods often require costly training and are rarely designed for causal streaming scenarios. To address these limitations, we propose CoTAC (Codec-Prior-Guided Token Triage and Compression for Streaming Video Understanding), a strictly causal, training-free, and plug-and-play framework that uses codec priors to guide sampling, token triage, and KV cache compression. Specifically, CoTAC adaptively samples frames according to their coding costs: all I-frames are retained as scene anchors, whereas P-frames are sampled densely in rapidly changing segments and sparsely in static segments. It then uses macroblock-level motion vectors to classify visual tokens into dynamic, static details, and background. Finally, CoTAC applies type-aware KV cache compression to remove spatiotemporal redundancy from both static and dynamic memories. This design maintains bounded memory usage for video streams of arbitrary length. Under the same 6K KV cache budget, CoTAC reduces peak GPU memory by up to 8.3% and time to first token (TTFT) by up to 26.4% compared with the most efficient competing method in our evaluation. It further achieves a steady-state real-time factor of 0.429 and strong accuracy among training-free methods, reaching 81.96% on StreamingBench and 62.32% on OVO-Bench.",
+    "categories": [
+      "cs.CV",
+      "eess.IV",
+      "cs.MM"
+    ],
+    "published": "Mon, 07 Dec 2026 00:00:00 -0500",
+    "updated": "Mon, 07 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.05248",
+    "primary_category": "cs.CV",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.05248"
+      }
+    ],
+    "relevance_score": 0.16101272305097775,
+    "max_similarity": 0.17554015291019312,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2510.18935",
+    "title": "Feature Extraction in the Remote Sensing Data Value Chain: A Systematic Review of Methods and Applications",
+    "authors": [
+      "Nathan Mankovich, Kai-Hendrik Cohrs, Homer Durand, Vasileios Sitokonstantinou, Tristan Williams, Gustau Camps-Valls"
+    ],
+    "abstract": "High-dimensional remote sensing data strain downstream machine learning methods, and feature extraction is the standard remedy. The feature extraction literature for remote sensing, however, is fragmented across data types, tasks, and methodological eras. This review integrates these fragments within a single framework that classifies any feature extraction method by three choices, namely the input dataset, the mapping, and the properties preserved. We follow feature extraction along the remote sensing data value chain, from compression, cleaning, and fusion to visualization, anomaly detection, and prediction. Along this chain, the dominant method shifts systematically from fixed linear transforms toward deep networks as tasks demand increasingly general features. We then synthesize evaluation practice and argue that task-based metrics reflect downstream utility more faithfully than task-agnostic ones. We close with three assessments of feature extraction in the era of foundation models. Foundation models are moving toward a unified representation of remote sensing data but have not reached it. Classical feature extraction complements them rather than being superseded by them. Robustness and interpretability remain essential, and still largely unmet, requirements for feature extraction in remote sensing.",
+    "categories": [
+      "cs.CV"
+    ],
+    "published": "Mon, 07 Dec 2026 00:00:00 -0500",
+    "updated": "Mon, 07 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2510.18935",
+    "primary_category": "cs.CV",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2510.18935"
+      }
+    ],
+    "relevance_score": 0.15866764253313856,
+    "max_similarity": 0.16061435216245165,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.06903",
+    "title": "PAIRS: Causal Adaptation of World Model Agents through Test-time Paired Action Attribution",
+    "authors": [
+      "Hanrui Xu, Zongji Yu, Bo Peng, Yingjun Shang, Run Liu, Chen Gong, Chaochao Lu"
+    ],
+    "abstract": "Reliable action execution is increasingly important for task-oriented agents. Therefore, action-conditioned world models (AWMs) have been proposed to predict action outcomes for planning. Unfortunately, the environment dynamics in practical applications are usually changed, which makes it difficult for the agent to achieve adaptation during the employment time. Existing methods address this issue by continually recalibrating transition predictions from the observation under historical actions. However, indiscriminately applying an executed action would not attribute the accurate effect of environmental dynamics on the current state. To address this problem, we propose \\textbf{PAIRS}, a test-time adaptation framework that applies \\emph{executed counterfactual supervision} to adapt action selection under changed dynamics. Specifically, we apply the potential outcomes framework to compare alternative action sequences by executing them from the same restored decision context. Subsequently, we convert their measured outcome differences into preferences and then train a lightweight policy adapter while keeping the pretrained world model and base controller fixed. Overall, \\textbf{PAIRS} learns reusable action corrections from paired task outcomes, avoiding repeated alternative executions at subsequent decisions. Across eight tasks, \\textbf{PAIRS} achieves state-of-the-art average success among the compared AWM adaptation methods under changed dynamics, improving over frozen control by $13.2$ percentage points ($31.0\\%$ relative) while largely preserving nominal-task performance. Code is available at \\href{https://github.com/Pegasus1012/PAIRS}{\\textcolor{blue}{https://github.com/Pegasus1012/PAIRS}}",
+    "categories": [
+      "cs.AI"
+    ],
+    "published": "Mon, 07 Dec 2026 00:00:00 -0500",
+    "updated": "Mon, 07 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.06903",
+    "primary_category": "cs.AI",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.06903"
+      }
+    ],
+    "relevance_score": 0.15412614204456004,
+    "max_similarity": 0.1699409997151741,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.06741",
+    "title": "Choosing What to Adapt to: Camera Control for Test-Time Adaptation",
+    "authors": [
+      "Hongjun Suh, Young D. Kwon, Hyung-Sin Kim"
+    ],
+    "abstract": "When a model adapts at test time, the camera setting used to capture each scene affects both its prediction and the data available for subsequent updates. Camera control usually selects captures for a fixed model, but the setting at which the frozen (non-adapted) model is most accurate can be the wrong one to hold during adaptation. On physical recaptures of the same scenes at 27 settings, another setting is at least one percentage point more accurate during adaptation in 18% of 720 combinations of model, corruption, and lighting environment, by 4.0 percentage points (pp) on average. We introduce CAPTA, a label-free policy that takes one capture per scene. CAPTA searches the camera settings using the frozen model's prediction confidence and the pixel entropy of the image, commits to one setting, and then starts adaptation on the resulting stream. Across four models on ImageNet-ES Diverse, CAPTA improves full-stream accuracy by 16.7 pp over auto-exposure and by 6.6 pp over Lens, which selects among 27 captures of every scene, each followed by the same adaptation. We also study a probe that compares the leading settings on further batches before the commit. On BatchNorm models, scoring these settings by the prediction entropy that remains after the normalization statistics are replaced, without updating weights, halves the regret of the committed setting, whereas scores from the frozen model do not. Over a 10,000-prediction stream, committing directly after the search yields higher accuracy on every model, so we report the probe as an option.",
+    "categories": [
+      "cs.LG",
+      "cs.CV"
+    ],
+    "published": "Mon, 07 Dec 2026 00:00:00 -0500",
+    "updated": "Mon, 07 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.06741",
+    "primary_category": "cs.LG",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.06741"
+      }
+    ],
+    "relevance_score": 0.15097681623668452,
+    "max_similarity": 0.1694586129324625,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.06859",
+    "title": "How Far Is a Local Self-Adaptive Agent from Frontier Models on Scientific Code?",
+    "authors": [
+      "Wannita Takerngsaksiri, Manya Mahajan, Scott Barnett"
+    ],
+    "abstract": "Autonomous research agents built on large language models (LLMs) now generate the code behind scientific results, and such code often runs yet is scientifically wrong. To mitigate this, in software engineering, iterative code refinement, which later evolved into self-adaptive agents, is known to improve results on unit-test benchmarks. However, little has been measured on scientific code. In addition, while frontier models lead across benchmarks, open-weight models that run locally have grown capable of narrowing the gap, and they can be used where the data of an ongoing study must stay in-house. Therefore, our main research question is to assess how far a local self-adaptive agent is from frontier models on scientific tasks. In this paper, we introduce LoopLab, a harness that runs a self-adaptive coding agent, which executes code, inspects the outcome, and revises based on feedback. We conducted an experiment of LoopLab on 70 AstroVisBench notebooks with two local models, qwen3.5:122b and qwen3.8:27b, analyzing the revision budget up to 30. We compare each budget against three single-pass frontier models. Our findings show that (1) on output correct of processing tasks, 122B reaches Gemini 3.1 Pro, GPT-6 Sol and Claude Opus 5 within two, three, and five rounds respectively, and by thirty rounds leads all three significantly; (2) the improvement comes early, as both models separate from their first-pass by the second round and no increase after the eighth round is significant; and (3) committing the best round rather than the last round increases runs error-free by up to 22.9% and output correct by up to 15.8%. We also observe an oracle gap, the share of code that runs error-free yet is not output correct, of 8.8% to 35.7% depending on the model, task type and budget. This gap suggests the need to improve the scientific knowledge of agents, which the loop cannot supply.",
+    "categories": [
+      "cs.AI",
+      "cs.SE"
+    ],
+    "published": "Mon, 07 Dec 2026 00:00:00 -0500",
+    "updated": "Mon, 07 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.06859",
+    "primary_category": "cs.AI",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.06859"
+      }
+    ],
+    "relevance_score": 0.1492114865240479,
+    "max_similarity": 0.16546321066466965,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.07408",
+    "title": "Evaluating Jev for LLM Moderation and Cascaded Guardrails",
+    "authors": [
+      "Tugrahan Karakadioglu, Deniz Ozcan"
+    ],
+    "abstract": "We evaluate Jev, a commercial decision model that returns a score for a typed question and receives instructions separately from the content it assesses. We use the fixed version jev-1.13.0 without task-specific fine-tuning and compare it with Llama Guard 4 and Qwen3Guard-Gen-8B on common public examples. With the same hazard category names as Llama Guard 4, Jev is approximately 9 F1 points higher on English prompt and response harm classification. Relative to Qwen3Guard strict, Jev is 1.0 F1 point lower on prompts (95% CI: -2.0 to +0.1) and 6.1 points lower on responses (-7.3 to -5.0). On prompt harm, a cascade that routes roughly one fifth of items to Qwen3Guard strict improves on it by 1.8 F1 points (1.1 to 2.4). The response cascade does not show the same gain. Recall varies by harm category across the two evaluated policy texts. Labeled threshold selection improves some datasets, including DynaBench and deepset, with mixed results across harm datasets. At the default threshold, Jev with the MLCommons category names flags 63.7% of benign OR-Bench-Hard-1K prompts. Separate instruction fields reduce instruction-override and question-hijack attacks in the evaluated settings. In the separate-field runs, a fake verdict still flips 14.0% of initially correct harmful prompt decisions and 17.3% of initially correct harmful response decisions.",
+    "categories": [
+      "cs.AI"
+    ],
+    "published": "Mon, 07 Dec 2026 00:00:00 -0500",
+    "updated": "Mon, 07 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.07408",
+    "primary_category": "cs.AI",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.07408"
+      }
+    ],
+    "relevance_score": 0.14314455780975227,
+    "max_similarity": 0.14971175349828258,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.07317",
+    "title": "EpiSelect: Episodic Memory-Based Selection for Long Video Moment Localization",
+    "authors": [
+      "Yisen Feng, Haoyu Zhang, Meng Liu, Qiaohui Chu, Weili Guan, Liqiang Nie"
+    ],
+    "abstract": "Multimodal large language models (MLLMs) have shown potential for video understanding, yet long video moment localization remains challenging due to limited visual token budgets and context length. Existing MLLM-based approaches commonly adopt coarse-to-fine localization, where sparse observations at the coarse stage may fail to distinguish the target moment from temporally nearby or semantically similar hard negatives. To address this limitation, we propose \\textbf{EpiSelect}, an episodic memory-based selection framework for long video moment localization. EpiSelect first obtains a compact set of candidate segments from a conventional temporal localizer and then performs fine-grained reasoning with an MLLM. Each candidate is processed over multiple turns to construct episodic memory, which progressively preserves query-relevant and temporally organized evidence. The MLLM then jointly examines the candidate segments and their fine-grained episodic memories to select the best-matching segment. To optimize this long-horizon reasoning process, we further introduce a step-wise policy optimization strategy with confidence-aware scoring and localized credit assignment, providing dense supervision under group relative policy optimization (GRPO). Extensive experiments across three long-video localization benchmark settings demonstrate that EpiSelect achieves state-of-the-art performance while maintaining favorable efficiency and consistent gains across different candidate generators. Our code is available at https://github.com/Yisen-Feng/EpiSelect.",
+    "categories": [
+      "cs.CV"
+    ],
+    "published": "Mon, 07 Dec 2026 00:00:00 -0500",
+    "updated": "Mon, 07 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.07317",
+    "primary_category": "cs.CV",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.07317"
+      }
+    ],
+    "relevance_score": 0.1420881332470595,
+    "max_similarity": 0.15429905976644315,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.07479",
+    "title": "Jev-Medical: Evaluating a System-One Model on Medical Multiple-Choice Questions",
+    "authors": [
+      "Xiangyu Zheng, Jiayi He, Jiaming Deng, Hao Liu, Zewen Sun, Yun Li, Jun Wang, Jing Zhao, Yongqiang Tang, Xiuyuan Chen"
+    ],
+    "abstract": "Medical decisions often require comparing several plausible actions for the same patient. We evaluated Jev using three benchmarks: MedMCQA (Indian medical entrance examinations), MedQA (medical licensing questions from the United States and mainland China), and GAPS-NSCLC-preview (guideline-based clinical scenarios). Jev achieved 84.9-90.2% accuracy across the three examination collections. Reordering answer options had little effect on accuracy, whereas replacing the correct option with \"All other options are incorrect\" reduced accuracy by 27-35 percentage points across two paired MedQA sets. Accuracy also declined for GPT-4o, GPT-6-astra, GPT-5.4, and Qwen3.8-27B under the same replacement. Across 69 GAPS lung cancer scenarios, Jev ranked at least one reference management option first in 93.04% of trials with 20 candidates and 85.80% with 30 candidates, with the remaining candidates drawn from low-similarity alternatives. Jev performed well on medical examinations and retrieved reference management options near the top of its rankings in clinical vignettes.",
+    "categories": [
+      "cs.AI"
+    ],
+    "published": "Mon, 07 Dec 2026 00:00:00 -0500",
+    "updated": "Mon, 07 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.07479",
+    "primary_category": "cs.AI",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.07479"
+      }
+    ],
+    "relevance_score": 0.14071335298778226,
+    "max_similarity": 0.14838554158262304,
+    "relevance_source": "zotero"
+  }
+]
