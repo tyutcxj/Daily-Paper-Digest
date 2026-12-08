@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f1f6f8">
+  <title>Efficient yet Effective: Visual Document Retrieval via Plug-and-Play Reconstructive Late Interaction · Daily arXiv</title>
+  <link rel="stylesheet" href="../assets/digest.css?v=guide-5">
+  <script src="../assets/digest.js?v=guide-1" defer></script>
+  <link rel="stylesheet" href="../assets/reader.css?v=2">
+  <script src="../assets/reader.js?v=1" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">跳到内容</a>
+  <header class="site-header">
+    <div class="page-shell header-inner">
+      <a class="site-brand" href="../index.html">
+        <span class="brand-mark"><i class="bi bi-journal-text" aria-hidden="true"></i></span>
+        <span>Daily <strong>arXiv</strong></span>
+      </a>
+      <form class="header-search" action="../search.html" role="search">
+        <i class="bi bi-search" aria-hidden="true"></i>
+        <input type="search" name="q" aria-label="搜索往期论文标题" placeholder="搜索往期论文标题" maxlength="160" required>
+        <button type="submit">搜索</button>
+      </form>
+      <a class="header-source" href="https://github.com/tyutcxj/Daily-Paper-Digest"><i class="bi bi-github" aria-hidden="true"></i><span>GitHub</span></a>
+    </div>
+  </header>
+  <div class="page-shell workspace">
+    <aside class="site-rail">
+      <nav class="site-nav" aria-label="日报导航"><a class="site-nav-link" href="../index.html"><i class="bi bi-journal-text" aria-hidden="true"></i><span>论文导览</span></a><a class="site-nav-link" href="../daily/2026-12-08.html" aria-current="page"><i class="bi bi-file-text" aria-hidden="true"></i><span>每日论文</span></a><a class="site-nav-link" href="../conferences.html"><i class="bi bi-bar-chart" aria-hidden="true"></i><span>会议指南</span></a><a class="site-nav-link" href="../reports.html"><i class="bi bi-tags" aria-hidden="true"></i><span>技术报告</span></a><a class="site-nav-link" href="../history.html"><i class="bi bi-clock-history" aria-hidden="true"></i><span>历史归档</span></a></nav>
+    </aside>
+    <main class="workspace-content" id="content">
+      <article class="reader-workspace" data-reader data-reader-default="guide">
+        <nav class="reader-breadcrumb" aria-label="文章位置">
+          <a href="../daily/2026-12-08.html#entry-12"><i class="bi bi-arrow-left" aria-hidden="true"></i> 返回每日论文</a>
+        </nav>
+        <header class="reader-header">
+          <div>
+            <ul class="reader-meta" aria-label="文章信息"><li>每日论文</li><li>arXiv</li><li>收录日期 2026-12-08</li></ul>
+            <h1 lang="en">Efficient yet Effective: Visual Document Retrieval via Plug-and-Play Reconstructive Late Interaction</h1>
+            <p class="reader-authors">Song-Liang Pan、Chun Yang、Chao Dong、Da-Han Wang、Xiaobin Zhu、Xu-Cheng Yin</p>
+          </div>
+          <a class="reader-link" href="https://arxiv.org/abs/2612.10866" target="_blank" rel="noopener noreferrer">发布页 <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
+        </header>
+        <div class="reader-switcher" role="group" aria-label="阅读视图" hidden>
+          <button type="button" data-reader-show="source" aria-controls="reader-source" aria-pressed="false">原文</button>
+          <button type="button" data-reader-show="guide" aria-controls="reader-guide" aria-pressed="true">中文导读</button>
+        </div>
+        <div class="reader-layout">
+
+          <section class="reader-source" id="reader-source" aria-labelledby="reader-source-title">
+            <div class="reader-panel-head">
+              <h2 id="reader-source-title"><i class="bi bi-file-text" aria-hidden="true"></i> 原文</h2>
+              <div class="reader-source-links"><a class="reader-link" href="https://arxiv.org/pdf/2612.10866" target="_blank" rel="noopener noreferrer">打开 PDF <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a></div>
+            </div>
+
+
+              <details class="reader-abstract">
+                <summary>原文摘要</summary><p lang="en">Multi-vector visual document retrieval (VDR) models use late interaction for fine-grained query-page matching, but dense page-token storage and corpus-wide MaxSim are costly. Recent work uses sparse autoencoders (SAEs) to encode dense token embeddings as sparse codes and performs final late-interaction scoring directly in the sparse space, reducing corpus storage and per-comparison cost. However, corpus-wide token scoring remains expensive, and tight sparsity budgets distort the token similarities used for ranking. We find that the codes preserve enough relevance information for candidate retrieval. Decoding the same codes before MaxSim consistently improves final ranking. Motivated by these findings, we introduce Reconstructive Late Interaction (ReLI), a plug-and-play framework for frozen multi-vector VDR backbones. ReLI replaces dense corpus embeddings with sparse page-token codes and retrieves candidate pages through a page-level sparse index, reducing storage and avoiding corpus-wide token-level scoring. It reconstructs only the candidate page tokens for MaxSim reranking with the original dense query tokens, limiting reconstruction and Dense MaxSim to the candidate set. We further introduce a recovery-oriented SAE training strategy that combines boundary-adaptive supervision with an evidence-guided reconstruction loss to improve reconstruction under the sparsity budgets used at inference and emphasize page tokens that contribute most to query-page matching. Experiments with four backbones on ViDoRe V1/V2 and the full English subset of MIRACL-VISION show that ReLI retains retrieval quality close to the uncompressed baseline while reducing storage and retrieval latency, with both savings growing with embedding dimension.</p><a class="reader-link" href="https://arxiv.org/abs/2612.10866" target="_blank" rel="noopener noreferrer">摘要来源 <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
+              </details>
+
+              <iframe class="reader-pdf" src="https://arxiv.org/pdf/2612.10866#navpanes=0&amp;view=FitH" loading="lazy" title="原文 PDF"
+                      referrerpolicy="no-referrer"></iframe>
+
+          </section>
+
+          <section class="reader-guide" id="reader-guide" aria-labelledby="reader-guide-title">
+            <div class="reader-panel-head">
+              <h2 id="reader-guide-title"><i class="bi bi-stars" aria-hidden="true"></i> 中文导读</h2>
+              <p class="reader-basis">AI 导读 · 依据公开摘要</p>
+            </div>
+            <div class="reader-guide-cards"><section class="reader-guide-card"><h3>研究问题</h3><p>多向量视觉文档检索中密集存储和全库MaxSim计算成本高。</p></section><section class="reader-guide-card"><h3>主要方法</h3><ul><li>提出Reconstructive Late Interaction (ReLI)，用稀疏自编码器编码密集token为稀疏码，通过页面级稀疏索引检索候选，再重构候选页面token进行MaxSim重排序。</li></ul></section><section class="reader-guide-card"><h3>关键贡献</h3><ul><li>减少存储和计算开销，保持检索效率，支持冻结骨干网络的即插即用。</li></ul></section></div>
+          </section>
+        </div>
+      </article></main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="page-shell footer-inner">
+      <span>Daily arXiv <span aria-hidden="true">·</span> 论文来源 <a href="https://arxiv.org/">arXiv</a></span>
+      <a href="https://github.com/tyutcxj/Daily-Paper-Digest"><i class="bi bi-github" aria-hidden="true"></i> GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>
