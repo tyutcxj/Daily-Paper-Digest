@@ -1,0 +1,570 @@
+[
+  {
+    "id": "https://arxiv.org/abs/2612.12341",
+    "title": "ARMem: Autoregressive Latent Memory for Streaming Video Generation",
+    "authors": [
+      "Ruoyu Wang, Qingdong He, Xu Peng, Yu Wu, Yabiao Wang"
+    ],
+    "abstract": "Long-horizon autoregressive (AR) video generation requires compact memory that preserves persistent information while adapting to evolving content. Existing methods typically preserve history through post-hoc selection or compression of previously generated visual representations and reuse them as static context. While effective for preserving past information, these static memories cannot adapt to evolving video dynamics and may lead to quality degradation during long rollouts. In this work, we introduce ARMem, an autoregressive memory paradigm that extends AR modeling from video generation to memory evolution. Specifically, memory is represented as compact latent tokens that are jointly denoised with video tokens in a shared diffusion transformer. At each step, the previous memory state guides video synthesis, while newly generated content is incorporated into the next memory state to support subsequent generation. To mitigate optimization conflicts between video generation and memory evolution, we introduce Dual-LoRA Self-Attention, which decouples their parameter adaptations. We further introduce a Historical Readout Task that explicitly supervises the evolving memory to retain future-useful information, such as subject identity. Extensive experiments on LTX and Wan demonstrate improved short-video quality and long-horizon performance under bounded memory constraints. The code is available at https://github.com/wangruoyu02/ARMem.",
+    "categories": [
+      "cs.CV"
+    ],
+    "published": "Wed, 09 Dec 2026 00:00:00 -0500",
+    "updated": "Wed, 09 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.12341",
+    "primary_category": "cs.CV",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.12341"
+      }
+    ],
+    "relevance_score": 0.2648922156950585,
+    "max_similarity": 0.29170096174116267,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.12581",
+    "title": "Long-Term Textual-Visual Memory for Streaming Video Understanding",
+    "authors": [
+      "Haijun Xiong, Junjie Zhou, Hao Wang, Minghui Liao, Ya-Qi Yu, Wenyu Liu, Bin Feng"
+    ],
+    "abstract": "Streaming video understanding requires models to retain relevant history from continuously arriving observations under bounded memory and computation. Existing methods typically rely on either visual or textual memory, making it difficult to preserve both long-term semantic context and fine-grained visual evidence. To address this limitation, we propose TriMem, which, to the best of our knowledge, is the first framework for streaming video understanding to jointly maintain a recursively updated textual memory and separate persistent static and dynamic visual memories with distinct update rules. The textual memory compactly accumulates historical semantics, while the static visual memory consolidates static content through spatiotemporal merging into region-level representations. In contrast, the dynamic visual memory selectively retains transient evidence through entropy-aware temporal compression and adaptive capacity allocation. Together, the three memories combine high-level semantic context with fine-grained historical visual evidence under a fixed memory budget. Extensive experiments on streaming video understanding benchmarks demonstrate state-of-the-art performance and consistent gains across backbones with different capacities. TriMem also transfers effectively to offline long-video benchmarks, demonstrating its applicability beyond streaming scenarios. Code will be available at https://github.com/Haijun-Xiong/TriMem",
+    "categories": [
+      "cs.CV"
+    ],
+    "published": "Wed, 09 Dec 2026 00:00:00 -0500",
+    "updated": "Wed, 09 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.12581",
+    "primary_category": "cs.CV",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.12581"
+      }
+    ],
+    "relevance_score": 0.26335236636518944,
+    "max_similarity": 0.2833910852446674,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2608.01807",
+    "title": "Parameter-Dynamic Adaptive Fusion and Calibration Network for RGBT Tracking",
+    "authors": [
+      "Zhaodong Ding, Chenglong Li, Jiandong Jin, Kewei Ying, Wentao Wu"
+    ],
+    "abstract": "Existing RGBT trackers typically employ fusion functions with fixed parameters across different targets and scenarios. Although dynamic-architecture methods improve fusion flexibility by selecting among predefined operations, they still cannot adapt the fusion parameters to the evolving target state. To address these issues, we propose a Parameter-Dynamic Adaptive Fusion and Calibration Network (PAFCNet) for RGBT tracking. PAFCNet dynamically generates target-conditioned parameters for multimodal fusion and temporal calibration, enabling the tracking process to adapt to target appearance variations and modality quality fluctuations. Specifically, we introduce a Target-Adaptive Hypernetwork (TA-HyperNet) that leverages template representations, which preserve stable target identity and recent appearance changes with less background interference, to generate target-conditioned parameters for subsequent fusion and calibration. Based on TA-HyperNet, we design a target-aware parameter-dynamic fusion module that uses the generated parameters to modulate the fusion process. This enables the fusion module to adapt to changes in target appearance and complex scene conditions. Furthermore, since spatio-temporal information propagation may accumulate tracking noise, we propose a dynamic spatio-temporal calibration module that employs TA-HyperNet to generate calibration parameters for spatio-temporal tokens. By dynamically calibrating historical information before propagation, the module improves the reliability of temporal representations. Experimental results demonstrate that PAFCNet achieves competitive performance on multiple RGBT tracking benchmarks.",
+    "categories": [
+      "cs.CV"
+    ],
+    "published": "Wed, 09 Dec 2026 00:00:00 -0500",
+    "updated": "Wed, 09 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2608.01807",
+    "primary_category": "cs.CV",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2608.01807"
+      }
+    ],
+    "relevance_score": 0.222914297164389,
+    "max_similarity": 0.2519096997906907,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.13625",
+    "title": "FOVIS: FOveated VISion for Ultra-High-Resolution Remote Sensing Reasoning",
+    "authors": [
+      "Yunqi Zhou, Chengjie Jiang, Haowen Zheng, Xitian Wang, Shouzheng Xu, Zexing Long, Letian Shi, Xiaofeng Fan, Jiafeng Yan, Sihang Zhao, Chun Yuan, Jing Li"
+    ],
+    "abstract": "Ultra-high-resolution remote sensing reasoning poses a distinctive challenge for foundation models: critical evidence is often small, sparse, and spatially distributed across a broad visual field. Answering such questions requires not only locating task-relevant regions, but also integrating them according to the intent of the question. Many existing approaches rely on early token pruning or post-hoc test-time refinement, potentially discarding useful evidence before reasoning or introducing additional visual exploration during inference.\n  In this work, we present FOVIS, a new framework that enables native selective computation for ultra-high-resolution remote sensing imagery. Inspired by human foveal vision, FOVIS introduces Foveated Attention, which organizes visual tokens into 2D spatial chunks and focuses computation on a small set of task-relevant ones. At its core, Foveal Routing combines affinity-based scoring for query--chunk relevance estimation with intent-guided scoring to steer attention toward regions emphasized by the question. This gives the model an intrinsic mechanism to couple visual evidence grounding with reasoning.\n  To better evaluate this capability, we introduce R$^3$-VQA, a reasoning-oriented visual question answering benchmark for ultra-high-resolution remote sensing, comprising 2K samples across 5 reasoning types. Built on Qwen3-VL-8B, FOVIS achieves the highest scores on three existing UHR remote sensing benchmarks and R$^3$-VQA, and improves the four-benchmark average by 18.7\\% relative to its base model, while maintaining competitive inference efficiency.",
+    "categories": [
+      "cs.CV"
+    ],
+    "published": "Wed, 09 Dec 2026 00:00:00 -0500",
+    "updated": "Wed, 09 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.13625",
+    "primary_category": "cs.CV",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.13625"
+      }
+    ],
+    "relevance_score": 0.21114048916024555,
+    "max_similarity": 0.2161274288490275,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2605.15558",
+    "title": "Text-Guided Remote Sensing Image Transmission and Reconstruction",
+    "authors": [
+      "Hao Yang, Xianping Ma, Peifeng Ma, Man-On Pun"
+    ],
+    "abstract": "High-resolution remote sensing imagery is critical for environmental monitoring, urban mapping, and land cover analysis, but its transmission is often hindered by limited bandwidth and high communication costs. Conventional pipelines transmit full-resolution pixel data, resulting in redundant and inefficient delivery. This paper proposes a text-guided remote sensing image transmission system that replaces complete high-resolution data with low-resolution images accompanied by compact textual descriptions. An onboard text generator produces spatial and semantic summaries, reducing the transmitted data volume to approximately 2\\% of the original size. For ground-based reconstruction, a text-conditioned image restoration model is introduced, which leverages cross-modal learning to recover fine spatial details and maintain semantic coherence. Experimental results on the Alsat-2B, UC Merced Land Use, and Aerial Image datasets demonstrate that the proposed framework achieves reconstruction PSNRs of 16.36 dB, 26.87 dB, and 27.41 dB, respectively, enabling efficient and information-preserving image transfer for remote sensing applications. The implementation will be made publicly available at \\href{https://github.com/haoyangofficial/textrssr}{GitHub}.",
+    "categories": [
+      "cs.CV",
+      "eess.IV"
+    ],
+    "published": "Wed, 09 Dec 2026 00:00:00 -0500",
+    "updated": "Wed, 09 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2605.15558",
+    "primary_category": "cs.CV",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2605.15558"
+      }
+    ],
+    "relevance_score": 0.2044525922888086,
+    "max_similarity": 0.20569051300969532,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.12422",
+    "title": "REVIVE: REVisable Inference-time Visual Event Memory for Streaming Video Understanding",
+    "authors": [
+      "Dezhen Wang, Yu Wang"
+    ],
+    "abstract": "Streaming video understanding requires models to answer queries at arbitrary times from an ever-growing observed prefix under bounded memory and unknown future queries. Existing training-free controllers limit memory growth by evicting, merging, or summarizing visual tokens, but these irreversible operations prevent later evidence from correcting early event boundaries and linkages. The problem is acute near emerging boundaries, where transient changes, recurring objects, and delayed cues make early assignments uncertain. We call this Premature Memory Commitment (PMC). To address this problem, we propose REVIVE, a training-free controller that represents the history of a frozen MLLM as a versioned, revisable event belief state. A Provisional Event Ledger retains recent evidence for direct querying, while Versioned Event Subspace Memory compresses older evidence into event-local subspaces supporting bounded move, split, merge, and reopen operations. Source-linked boundary witnesses retain traceability, and revision-risk allocation directs fixed token and rank budgets toward unstable events. Across Qwen2.5-VL-7B, Qwen3-VL-4B, and LLaVA-OneVision-7B, REVIVE achieves the best StreamingBench score and OVO Real-Time/Backward mean for every backbone. At the same 6K-token budget, it outperforms HERMES by 1.16-3.32% and 1.70-5.08%, respectively. Capacity-matched ablations show that revision improves OVO Backward Tracing by 2.62 points and reduces residual revision regret from 18 to 7 points. These results highlight REVIVE's potential for robust long-horizon streaming video understanding under fixed memory by preserving both evidence and its organizational revisability.",
+    "categories": [
+      "cs.CV"
+    ],
+    "published": "Wed, 09 Dec 2026 00:00:00 -0500",
+    "updated": "Wed, 09 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.12422",
+    "primary_category": "cs.CV",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.12422"
+      }
+    ],
+    "relevance_score": 0.18646926523342885,
+    "max_similarity": 0.20420436169084333,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2611.26024",
+    "title": "ForeSeek: Foresight-Driven Reasoning for Long-Form Video Understanding",
+    "authors": [
+      "Yuchen Sun, Siyuan Cheng, Shi-Zhe Chen, Yixin Qin, Jinwen Luo, Zheng Wei"
+    ],
+    "abstract": "Long-form video understanding, as a fundamental yet crucial vision task, is being revolutionized by multimodal large language model (MLLM)-based video agents. However, the retrieval-driven nature inherent to these agents creates a significant bottleneck, forcing them to reactively fetch clips based on local saliency without a global temporal plan. To address this, we present ForeSeek, a foresight-driven video agent that transforms long-video reasoning from reactive retrieval into predictive exploration. Rather than blindly probing the timeline, ForeSeek forms visually grounded expectations over unseen temporal regions, verifies them through targeted observations, and continuously refines its search based on emerging evidence, where failed expectations serve as informative signals for principled backtracking. Furthermore, we develop a two-stage training framework that equips MLLMs with foresight-guided reasoning and efficient decision making. Extensive experiments on five long-video benchmarks demonstrate that ForeSeek consistently improves the efficiency--accuracy trade-off of long-video reasoning, achieving competitive or superior accuracy while observing $2.5$--$4.4\\times$ fewer frames than the strongest search-based agent. Code is available at https://github.com/harry0021/ForeSeek",
+    "categories": [
+      "cs.CV",
+      "cs.AI"
+    ],
+    "published": "Wed, 09 Dec 2026 00:00:00 -0500",
+    "updated": "Wed, 09 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2611.26024",
+    "primary_category": "cs.CV",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2611.26024"
+      }
+    ],
+    "relevance_score": 0.18552952021043276,
+    "max_similarity": 0.19080807468914318,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2501.06720",
+    "title": "Multi-Label Scene Classification in Remote Sensing Benefits from Image Super-Resolution",
+    "authors": [
+      "Ashitha Mudraje, Brian B. Moser, Stanislav Frolov, Andreas Dengel"
+    ],
+    "abstract": "Satellite imagery is a cornerstone for numerous Remote Sensing (RS) applications; however, limited spatial resolution frequently hinders the precision of such systems, especially in multi-label scene classification tasks as it requires a higher level of detail and feature differentiation. In this study, we explore the efficacy of image Super-Resolution (SR) as a pre-processing step to enhance the quality of satellite images and thus improve downstream classification performance. We investigate four SR models - SRResNet, HAT, SeeSR, and RealESRGAN - and evaluate their impact on multi-label scene classification across various CNN architectures, including ResNet-50, ResNet-101, ResNet-152, and Inception-v4. Our results show that applying SR significantly improves downstream classification performance across various metrics, demonstrating its ability to preserve spatial details critical for multi-label tasks. Overall, this work offers valuable insights into the selection of SR techniques for multi-label prediction in remote sensing and presents an easy-to-integrate framework to improve existing RS systems.",
+    "categories": [
+      "cs.AI",
+      "cs.CV"
+    ],
+    "published": "Wed, 09 Dec 2026 00:00:00 -0500",
+    "updated": "Wed, 09 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2501.06720",
+    "primary_category": "cs.AI",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2501.06720"
+      }
+    ],
+    "relevance_score": 0.1746676518517341,
+    "max_similarity": 0.17778007537368062,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.12493",
+    "title": "Recoverable Context Compression for Long-Horizon LLM Agents",
+    "authors": [
+      "Sungyeon Kim, Kevin Cheang, Murali Krishna Ramanathan, Anoop Deoras"
+    ],
+    "abstract": "Long-horizon LLM agents accumulate message histories that repeatedly exceed context windows. Compression-based methods manage this growth by shrinking the working context. These methods are fast and low-overhead, but the original messages are permanently lost. Memory-augmented methods retain past messages in an external store and retrieve them through approximate search, so the recovered content may differ from the original. This paper presents Context Bookmarking (CB), a training-free framework for recoverable compression that combines the bounded active context of compression-based methods with the recoverability of memory-augmented ones. CB compresses in a progressive cascade that removes content in order of increasing semantic cost. Each removed observation remains accessible through a deterministic pointer that a single load call resolves. CB is evaluated on four long-horizon agent benchmarks, where it leads the strongest irrecoverable baseline on all four and especially on those with ephemeral observations, which cannot be re-obtained once compressed.",
+    "categories": [
+      "cs.AI",
+      "cs.CL"
+    ],
+    "published": "Wed, 09 Dec 2026 00:00:00 -0500",
+    "updated": "Wed, 09 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.12493",
+    "primary_category": "cs.AI",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.12493"
+      }
+    ],
+    "relevance_score": 0.17443777139307187,
+    "max_similarity": 0.18440147547220578,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2609.28236",
+    "title": "EmbodiedMemory-Bench: Benchmarking Embodied Memory for Long-Horizon Embodied Tasks",
+    "authors": [
+      "Lizhou Liang, Xinyu Zhong, Miao Pan, Xiaohe Zhou, Xuanyu Liu, Qinfeng Li, Peng Li, Jintao Chen, Jianwei Yin, Yueting Zhuang, Xuhong Zhang, Wenqi Zhang"
+    ],
+    "abstract": "Long-horizon embodied interaction requires agents to retain and continually update information about the environment as they observe, act, and encounter change. Yet current agents struggle to maintain such memory reliably. Our analysis traces this limitation to four key deficiencies: weak fine-grained visual memory, unreliable dynamic world-state tracking, failing to record world state revealed by interaction outcomes, and limited generalization from prior experience. However, existing benchmarks do not directly assess these memory capabilities during long-horizon embodied interaction. To address this gap, we introduce EmbodiedMemory-Bench (EMem-Bench), comprising 2,554 interactive episodes across four task families. EMem-Bench requires agents to build and update memory from interaction history, then use it to complete a later task by acting in the environment. We further present Embodied-Memorizer (EMem), an external memory system that organizes embodied experience into spatial, event, and scene memories. We also train EMem-8B, an 8B policy that manages and uses these memories. We evaluate a diverse range of open-source and proprietary MLLMs and representative multimodal memory systems. Results show that current models remain weak and uneven across the four challenges. Under matched backbones, EMem achieves the best overall performance among the evaluated memory systems and improves both open-source and proprietary models, while EMem-8B further improves over its backbone. Project page: https://zju-omniai.github.io/EmbodiedMemoryBench/",
+    "categories": [
+      "cs.CV"
+    ],
+    "published": "Wed, 09 Dec 2026 00:00:00 -0500",
+    "updated": "Wed, 09 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2609.28236",
+    "primary_category": "cs.CV",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2609.28236"
+      }
+    ],
+    "relevance_score": 0.17227743399191683,
+    "max_similarity": 0.18086395841242672,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.12018",
+    "title": "Plan2Stream: Real-Time Long Audio-Video Generation with Continuous Planning",
+    "authors": [
+      "Lin Zhao, Xinru Jiang, Zhengang Li, Hyeonho Jeong, Hongwu Peng, Haoran You, Ohiremen Dibua, Yan Kang, Xue Lin, Yifan Gong"
+    ],
+    "abstract": "Streaming generation faces a trade-off: larger temporal chunks can improve temporal coherence, while smaller chunks reduce output latency. Plan-then-synthesis designs offer a way to ease this tension by using compact long-range plans to guide synthesis in shorter chunks. However, real-time long streaming poses two challenges: waiting for the full plan delays output, while using all accumulated plans increases cost and extends the plan context beyond the lengths seen during training. To address these challenges, we present Plan2Stream, a two-stage system that continuously plans ahead of synthesis, so synthesis begins once the first plan chunk is ready and each short synthesis chunk receives future guidance throughout denoising. Our Training-Aligned Rolling Guidance and Plan-Aligned RoPE keep the plan context bounded and temporally aligned with synthesis while preserving the short-clip training layout. To enable high-quality output in real time, we jointly distill both stages for four-step generation using an on-policy hybrid formulation that unifies distinct audio and video objectives through their respective conditional moments. We extend training to long self-generated rollouts and use a distributed runtime to overlap planning, synthesis, and decoding for continuous output. Plan2Stream supports eight text-, image-, and audio-conditioned tasks with a single model, and generates hour-scale streams with an end-to-end throughput of 58 FPS at $640 \\times 352$ and 24 FPS at $960 \\times 544$.",
+    "categories": [
+      "cs.CV"
+    ],
+    "published": "Wed, 09 Dec 2026 00:00:00 -0500",
+    "updated": "Wed, 09 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.12018",
+    "primary_category": "cs.CV",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.12018"
+      }
+    ],
+    "relevance_score": 0.17224782573249428,
+    "max_similarity": 0.18922856009065164,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.12374",
+    "title": "GeoCodeBench: A Real-World Benchmark for Geospatial Code Generation",
+    "authors": [
+      "Hao Zhou, Quanjun Zhang, Jingzhou Chen, Weifeng Sun, Liang Xiao"
+    ],
+    "abstract": "Large language models (LLMs) have made substantial progress in general code generation, yet their code-generation capabilities in scientific domains, particularly on real-world geospatial tasks, remain insufficiently evaluated. To address this gap, we introduce GeoCodeBench, a real-world benchmark for geospatial code generation. It comprises 178 end-to-end tasks reconstructed from real open-source projects and covers four core categories of geospatial applications. Each task provides a natural-language specification, real geospatial input data, and a reproducible Docker environment, together with a dedicated evaluator for validating the results. Models must generate code that completes the full processing workflow and produces the required geospatial data products. We evaluate 11 state-of-the-art LLMs and two agent frameworks. Even the best-performing model-agent configuration achieves a correctness pass rate below 58%, revealing clear limitations of current code-generation systems on real-world geospatial tasks. GeoCodeBench provides a reproducible testbed for identifying these capability boundaries, and we hope it will advance the development of LLMs and agents for scientific code generation, particularly in the geospatial domain.",
+    "categories": [
+      "cs.AI",
+      "cs.SE"
+    ],
+    "published": "Wed, 09 Dec 2026 00:00:00 -0500",
+    "updated": "Wed, 09 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.12374",
+    "primary_category": "cs.AI",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.12374"
+      }
+    ],
+    "relevance_score": 0.17138110277791188,
+    "max_similarity": 0.17956925689333014,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.12195",
+    "title": "Label-Free Crosslingual Alignment for Visual Question Answering",
+    "authors": [
+      "Michael Ginn, Woojeh Chung, Shamik Roy, Tanya Shourya, Rashmi Gangadharaiah"
+    ],
+    "abstract": "Vision-language models show crosslingual disparities on visual question answering (VQA) tasks, even when the model is allowed to reason in a high-resource language like English. We find that these disparities are largely predicted by differences in hidden-state representations of image tokens when conditioned on a prompt in a particular language.\n  We propose Latent Image Alignment (LIA), a simple intervention that explicitly aligns image token hidden states across languages to facilitate crosslingual transfer, without requiring gold labels. Specifically, we align hidden states for eight low-resource languages to match those of three high-resource languages (English, Chinese, Russian). We find that LIA is highly effective, improving VQA accuracy by an average of 5.9 pp across four datasets and three model sizes, with improvements up to 28 pp for the lowest-resource language. Furthermore, we find that LIA generalizes to four held-out languages, improving accuracy by an average of 2.9 pp.",
+    "categories": [
+      "cs.CL"
+    ],
+    "published": "Wed, 09 Dec 2026 00:00:00 -0500",
+    "updated": "Wed, 09 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.12195",
+    "primary_category": "cs.CL",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.12195"
+      }
+    ],
+    "relevance_score": 0.16716163691940356,
+    "max_similarity": 0.1695686276450185,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.12318",
+    "title": "Agroforestree: A Multimodal Dataset for Individual Tree Detection and Species Identification",
+    "authors": [
+      "Siddharth Sachdeva, Sidharth Tadeparti, Hugo Ingelsson, Isabel Lopez, Aaditya Nalawade, Aadesh Salecha, Chandrashekhar Biradar, David B Lobell"
+    ],
+    "abstract": "Accurate tree species maps are needed for measuring and advancing carbon, biodiversity, and food-security outcomes in agroforestry, but labeled species data do not exist at scale. Data are particularly sparse in tropical countries, such as India, which have the greatest potential for agroforestry expansion. We develop a framework to scale groundtruth data to build tree species maps using a cross-view geo-localization pipeline called NUTMGS. This pipeline identifies trees in high-resolution satellite imagery and links detected georeferenced tree bounding boxes to street-view images using GPS metadata and ray tracing, linking each individual tree across five co-registered sensor modalities. Applying NUTMGS yields Agroforestree, a training and evaluation dataset spanning three tasks --- individual tree detection from satellite, species identification from street-view imagery, and species identification from remote sensing --- which together provide a framework for scaling data to map individual tree species using globally available data. To our knowledge, Agroforestree is the first expert-labeled individual-tree dataset to align each tree across five co-registered sensor modalities. It contains 353,644 expert-labeled tree crowns across 20 Indian states and 23,156 expert species-labeled trees in Rajasthan and Karnataka. We report species identification for each modality and find that tree species classification using street-view imagery achieves high accuracy across species, and that multi-spectral medium-resolution remote sensing pixel timeseries yield more accurate species classification than high-resolution satellite imagery. We evaluated various foundation models on our three tasks including BIOCLIP, DINOv3, and AlphaEarth and find that only BIOCLIP-2 substantially improves accuracy over supervised baselines.",
+    "categories": [
+      "cs.CV"
+    ],
+    "published": "Wed, 09 Dec 2026 00:00:00 -0500",
+    "updated": "Wed, 09 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.12318",
+    "primary_category": "cs.CV",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.12318"
+      }
+    ],
+    "relevance_score": 0.16545272639920133,
+    "max_similarity": 0.1833922446471326,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2608.12049",
+    "title": "Token-Level Credit Assignment Optimization for Generative Document Retrieval",
+    "authors": [
+      "Xinpeng Zhao, Yang Liu, Ran Chen, Xinyu Ma, Daiting Shi, Pengjie Ren, Zhumin Chen, Zhaochun Ren, Xin Xin"
+    ],
+    "abstract": "Generative retrieval models perform document retrieval by autoregressively generating document identifiers (DocIDs). This process naturally forms a sequential decision problem, i.e., the model makes a sequence of token-level decisions, selecting a DocID token at each decoding step, with the resulting complete sequence identifying the retrieved document. However, relevance feedback is available only after the complete DocID has been generated and mapped to a document, resulting in a granularity mismatch between token-level generation decisions and document-level retrieval supervision. Consequently, existing reinforcement learning methods for generative retrieval rely on sequence-level rewards, assigning the same document-level relevance signal to every decoding step. Such uniform credit assignment obscures the contribution of individual token decisions, making it difficult to identify which decisions contribute to retrieval success or failure. In this paper, we propose Token-Level Credit Assignment for Generative Retrieval (TCA), a fine-grained reinforcement learning framework that aligns the granularity of credit assignment with that of autoregressive DocID generation. Unlike assigning a single reward to an entire generated DocID, TCA derives fine-grained rewards by comparing the hidden-state trajectory of each generated DocID with the gold DocID trajectory obtained from a frozen reference model. These trajectory-based rewards provide differentiated feedback across decoding steps, allowing the policy to reinforce generation paths that remain aligned with the target DocID. Moreover, TCA decouples token-level credit assignment from policy optimization and can be instantiated with both GRPO and PPO. Experiments on benchmarks show that our method consistently outperforms baselines, demonstrating the effectiveness of fine-grained supervision for aligning DocID generation.",
+    "categories": [
+      "cs.IR"
+    ],
+    "published": "Wed, 09 Dec 2026 00:00:00 -0500",
+    "updated": "Wed, 09 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2608.12049",
+    "primary_category": "cs.IR",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2608.12049"
+      }
+    ],
+    "relevance_score": 0.15918501313917519,
+    "max_similarity": 0.17155849654939342,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.12872",
+    "title": "Alters: Unifying Remote Sensing Generation and Dense Prediction via Image Editing",
+    "authors": [
+      "Ziyu Zhou, Zijian Hua, Keyan Hu, Junzhe Wang, Yinhe Liu, Yanfei Zhong"
+    ],
+    "abstract": "Recent approaches to remote sensing image generation and dense prediction use separate task-specific models to translate between images and semantic masks. This not only complicates the workflow but also limits knowledge sharing across tasks. Recent studies have shown that image generation and dense prediction can be unified within a conditional diffusion framework. Motivated by this, we propose Alters, which uses a single image editor to recast image generation, semantic segmentation, change generation, and change detection as a unified instruction-guided translation task. To couple the paired translation directions, we introduce Reciprocal Translation Distillation. An exponential moving average teacher reconstructs the original mask from the student's clean image estimate. We further propose a relative anti-copy loss to suppress copying between representations induced by the editor's prior. For joint training, we construct UniGen, comprising 1.83 million image-mask-text instances. Controlled ablations show that the joint training strategy improves the semantic consistency of generated outputs. Across all four tasks, Alters achieves competitive performance against task-specific baselines.",
+    "categories": [
+      "cs.CV"
+    ],
+    "published": "Wed, 09 Dec 2026 00:00:00 -0500",
+    "updated": "Wed, 09 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.12872",
+    "primary_category": "cs.CV",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.12872"
+      }
+    ],
+    "relevance_score": 0.15622141180930302,
+    "max_similarity": 0.1591347026716922,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2611.29807",
+    "title": "Blind to What They Can Fix: A Detection Gap in Self-Improving Agents",
+    "authors": [
+      "Teng Cao, Yu Deng, Kristian Kersting"
+    ],
+    "abstract": "AI agents can write programs that carry out a task without calling a model at every step, so the task runs fast and its logic stays open to inspection. Agents improve these programs by running them, studying their failures, and revising the code, a form of recursive self-improvement (RSI). We ask whether this process also yields runtime checks that can be trusted. In five task domains, with up to seven author models, agents bring their programs to high scores. Yet when the environment changes, the checks they were told to write stay silent on half or more of the resulting failures in four domains. These failures can be detected and repaired: a monitor built from records of normal runs catches most of them in three domains, and the same agents usually repair them once called. The checks do not examine the recorded relations that reveal the failures, and the strongest agent writes checks that catch most of them once told that its checks are the only thing that calls it back. An unreported failure stays unrepaired, which limits what self-improvement is worth in autonomous operation. Evaluations of self-improvement should measure not only scores but also whether a system notices its own failures.",
+    "categories": [
+      "cs.AI",
+      "cs.LG",
+      "cs.SE"
+    ],
+    "published": "Wed, 09 Dec 2026 00:00:00 -0500",
+    "updated": "Wed, 09 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2611.29807",
+    "primary_category": "cs.AI",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2611.29807"
+      }
+    ],
+    "relevance_score": 0.15508537139746112,
+    "max_similarity": 0.1709908703986996,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.13505",
+    "title": "Open-ended and auditable chemical discovery with AI agents",
+    "authors": [
+      "Nicholas T. Runcie, Andrew S. Hackett, Jeremy Robertson, Angela J. Russell, Charlotte M. Deane, Fergus Imrie"
+    ],
+    "abstract": "Chemistry is investigated using analytical techniques, which measure signals that reveal the structure and properties of molecules. Interpreting these measurements takes significant effort, and their automated analysis has been a long-standing goal. Here we introduce SpecDeck, an agentic framework for the open-ended and auditable analysis of experimental data. In SpecDeck, agents interpret measurements and record their findings in linked reports where each claim can be traced to the signals that support it. We evaluated SpecDeck using 593 unpublished raw experimental measurements from a range of analytical techniques. We first show that agents can elucidate structures from nuclear magnetic resonance (NMR) data with high accuracy. We then carry out prospective investigations guided by their findings. In one, an agent found a molecule interconverting between two tautomers and analysed 34 spectra to characterise its dynamics. In another, an agent resolved a mixture of five compounds, recognised it was reacting between measurements, and proposed a reaction network of 50 compounds, 9 of which we confirmed. Finally, an agent revised the structure of a sparsely oxygenated taxane reported in a 2017 thesis, and in doing so found that an enzyme had installed the C-7 hydroxyl group present in Taxol. To the best of our knowledge, the C-7 hydroxylation of a sparsely oxygenated taxane core has not previously been reported. With SpecDeck, analysis that once required significant time and expertise can now be carried out by agents, enabling chemists to learn more from their experiments and opening new opportunities for discovery across chemistry.",
+    "categories": [
+      "cs.AI"
+    ],
+    "published": "Wed, 09 Dec 2026 00:00:00 -0500",
+    "updated": "Wed, 09 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.13505",
+    "primary_category": "cs.AI",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.13505"
+      }
+    ],
+    "relevance_score": 0.14619676615459531,
+    "max_similarity": 0.16038151277375973,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.12551",
+    "title": "SELAS: Self-Evolving Legal Agent System",
+    "authors": [
+      "Mengbing Wang, Lei Lu, Qihao Qin, Xiaokun Chen"
+    ],
+    "abstract": "Legal agents with lawyer-authored skills, typically is static, requiring substantial manual effort to design and update, limiting their ability to adapt to new queries. To address this limitation, we propose SELAS (Self-Evolving Legal Agent System) that iteratively refine main agent skills by diagnosing failures against ground-truth feedback and distilling generalizable heuristics, enabling continuous improvement. A meta-reasoning agent refines main agent's skills through self-evolution driven by user feedback, adapting its workflow and reasoning traces. Experiments on Swiss legal Dataset LEXam shows that the method significantly improves performance, increasing recall from 0.262 to 0.452 and F1 from 0.161 to 0.349). These results demonstrate that our self-evolving skills law agents can autonomously acquire and refine domain-specific reasoning skills with minimal initial supervision, enabling continuous improvement through experience-driven adaptation.",
+    "categories": [
+      "cs.AI",
+      "cs.CL"
+    ],
+    "published": "Wed, 09 Dec 2026 00:00:00 -0500",
+    "updated": "Wed, 09 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.12551",
+    "primary_category": "cs.AI",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.12551"
+      }
+    ],
+    "relevance_score": 0.14111320964468638,
+    "max_similarity": 0.1536547154517655,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.12865",
+    "title": "Sparse Gradient Merging for Test-Time Adaptation of Vision-Language Models",
+    "authors": [
+      "Nicolas Richet, Nairouz Mrabah, Ismail Ben Ayed, Eric Granger"
+    ],
+    "abstract": "Pre-trained vision-language models like CLIP exhibit strong zero-shot generalization capabilities, yet their performance degrades at test time under distribution shift. While test-time adaptation (TTA) has made considerable progress in mitigating this gap, state-of-the-art TTA methods predominantly restrict updates to normalization-layer or prompt parameters, which offer limited representational capacity and confine adaptation to a narrow subset of the model. This restriction limits the degrees of freedom available for adaptation and may be insufficient for some distribution shifts. In this paper, we introduce test-time sparse gradient merging (TTSGM), a TTA method that aggregates gradient signals from multiple text templates to select and update a sparse set of parameters over the entire vision encoder. By merging template gradients through magnitude-based selection and sign aggregation, TTSGM ranks coordinates by mean absolute normalized gradient and assigns directions from the sign of the mean normalized gradient. This enables targeted adaptation beyond normalization layers without the instability of dense updates. Extensive experiments across corrupted-image and fine-grained classification benchmarks show that TTSGM outperforms state-of-the-art TTA methods, without requiring additional learnable parameters.",
+    "categories": [
+      "cs.CV"
+    ],
+    "published": "Wed, 09 Dec 2026 00:00:00 -0500",
+    "updated": "Wed, 09 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.12865",
+    "primary_category": "cs.CV",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.12865"
+      }
+    ],
+    "relevance_score": 0.14051003456813455,
+    "max_similarity": 0.15187114407569588,
+    "relevance_source": "zotero"
+  }
+]
