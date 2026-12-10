@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f1f6f8">
+  <title>Exact Request Reuse for Regression Testing in Retrieval-Augmented Generation · Daily arXiv</title>
+  <link rel="stylesheet" href="../assets/digest.css?v=guide-5">
+  <script src="../assets/digest.js?v=guide-1" defer></script>
+  <link rel="stylesheet" href="../assets/reader.css?v=2">
+  <script src="../assets/reader.js?v=1" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">跳到内容</a>
+  <header class="site-header">
+    <div class="page-shell header-inner">
+      <a class="site-brand" href="../index.html">
+        <span class="brand-mark"><i class="bi bi-journal-text" aria-hidden="true"></i></span>
+        <span>Daily <strong>arXiv</strong></span>
+      </a>
+      <form class="header-search" action="../search.html" role="search">
+        <i class="bi bi-search" aria-hidden="true"></i>
+        <input type="search" name="q" aria-label="搜索往期论文标题" placeholder="搜索往期论文标题" maxlength="160" required>
+        <button type="submit">搜索</button>
+      </form>
+      <a class="header-source" href="https://github.com/tyutcxj/Daily-Paper-Digest"><i class="bi bi-github" aria-hidden="true"></i><span>GitHub</span></a>
+    </div>
+  </header>
+  <div class="page-shell workspace">
+    <aside class="site-rail">
+      <nav class="site-nav" aria-label="日报导航"><a class="site-nav-link" href="../index.html"><i class="bi bi-journal-text" aria-hidden="true"></i><span>论文导览</span></a><a class="site-nav-link" href="../daily/2026-12-10.html" aria-current="page"><i class="bi bi-file-text" aria-hidden="true"></i><span>每日论文</span></a><a class="site-nav-link" href="../conferences.html"><i class="bi bi-bar-chart" aria-hidden="true"></i><span>会议指南</span></a><a class="site-nav-link" href="../reports.html"><i class="bi bi-tags" aria-hidden="true"></i><span>技术报告</span></a><a class="site-nav-link" href="../history.html"><i class="bi bi-clock-history" aria-hidden="true"></i><span>历史归档</span></a></nav>
+    </aside>
+    <main class="workspace-content" id="content">
+      <article class="reader-workspace" data-reader data-reader-default="guide">
+        <nav class="reader-breadcrumb" aria-label="文章位置">
+          <a href="../daily/2026-12-10.html#entry-2"><i class="bi bi-arrow-left" aria-hidden="true"></i> 返回每日论文</a>
+        </nav>
+        <header class="reader-header">
+          <div>
+            <ul class="reader-meta" aria-label="文章信息"><li>每日论文</li><li>arXiv</li><li>收录日期 2026-12-10</li></ul>
+            <h1 lang="en">Exact Request Reuse for Regression Testing in Retrieval-Augmented Generation</h1>
+            <p class="reader-authors">Umesh Tharuka Malaviarachchi</p>
+          </div>
+          <a class="reader-link" href="https://arxiv.org/abs/2612.14597" target="_blank" rel="noopener noreferrer">发布页 <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
+        </header>
+        <div class="reader-switcher" role="group" aria-label="阅读视图" hidden>
+          <button type="button" data-reader-show="source" aria-controls="reader-source" aria-pressed="false">原文</button>
+          <button type="button" data-reader-show="guide" aria-controls="reader-guide" aria-pressed="true">中文导读</button>
+        </div>
+        <div class="reader-layout">
+
+          <section class="reader-source" id="reader-source" aria-labelledby="reader-source-title">
+            <div class="reader-panel-head">
+              <h2 id="reader-source-title"><i class="bi bi-file-text" aria-hidden="true"></i> 原文</h2>
+              <div class="reader-source-links"><a class="reader-link" href="https://arxiv.org/pdf/2612.14597" target="_blank" rel="noopener noreferrer">打开 PDF <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a></div>
+            </div>
+
+
+              <details class="reader-abstract">
+                <summary>原文摘要</summary><p lang="en">A document update can make a previously correct answer obsolete even when a retrieval-augmented generation (RAG) system sends the generator exactly the same request. We evaluate a retesting procedure that rebuilds the post-update request, reuses the previous output when the full request matches, and scores every output against its current reference. For a deterministic decoder, this procedure reproduces the outputs and regression decisions of a full rerun. A replay of six Go, pandas, and CPython release transitions saved 81 of 172 post-update generations (47.1%) and recovered all 11 archived regressions. A fresh, uncached evaluation on 64 HoH questions and two generators found 12 exact matches among 128 four-passage requests (9.4%). Reuse preserved all 29 observed regressions. Reducing the HoH context to one passage raised eligibility to 66 of 128 requests. The change lowered Qwen accuracy by 7.81 percentage points and raised SmolLM2 accuracy by 25.00 points. Exact reuse can therefore reduce the generation cost of a full retest, with savings that depend on the workload and the retrieval configuration.</p><a class="reader-link" href="https://arxiv.org/abs/2612.14597" target="_blank" rel="noopener noreferrer">摘要来源 <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
+              </details>
+
+              <iframe class="reader-pdf" src="https://arxiv.org/pdf/2612.14597#navpanes=0&amp;view=FitH" loading="lazy" title="原文 PDF"
+                      referrerpolicy="no-referrer"></iframe>
+
+          </section>
+
+          <section class="reader-guide" id="reader-guide" aria-labelledby="reader-guide-title">
+            <div class="reader-panel-head">
+              <h2 id="reader-guide-title"><i class="bi bi-stars" aria-hidden="true"></i> 中文导读</h2>
+              <p class="reader-basis">AI 导读 · 依据公开摘要</p>
+            </div>
+            <div class="reader-guide-cards"><section class="reader-guide-card"><h3>速览</h3><p>作者提出一种面向检索增强生成（RAG）回归测试的精确请求复用流程：文档更新后重建请求，若完整请求与旧请求一致则复用旧输出，并用当前参考对每个输出评分，以减少全量重测的生成开销。</p></section><section class="reader-guide-card"><h3>研究问题</h3><p>在文档更新后，精确复用相同请求的旧输出能否在保持回归判定一致的同时降低RAG全量重测的生成成本？</p></section><section class="reader-guide-card"><h3>主要方法</h3><ul><li>作者描述的重测流程会重建更新后的请求，完整请求匹配时复用先前输出，并将所有输出与当前参考比对评分。</li><li>作者用六次Go、pandas和CPython发布过渡的回放，以及在64个HoH问题、两个生成器上的未缓存评测来检验该流程。</li></ul></section><section class="reader-guide-card"><h3>关键结果</h3><ul><li>作者报告，回放六次发布过渡节省172次更新后生成中的81次（47.1%），并恢复全部11个存档回归；未缓存评测在128个四段落请求中发现12个精确匹配（9.4%），复用保留了全部29个观察到的回归。</li><li>作者报告，将HoH上下文减为一段后，可复用请求升至128个中的66个；该变化使Qwen准确率下降7.81个百分点，使SmolLM2准确率上升25.00个百分点。</li></ul></section><section class="reader-guide-card"><h3>适用范围与局限</h3><ul><li>作者指出，节省程度取决于工作负载和检索配置。</li><li>作者说明，在确定性解码器下该流程才复现全量重跑的输出与回归判定。</li></ul></section></div>
+          </section>
+        </div>
+      </article></main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="page-shell footer-inner">
+      <span>Daily arXiv <span aria-hidden="true">·</span> 论文来源 <a href="https://arxiv.org/">arXiv</a></span>
+      <a href="https://github.com/tyutcxj/Daily-Paper-Digest"><i class="bi bi-github" aria-hidden="true"></i> GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>

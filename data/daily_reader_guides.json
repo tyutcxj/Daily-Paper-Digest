@@ -485,5 +485,56 @@
       ]
     },
     "basis": "abstract"
+  },
+  "https://arxiv.org/abs/2612.13986": {
+    "analysis": {
+      "limitations": [],
+      "methods": [
+        "作者以各实现自身评分契约的 float64 参考，在 sweet-search 的重排调用和两个 BEIR 数据集上检查实现；在记录冻结条件下，于五款 CPU 比较 sweet-maxsim 的 int4 内核与 NumPy、PyTorch、maxsim-cpu、NextPlaid、NumKong。",
+        "性能比较区分 warm calls，并覆盖新 BEIR 调用与先前考察的 coding-agent 调用。"
+      ],
+      "overview": "作者提出 LIRK-Bench，用于 ColBERT 式重排的 CPU late-interaction 内核基准；核心贡献是把正确性检查纳入延迟比较，并发布代码与原始结果。",
+      "question": "研究问题是在归一化、截断和填充等评分契约不同的实现间，如何避免把不同函数当作同一 MaxSim 做延迟比较，并评估各 CPU 内核的正确性与性能。",
+      "results": [
+        "作者报告检查发现两个新缺陷（含 Intel AMX CPU 上 NumKong 分数无效）并确认一个已知缺陷；在 answerai-colbert-small 上 int4 规则最多损失 21% nDCG@10，NumKong 约为其精确分数一半。",
+        "作者报告在 ColBERTv2 上预先固定的检验（k=100，nDCG@10 裕度 0.01）显示 int4 规则不劣于 float32；warm calls 下 sweet-maxsim 在四款 CPU 的新 BEIR 调用上快于同一解码 int4 数据上最快的精确 float32 输入库（Intel 上 PyTorch 更快），在五款 CPU 的 coding-agent 调用上快 1.4-3.3 倍。"
+      ]
+    },
+    "basis": "abstract"
+  },
+  "https://arxiv.org/abs/2612.14377": {
+    "analysis": {
+      "limitations": [],
+      "methods": [
+        "将单臂可达性掩码投影到头视图以选择站姿和手臂，并通过 SLAM 在线构建截断符号距离场地图。",
+        "配对目标级与运动级原语，以减少模型查询同时保留底层控制。"
+      ],
+      "overview": "作者提出 MobileRUA，一个面向家庭移动操作的通用机器人使用代理框架。该框架针对跨房间搜索与双臂操作交替循环中，单一多模态大模型面临的自视角可达性受限、推理慢难以高频控制、局部视图丢失房间上下文三类障碍，耦合空间提示、离线语言先验与两层原语。",
+      "question": "研究问题是如何用单一多模态大模型驱动家庭移动操作循环，并在受限自视角、慢推理和局部视图条件下兼顾可达性判断、控制频率与房间上下文。",
+      "results": [
+        "作者报告，在100个 BEHAVIOR-1K 任务上，无逐任务训练或路由时，MobileRUA（GPT-6.2-sol）取得0.5485 Q-score和42.00%成功率，高于 RoboHarness V2 的0.4572和26.00%。",
+        "作者报告，在37个 RobotAgentBench 任务上，MobileRUA 的五维平均为70.5，超过 Codex / Astra 6.2 的62.3。"
+      ]
+    },
+    "basis": "abstract"
+  },
+  "https://arxiv.org/abs/2612.14597": {
+    "analysis": {
+      "limitations": [
+        "作者指出，节省程度取决于工作负载和检索配置。",
+        "作者说明，在确定性解码器下该流程才复现全量重跑的输出与回归判定。"
+      ],
+      "methods": [
+        "作者描述的重测流程会重建更新后的请求，完整请求匹配时复用先前输出，并将所有输出与当前参考比对评分。",
+        "作者用六次Go、pandas和CPython发布过渡的回放，以及在64个HoH问题、两个生成器上的未缓存评测来检验该流程。"
+      ],
+      "overview": "作者提出一种面向检索增强生成（RAG）回归测试的精确请求复用流程：文档更新后重建请求，若完整请求与旧请求一致则复用旧输出，并用当前参考对每个输出评分，以减少全量重测的生成开销。",
+      "question": "在文档更新后，精确复用相同请求的旧输出能否在保持回归判定一致的同时降低RAG全量重测的生成成本？",
+      "results": [
+        "作者报告，回放六次发布过渡节省172次更新后生成中的81次（47.1%），并恢复全部11个存档回归；未缓存评测在128个四段落请求中发现12个精确匹配（9.4%），复用保留了全部29个观察到的回归。",
+        "作者报告，将HoH上下文减为一段后，可复用请求升至128个中的66个；该变化使Qwen准确率下降7.81个百分点，使SmolLM2准确率上升25.00个百分点。"
+      ]
+    },
+    "basis": "abstract"
   }
 }

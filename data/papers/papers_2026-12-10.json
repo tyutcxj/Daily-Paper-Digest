@@ -1,0 +1,259 @@
+[
+  {
+    "id": "https://arxiv.org/abs/2612.14518",
+    "title": "Decoupling Seeking from Reasoning for Streaming Video Understanding",
+    "authors": [
+      "Yupei Guo, Zongshang Pang, Mayu Otani, Junhao Chen, Zhiqian Yang, Yuta Nakashima"
+    ],
+    "abstract": "A streaming video assistant must answer questions about the past (reactive queries) and respond when a certain event occurs (proactive queries), under a limited inference budget. Both types of queries share the same intermediate goal of spotting relevant evidence in the video stream. Nevertheless, prior work mostly handles them with separate pipelines, because the evidence for a reactive query already exists when the query arrives, whereas the evidence for a proactive query has yet to appear. Reactive methods therefore keep a memory of the past, and proactive methods train or prompt a model to decide when to respond. We present BiSeek, a lightweight and training-free framework that decouples evidence seeking from reasoning: one frozen multimodal embedder seeks the evidence for both kinds of query, and a frozen multimodal large language model (MLLM) reasons over it. For a reactive query, the embedder retrieves the past frames that best match the query, and the MLLM answers in one call from these frames and the recent frames. For a proactive query, the MLLM first generates visual evidence targets (VETs), short descriptions of what the evidence would look like. We then use the same frozen embedder to compute the relevance of the incoming frames to the query and its VETs to select candidate moments, and the MLLM answers the query only at these moments instead of at every step. BiSeek achieves the best overall results on three streaming video understanding benchmarks. On the hour-long StreamArena, it raises the accuracy for reactive queries from 15.1 to 18.8 and proactive accuracy from 13.4 to 20.3 over the strongest baselines. It also keeps only 2.27 MiB of embeddings for the past on average and keeps up with a live stream.",
+    "categories": [
+      "cs.CV"
+    ],
+    "published": "Thu, 10 Dec 2026 00:00:00 -0500",
+    "updated": "Thu, 10 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.14518",
+    "primary_category": "cs.CV",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.14518"
+      }
+    ],
+    "relevance_score": 0.21827098810040824,
+    "max_similarity": 0.23828354729748483,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.14382",
+    "title": "GMM-RAG:A Cross-Modal Retrieval-Augmented Generation Framework via Graph Enhancement and Unified Multimodal Embedding",
+    "authors": [
+      "Jie Wang, Honghua Huang, Xi Ge, Jianhui Su, Wen Liu, Shiguo Lian"
+    ],
+    "abstract": "Retrieval-Augmented Generation (RAG) has emerged as a powerful paradigm for enhancing the factual accuracy and interpretability of Large Language Models (LLMs). However, existing RAG frameworks predominantly focus on unimodal (text-only) retrieval, failing to fully exploit the implicit and relational features of multimodal data. To address this limitation, we propose GM-RAG, a novel Cross-Modal Retrieval-Augmented Generation Framework with Knowledge Graph Enhancement and Unified Multimodal Embedding. Within this framework, a novel Unified Multimodal Embedding module is introduced, which leverages state-of-the-art open-source multimodal embedding models to seamlessly map diverse modalities - including text, images, and videos - into a shared, high-dimensional semantic space. This unified representation effectively bridges the cross-modal semantic gap, enabling direct and precise similarity calculations between heterogeneous data types. Furthermore, we incorporate a graph enhancement mechanism to enrich the retrieved contexts with structured relational information, thereby significantly improving the model's reasoning capabilities. Extensive experiments demonstrate that our framework achieves superior performance compared to existing methods. The studies confirm the effectiveness of both the unified embedding strategy and the graph-enhanced retrieval. This work provides a robust and efficient MultiModal-RAG solution for next-generation multimodal AI systems.",
+    "categories": [
+      "cs.AI"
+    ],
+    "published": "Thu, 10 Dec 2026 00:00:00 -0500",
+    "updated": "Thu, 10 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.14382",
+    "primary_category": "cs.AI",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.14382"
+      }
+    ],
+    "relevance_score": 0.19568272796815533,
+    "max_similarity": 0.19809229669341302,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.14597",
+    "title": "Exact Request Reuse for Regression Testing in Retrieval-Augmented Generation",
+    "authors": [
+      "Umesh Tharuka Malaviarachchi"
+    ],
+    "abstract": "A document update can make a previously correct answer obsolete even when a retrieval-augmented generation (RAG) system sends the generator exactly the same request. We evaluate a retesting procedure that rebuilds the post-update request, reuses the previous output when the full request matches, and scores every output against its current reference. For a deterministic decoder, this procedure reproduces the outputs and regression decisions of a full rerun. A replay of six Go, pandas, and CPython release transitions saved 81 of 172 post-update generations (47.1%) and recovered all 11 archived regressions. A fresh, uncached evaluation on 64 HoH questions and two generators found 12 exact matches among 128 four-passage requests (9.4%). Reuse preserved all 29 observed regressions. Reducing the HoH context to one passage raised eligibility to 66 of 128 requests. The change lowered Qwen accuracy by 7.81 percentage points and raised SmolLM2 accuracy by 25.00 points. Exact reuse can therefore reduce the generation cost of a full retest, with savings that depend on the workload and the retrieval configuration.",
+    "categories": [
+      "cs.CL"
+    ],
+    "published": "Thu, 10 Dec 2026 00:00:00 -0500",
+    "updated": "Thu, 10 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.14597",
+    "primary_category": "cs.CL",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.14597"
+      }
+    ],
+    "relevance_score": 0.15589120557248917,
+    "max_similarity": 0.1584167998794568,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2610.29217",
+    "title": "When Multiple Choices Are Correct: Asymmetric Probability Allocation in Jev and Other Decision Models",
+    "authors": [
+      "Rushab Munot, Matteo Agius-D'Arrigo"
+    ],
+    "abstract": "Decision models return normalized probability distributions over candidate choices, which downstream systems can use to select valid choices. Model providers emphasize the reliability and calibration of these probabilities, and TypeSafe AI explicitly recommends probability thresholding to identify multiple valid choices. While calibration on single-answer tasks has been independently studied, the reliability of these probabilities when multiple choices are correct remains underexplored. We evaluate three decision models, Jev, Liquid d1, and GPT-6 Luna Decisions, on three datasets: MetaTool, HotpotQA, and ECtHR. Across all nine model-dataset pairs, probability thresholds select at least one correct choice in at least 98% of lists, but achieve exact-set accuracy of only 39-65%. Across lists with multiple valid choices, the lowest-ranked valid choice receives 55-72 percentage points less probability than the highest-ranked valid choice. To investigate asymmetric probability allocation, we present each model with five identical copies of a correct choice and observe substantial disparities, with mean maximum-minimum probability gaps ranging from 17 to 79 percentage points. To examine whether excessive probability concentration extends to mutually exclusive choices, we evaluate the models on ChaosNLI, which provides empirical annotator vote distributions as a probabilistic reference. Even in this setting, decision models exhibit overconfidence, concentrating probability mass on a single label despite substantial human disagreement. When two labels have annotator vote shares less than 10 percentage points apart, the corresponding model probabilities differ by an average of 67 percentage points. Our findings reveal asymmetric probability allocation across correct choices, which undermines the reliable recovery of all valid choices through probability thresholding.",
+    "categories": [
+      "cs.AI",
+      "cs.CL"
+    ],
+    "published": "Thu, 10 Dec 2026 00:00:00 -0500",
+    "updated": "Thu, 10 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2610.29217",
+    "primary_category": "cs.AI",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2610.29217"
+      }
+    ],
+    "relevance_score": 0.15370269167198744,
+    "max_similarity": 0.16527574428408293,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.13986",
+    "title": "MaxSim Is Not One Function: LIRK-Bench, a Benchmark of CPU Late-Interaction Kernels for ColBERT-Style Reranking",
+    "authors": [
+      "Marko Sladojevic, Marko Arsenovi\\'c"
+    ],
+    "abstract": "Late-interaction (MaxSim) libraries for ColBERT-style reranking differ in normalization, clamping and padding, so a latency comparison without a correctness check compares different functions. We present LIRK-Bench (Late-Interaction Reranking Kernels), which checks each implementation against a float64 reference of its own scoring contract on rerank calls from the open-source code-search engine sweet-search and two BEIR datasets. It compares the engine's int4 kernel, sweet-maxsim, with NumPy, PyTorch, maxsim-cpu, NextPlaid and NumKong on five CPUs under a recorded freeze. The checks found two new defects, including invalid NumKong scores on Intel AMX CPUs, and confirmed a known one. Choices almost harmless on ColBERTv2 are costly on answerai-colbert-small, whose candidate scores lie close together: the int4 rule loses up to 21% of its nDCG@10, and NumKong reaches about half of its exact score. For ColBERTv2, a test fixed before the held-out runs (k = 100, margin 0.01 nDCG@10) found the int4 rule non-inferior to float32. With warm calls, sweet-maxsim was faster than the fastest exact float32-input library on the same decoded int4 data on fresh BEIR calls on four CPUs (PyTorch was faster on Intel) and 1.4-3.3x faster on previously examined coding-agent calls on all five. Code and raw results are released (doi:10.5281/zenodo.24983320).",
+    "categories": [
+      "cs.IR",
+      "cs.PF"
+    ],
+    "published": "Thu, 10 Dec 2026 00:00:00 -0500",
+    "updated": "Thu, 10 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.13986",
+    "primary_category": "cs.IR",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.13986"
+      }
+    ],
+    "relevance_score": 0.14995228557445994,
+    "max_similarity": 0.1684960036056085,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2602.05897",
+    "title": "Stop Rewarding Hallucinated Steps: Faithfulness-Aware Step-Level Reinforcement Learning for Small Reasoning Models",
+    "authors": [
+      "Shuo Nie, Hexuan Deng, Chao Wang, Ruiyu Fang, Shuangyong Song, Yu Li, Xuebo Liu"
+    ],
+    "abstract": "As large language models become smaller and more efficient, small reasoning models (SRMs) are crucial for enabling chain-of-thought (CoT) reasoning in resource-constrained settings. However, they are prone to faithfulness hallucinations, especially in intermediate reasoning steps. Existing mitigation methods based on online reinforcement learning rely on outcome-based rewards or coarse-grained CoT evaluation, which can inadvertently reinforce unfaithful reasoning when the final answer is correct. To address these limitations, we propose Faithfulness-Aware Step-Level Reinforcement Learning (FaithRL), introducing step-level supervision via explicit faithfulness rewards from a process reward model, together with an implicit truncated resampling strategy that generates contrastive signals from faithful prefixes, while also mitigating reward hacking from step-level rewards. Experiments across multiple SRMs and Open-Book QA benchmarks demonstrate that FaithRL consistently reduces hallucinations in both the CoT and final answers, leading to more faithful and reliable reasoning. Code is available at https://github.com/Easy195/FaithRL.",
+    "categories": [
+      "cs.CL"
+    ],
+    "published": "Thu, 10 Dec 2026 00:00:00 -0500",
+    "updated": "Thu, 10 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2602.05897",
+    "primary_category": "cs.CL",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2602.05897"
+      }
+    ],
+    "relevance_score": 0.146374919393768,
+    "max_similarity": 0.156256456537639,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.14377",
+    "title": "MobileRUA: An Agent Framework for Household Mobile Manipulation",
+    "authors": [
+      "Zetian Song, Yijin Wang, Qize Yu, Yue Chen, Minghua He, Wenxuan Song, Hongming Chen, Yan Qin, Lianrui Fan, Haocheng Tang, Lihui Niu, Shiyu Huang, Haoang Li, Ping Luo, Jiaqi Zhang, Siwei Ma, Wen Gao"
+    ],
+    "abstract": "Household mobile manipulation alternates between cross-room search and bimanual manipulation. Driving this loop with one multimodal large language model (M-LLM) faces three obstacles: constrained workspaces obscure reachability in egocentric views, slow inference precludes high-frequency control, and local views lose room context. We present MobileRUA, a generalist robot-use agent (RUA) framework coupling spatial prompts, offline language priors, and two-tier primitives. MobileRUA projects single-arm reachability masks onto the head view for stance and arm choice, builds a truncated signed distance field (TSDF) map online via simultaneous localization and mapping (SLAM), and pairs goal-level and motion-level primitives to reduce queries while preserving low-level control. Without per-task training or routing, MobileRUA (GPT-6.2-sol) achieves a 0.5485 Q-score and 42.00% success rate on 100 BEHAVIOR-1K tasks, exceeding RoboHarness V2 (0.4572, 26.00%), and reaches a 70.5 five-dimension average on 37 RobotAgentBench tasks, surpassing Codex / Astra 6.2 (62.3).",
+    "categories": [
+      "cs.CV",
+      "cs.RO"
+    ],
+    "published": "Thu, 10 Dec 2026 00:00:00 -0500",
+    "updated": "Thu, 10 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.14377",
+    "primary_category": "cs.CV",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.14377"
+      }
+    ],
+    "relevance_score": 0.14544288808678701,
+    "max_similarity": 0.16335415246194337,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.14495",
+    "title": "Hybrid Episodic-Recurrent Memory-Augmented Vision-Language-Action Models for Long-Horizon Manipulation",
+    "authors": [
+      "Jiacong Zhou, Jiaxu Miao, Yourun Lin, Tian Xu, Xiaoxing You, Jun Yu"
+    ],
+    "abstract": "Vision-Language-Action (VLA) models have emerged as a powerful paradigm for closed-loop robot control, yet their limited memory remains a critical bottleneck for long-horizon embodied manipulation. Existing memory-augmented VLAs typically rely on short temporal windows, recurrent memory, or keyframe-based visual memories. These approaches either emphasize recent context, compress away long-range information, or commit to keyframes before later decisions reveal what is needed, making it difficult to jointly maintain temporal continuity and preserve task-relevant evidence over long horizons. To address these limitations, we propose \\textbf{HERM-VLA}, a Hybrid Episodic-Recurrent Memory Vision-Language-Action model that pairs a compact working state with fine-grained episodic memory accessed through query-dependent retrieval. The \\textbf{Recurrent Working Memory} summarizes task progress in a small latent state updated at every decision, while the \\textbf{Episodic Evidence Memory} stores backbone visual representations of past camera views. The backbone accesses this memory through hybrid memory attention in several layers, where each attention query attends to the current context together with a fixed number of the most relevant stored views. This hybrid design allows HERM-VLA to maintain temporal continuity and retrieve task-relevant evidence on demand, while keeping the token-level attention cost constant as the history grows. Extensive experiments on RMBench show that HERM-VLA surpasses the strongest prior method by 15.8 points in average success rate, demonstrating its effectiveness.",
+    "categories": [
+      "cs.AI",
+      "cs.CV"
+    ],
+    "published": "Thu, 10 Dec 2026 00:00:00 -0500",
+    "updated": "Thu, 10 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.14495",
+    "primary_category": "cs.AI",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.14495"
+      }
+    ],
+    "relevance_score": 0.14378676605798035,
+    "max_similarity": 0.15177299604667113,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.14854",
+    "title": "FAWN: Future-Aligned World-Model Navigation",
+    "authors": [
+      "Shunmei Dong, Kristjan Jurij Tarantelli, Simone Ferrari, Giorgio Grisetti, Luca Di Giammarino"
+    ],
+    "abstract": "Image-goal visual navigation requires predicting navigation trajectories toward visually specified targets while generalizing across diverse environments. Existing navigation world models often rely on future visual generation and candidate trajectory evaluation, introducing substantial computational overhead. In this paper, we propose FAWN (Future-Aligned World-Model Navigation) to directly predict navigation waypoints from future latent visual states. Given a goal image and a history of visual observations, a goal-conditioned transition model and an autoregressive forward model predict future latent representations without explicit action inputs or RGB reconstruction. A future-aligned decoder then maps each future latent state to its corresponding waypoint, directly connecting visual dynamics prediction with navigation trajectory generation. The framework is jointly trained using waypoint supervision and latent future prediction objectives. FAWN achieves competitive or superior performance across diverse benchmarks, generalizing effectively to the unseen EgoWalk dataset. In zero-shot closed-loop navigation on Habitat MP3D, it raises success rates at the 1 m and 0.2 m thresholds by about 11 and 30 percentage points over the strongest world-model baseline, RAE-NWM, while running $\\sim$8,300$\\times$ faster.",
+    "categories": [
+      "cs.CV",
+      "cs.RO"
+    ],
+    "published": "Thu, 10 Dec 2026 00:00:00 -0500",
+    "updated": "Thu, 10 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.14854",
+    "primary_category": "cs.CV",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.14854"
+      }
+    ],
+    "relevance_score": 0.14130278588973647,
+    "max_similarity": 0.15027681697002307,
+    "relevance_source": "zotero"
+  }
+]
