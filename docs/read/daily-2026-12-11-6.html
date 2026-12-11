@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f1f6f8">
+  <title>GeoFocus: Reallocating Visual Tokens to Where MLLMs Look for Training-Free Ultra-High-Resolution Remote Sensing VQA · Daily arXiv</title>
+  <link rel="stylesheet" href="../assets/digest.css?v=guide-5">
+  <script src="../assets/digest.js?v=guide-1" defer></script>
+  <link rel="stylesheet" href="../assets/reader.css?v=2">
+  <script src="../assets/reader.js?v=1" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">跳到内容</a>
+  <header class="site-header">
+    <div class="page-shell header-inner">
+      <a class="site-brand" href="../index.html">
+        <span class="brand-mark"><i class="bi bi-journal-text" aria-hidden="true"></i></span>
+        <span>Daily <strong>arXiv</strong></span>
+      </a>
+      <form class="header-search" action="../search.html" role="search">
+        <i class="bi bi-search" aria-hidden="true"></i>
+        <input type="search" name="q" aria-label="搜索往期论文标题" placeholder="搜索往期论文标题" maxlength="160" required>
+        <button type="submit">搜索</button>
+      </form>
+      <a class="header-source" href="https://github.com/tyutcxj/Daily-Paper-Digest"><i class="bi bi-github" aria-hidden="true"></i><span>GitHub</span></a>
+    </div>
+  </header>
+  <div class="page-shell workspace">
+    <aside class="site-rail">
+      <nav class="site-nav" aria-label="日报导航"><a class="site-nav-link" href="../index.html"><i class="bi bi-journal-text" aria-hidden="true"></i><span>论文导览</span></a><a class="site-nav-link" href="../daily/2026-12-11.html" aria-current="page"><i class="bi bi-file-text" aria-hidden="true"></i><span>每日论文</span></a><a class="site-nav-link" href="../conferences.html"><i class="bi bi-bar-chart" aria-hidden="true"></i><span>会议指南</span></a><a class="site-nav-link" href="../reports.html"><i class="bi bi-tags" aria-hidden="true"></i><span>技术报告</span></a><a class="site-nav-link" href="../history.html"><i class="bi bi-clock-history" aria-hidden="true"></i><span>历史归档</span></a></nav>
+    </aside>
+    <main class="workspace-content" id="content">
+      <article class="reader-workspace" data-reader data-reader-default="guide">
+        <nav class="reader-breadcrumb" aria-label="文章位置">
+          <a href="../daily/2026-12-11.html#entry-6"><i class="bi bi-arrow-left" aria-hidden="true"></i> 返回每日论文</a>
+        </nav>
+        <header class="reader-header">
+          <div>
+            <ul class="reader-meta" aria-label="文章信息"><li>每日论文</li><li>arXiv</li><li>收录日期 2026-12-11</li></ul>
+            <h1 lang="en">GeoFocus: Reallocating Visual Tokens to Where MLLMs Look for Training-Free Ultra-High-Resolution Remote Sensing VQA</h1>
+            <p class="reader-authors">Yuzeng Chen、Pengyu Dai、Junjue Wang、Hongruixuan Chen、Jian Song、Junshi Xia、Naoto Yokoya</p>
+          </div>
+          <a class="reader-link" href="https://arxiv.org/abs/2612.16608" target="_blank" rel="noopener noreferrer">发布页 <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
+        </header>
+        <div class="reader-switcher" role="group" aria-label="阅读视图" hidden>
+          <button type="button" data-reader-show="source" aria-controls="reader-source" aria-pressed="false">原文</button>
+          <button type="button" data-reader-show="guide" aria-controls="reader-guide" aria-pressed="true">中文导读</button>
+        </div>
+        <div class="reader-layout">
+
+          <section class="reader-source" id="reader-source" aria-labelledby="reader-source-title">
+            <div class="reader-panel-head">
+              <h2 id="reader-source-title"><i class="bi bi-file-text" aria-hidden="true"></i> 原文</h2>
+              <div class="reader-source-links"><a class="reader-link" href="https://arxiv.org/pdf/2612.16608" target="_blank" rel="noopener noreferrer">打开 PDF <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a></div>
+            </div>
+
+
+              <details class="reader-abstract">
+                <summary>原文摘要</summary><p lang="en">For multimodal large language models (MLLMs), visual question answering on ultra-high-resolution (UHR) remote sensing images is a challenge not only of resolution but also of how a fixed token budget is allocated, as resizing leaves only a few tokens for tiny evidence and a crop drops the scene around it. A pilot study suggests that the MLLM already knows much of where the evidence lies, yet attention sinks mask this signal, as raw attention peaks in the evidence for only 1.6% of held-out questions against 55.5% for relative attention. Inspired by human perception, which resolves fine detail where the eye fixates while peripheral vision keeps the surrounding scene in view, this work presents an Attention-Guided Geospatial Focusing framework (GeoFocus), which reallocates the token budget toward where the model looks. In GeoFocus, sink-suppressed relative attention divides the question attention by its question-independent default and averages the middle layers into a fixation map of where the model looks. Context-preserving focus warping then gives the fixated regions more of the same budget through a continuous warp that keeps the whole scene in view and its objects in order, and scene-anchored native zoom anchors native detail to its place in this focused view, with confidence arbitrating between their answers. Spending a fixed budget where the model looks, GeoFocus resolves small evidence in fine detail while keeping its geospatial context. Training-free and plug-and-play, GeoFocus achieves leading average accuracy among the compared methods on four UHR remote sensing benchmarks and improves a variety of MLLMs. Code and models will be released at https://github.com/YZCU/GeoFocus.</p><a class="reader-link" href="https://arxiv.org/abs/2612.16608" target="_blank" rel="noopener noreferrer">摘要来源 <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
+              </details>
+
+              <iframe class="reader-pdf" src="https://arxiv.org/pdf/2612.16608#navpanes=0&amp;view=FitH" loading="lazy" title="原文 PDF"
+                      referrerpolicy="no-referrer"></iframe>
+
+          </section>
+
+          <section class="reader-guide" id="reader-guide" aria-labelledby="reader-guide-title">
+            <div class="reader-panel-head">
+              <h2 id="reader-guide-title"><i class="bi bi-stars" aria-hidden="true"></i> 中文导读</h2>
+              <p class="reader-basis">AI 导读 · 依据公开摘要</p>
+            </div>
+            <div class="reader-guide-cards"><section class="reader-guide-card"><h3>速览</h3><p>GeoFocus 是一个面向超高清遥感视觉问答的注意力引导地理空间聚焦框架，核心贡献是在固定视觉 token 预算下，把预算重新分配给模型关注的证据区域，同时保留地理空间上下文；方法无需训练、可即插即用。</p></section><section class="reader-guide-card"><h3>研究问题</h3><p>超高清遥感图像问答不仅受分辨率限制，还受固定 token 预算如何分配的限制：缩放会使微小证据只占少量 token，裁剪又会丢失周边场景。能否利用 MLLM 自身注意力定位证据并重新分配 token？</p></section><section class="reader-guide-card"><h3>主要方法</h3><ul><li>用抑制注意力汇的相对注意力，将问题注意力除以与问题无关的默认值，并平均中间层得到注视图；再通过保持上下文的聚焦形变，以连续形变把同一预算更多分配给注视区域，同时保持全场景和对象顺序。</li><li>场景锚定的原生缩放把原生细节锚定到聚焦视图中的位置，并以置信度在两类答案间仲裁。</li></ul></section><section class="reader-guide-card"><h3>关键结果</h3><ul><li>作者报告，初步研究中原始注意力仅在 1.6% 的留出问题上峰值落在证据处，相对注意力为 55.5%。</li><li>作者报告，在四个超高清遥感基准上，GeoFocus 在所比较方法中取得领先的平均准确率，并提升多种 MLLM。</li></ul></section></div>
+          </section>
+        </div>
+      </article></main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="page-shell footer-inner">
+      <span>Daily arXiv <span aria-hidden="true">·</span> 论文来源 <a href="https://arxiv.org/">arXiv</a></span>
+      <a href="https://github.com/tyutcxj/Daily-Paper-Digest"><i class="bi bi-github" aria-hidden="true"></i> GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>

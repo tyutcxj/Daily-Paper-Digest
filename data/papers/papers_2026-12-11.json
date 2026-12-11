@@ -1,0 +1,435 @@
+[
+  {
+    "id": "https://arxiv.org/abs/2612.16410",
+    "title": "PrimateBench: A Multi-Species Video Benchmark for Fine-Grained Primate Behavior Understanding",
+    "authors": [
+      "Risa Shinoda, Yumi Yamanashi, Nakamasa Inoue, Nobuaki Yoshida, Satoshi Hirata, Yoichi Sato"
+    ],
+    "abstract": "Primate studies are important for understanding cognitive evolution. Studying their complex behavior is time-consuming; therefore, automating their behavior understanding is an emerging need. Yet existing primate behavior benchmarks often focus on a single species, making it difficult to evaluate whether visual models learn behavior representations that generalize across species. Here, we introduce PrimateBench, a large-scale video benchmark for fine-grained behavior understanding across seven primate species: rhesus macaques, slow lorises, capuchins, gorillas, mandrills, ring-tailed lemurs, and chimpanzees. PrimateBench contains dense individual-level spatial and temporal annotations with bounding boxes, tracking, and 39 action categories annotated by primate researchers. The dataset contains over 10 hours of video, 1.16 million bounding boxes, and 7,803 behavior segments. The benchmark captures a long-tailed behavioral vocabulary, including locomotion, feeding, social interaction, self-directed behavior, and species-specific behaviors, while preserving naturally co-occurring behaviors through multi-label annotations. We establish benchmarks for primate detection, multi-animal tracking, multi-label behavior classification, and spatiotemporal behavior detection, and further study cross-species generalization on shared behaviors. Transfer from a single source species is asymmetric and behavior-dependent. In contrast, a model trained on six species matches, on average, species-specific training on the held-out species, and joint training on all seven species improves fine-grained mAP by 5.6 points, demonstrating the benefits of multi-species training. PrimateBench supports fine-grained, generalizable primate behavior understanding across diverse species and environments. Project page: https://dahlian00.github.io/PrimateBenchPage/",
+    "categories": [
+      "cs.CV"
+    ],
+    "published": "Fri, 11 Dec 2026 00:00:00 -0500",
+    "updated": "Fri, 11 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.16410",
+    "primary_category": "cs.CV",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.16410"
+      }
+    ],
+    "relevance_score": 0.22120361147761114,
+    "max_similarity": 0.2324136390290487,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2405.16640",
+    "title": "A Survey of Multimodal Large Language Models from a Data-Centric Perspective",
+    "authors": [
+      "Tianyi Bai, Hao Liang, Binwang Wan, Yanran Xu, Xi Li, Shiyu Li, Ling Yang, Bozhou Li, Yifan Wang, Bin Cui, Ping Huang, Jiulong Shan, Conghui He, Binhang Yuan, Wentao Zhang"
+    ],
+    "abstract": "Multimodal large language models learn from data whose coverage, supervision, and use vary across training stages. This survey examines how acquisition, annotation, selection, and allocation influence capabilities learned from images, audio, video, and interaction. Across the reviewed evidence, richer annotations do not consistently improve transfer, and stricter verification can exclude genuine failures. Agentic learning extends these dependencies to environments that determine available experience and verifiers that shape retained supervision. A data-centric framework relates these findings to the costs and distributional effects of data interventions and the tests needed to establish their learning value.",
+    "categories": [
+      "cs.AI",
+      "cs.CL",
+      "cs.CV",
+      "cs.MM"
+    ],
+    "published": "Fri, 11 Dec 2026 00:00:00 -0500",
+    "updated": "Fri, 11 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2405.16640",
+    "primary_category": "cs.AI",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2405.16640"
+      }
+    ],
+    "relevance_score": 0.1949419954662454,
+    "max_similarity": 0.19901809182168384,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.17232",
+    "title": "EfficientStream: Towards Real-Time Streaming Video Understanding on Mobile Devices",
+    "authors": [
+      "Ahmed Heakl, Abdelrahman Elsayed, Rana Zayed, Abdelrahman M. Shaker, Fahad Shahbaz Khan, Salman Khan"
+    ],
+    "abstract": "A video assistant on a phone or smart glasses must keep pace with the camera, retrieve events from long ago, and speak only when it should. Current streaming video LLMs miss at least one of these needs. Rebuilding the context at every step is slower than real time, keeping only recent frames forgets the past, and most models answer before the awaited event and keep answering after it. The fix for all three is to avoid redundant work, which a video assistant pays for at every chunk. We present EfficientStream, a streaming video LLM that does not rebuild its context at every step, stores each chunk once, and is trained to answer once per event. It caches the context and, in hybrid models, evicts old chunks only from the attention layers. Evicted keys and values go to disk, and a question about the past places them back without re-encoding any frame. We trace early and redundant answers to training streams that end at the answer and do not show the model its mistakes. Timing correction extends these streams past the answer and trains on the model's rollouts, relabeling only its wrong answers, which raises OVO-Timing F1 by 7.8%. By avoiding redundant work, EfficientStream sets a new accuracy-latency frontier among streaming video LLMs. On a GPU, caching makes EfficientStream-0.8B 2.6x faster than rebuilding its context, at comparable accuracy. On an iPhone 17 Pro, EfficientStream-0.8B streams live video for an hour on 8% of the battery, with a time to first token of 0.12 s. Code and models will be released. Code: https://github.com/ahmedheakl/EfficientStream",
+    "categories": [
+      "cs.CV"
+    ],
+    "published": "Fri, 11 Dec 2026 00:00:00 -0500",
+    "updated": "Fri, 11 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.17232",
+    "primary_category": "cs.CV",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.17232"
+      }
+    ],
+    "relevance_score": 0.18502749920546374,
+    "max_similarity": 0.20379634438325683,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2405.13022",
+    "title": "LLMs can learn self-restraint through iterative self-reflection",
+    "authors": [
+      "Alexandre Pich\\'e, Aristides Milios, Dzmitry Bahdanau, Chris Pal"
+    ],
+    "abstract": "In order to be deployed safely, Large Language Models (LLMs) must be capable of dynamically adapting their behavior based on their level of knowledge and uncertainty associated with specific topics. This adaptive behavior, which we refer to as self-restraint, is non-trivial to teach since it depends on the internal knowledge of an LLM. By default, LLMs are trained to maximize the next token likelihood, which does not teach the model to modulate its answer based on its level of uncertainty. In order to learn self-restraint, we devise a utility function that can encourage the model to produce responses only when it is confident in them. This utility function can be used to score generation of different length and abstention. To optimize this function, we introduce ReSearch, a process of \"self-reflection\" consisting of iterative self-prompting and self-evaluation. We use the ReSearch algorithm to generate synthetic data on which we finetune our models. Compared to their original versions, our resulting models generate fewer hallucinations overall at no additional inference cost, for both known and unknown topics, as the model learns to selectively restrain itself. In addition, our method elegantly incorporates the ability to abstain by augmenting the samples generated by the model during the search procedure with an answer expressing abstention.",
+    "categories": [
+      "cs.LG",
+      "cs.CL"
+    ],
+    "published": "Fri, 11 Dec 2026 00:00:00 -0500",
+    "updated": "Fri, 11 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2405.13022",
+    "primary_category": "cs.LG",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2405.13022"
+      }
+    ],
+    "relevance_score": 0.17766282414076656,
+    "max_similarity": 0.1969783663326813,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.17347",
+    "title": "MI-MMSearch: Multi-Image Vision Centric Benchmark for Multimodal Agentic Search",
+    "authors": [
+      "Kartik Narayan, Tian Cao, Zhen Yang, Peng Zhou, Vishal M. Patel, Lunbo Xu, Xiaohui Tao, Zhe Gan"
+    ],
+    "abstract": "Multimodal large language models (MLLMs) are now capable of leveraging external search tools for visual question answering. However, existing multimodal deep research systems still exhibit shallow multimodal reasoning. Current benchmarks typically rely on a single image, after which retrieval and reasoning proceed largely in the textual domain. Likewise, most data generation pipelines remain text-centric, using images primarily as retrieval cues rather than integral components of reasoning. This setup fails to capture challenges such as cross-image evidence aggregation, visual disambiguation, and reasoning over distributed visual context. To quantify these limitations, we introduce MI-MMSearch, a benchmark of 339 questions spanning 1-image, 2-image, and 3-image settings. Our tasks require joint reasoning over interconnected visual and textual evidence distributed across multiple images and external knowledge sources, preventing reliance on single-image or text-only shortcuts. The evaluations of state-of-the-art multimodal search agents on our benchmark reveals significant performance degradation as image cardinality increases, exposing failures in cross-image grounding, planning, and multimodal tool use. These findings highlight the need for deeper integration of visual evidence in future MLLM-based research agents.",
+    "categories": [
+      "cs.AI",
+      "cs.CV",
+      "cs.IR"
+    ],
+    "published": "Fri, 11 Dec 2026 00:00:00 -0500",
+    "updated": "Fri, 11 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.17347",
+    "primary_category": "cs.AI",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.17347"
+      }
+    ],
+    "relevance_score": 0.1601577962698592,
+    "max_similarity": 0.16434212058381312,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2606.05058",
+    "title": "UniCAD: A Unified Benchmark and Universal Model for Multi-Modal Multi-Task CAD",
+    "authors": [
+      "Haopeng Sun, Sheng Jin, Wentao Liu, Chen Qian"
+    ],
+    "abstract": "Computer-Aided Design (CAD) underpins modern engineering and manufacturing by enabling the creation of precise, editable 3D models. However, existing CAD research typically studies different tasks in isolation, and multi-modal, multi-task learning for CAD is hindered by the lack of a unified benchmark. To address this gap, we introduce UniCAD, a comprehensive benchmark for multi-modal CAD learning that encompasses point-to-CAD reconstruction, text/image/sketch-to-CAD generation, CAD question answering, and CAD assembly across diverse input modalities. Alongside the benchmark, we present UniCAD-MLLM, a universal multi-modal large language model capable of processing text, images, sketches, point clouds, and Boundary Representations (BReps), and performing these heterogeneous CAD tasks in an end-to-end manner within a unified framework. Extensive experiments on the UniCAD and Fusion360 benchmarks demonstrate that UniCAD-MLLM achieves state-of-the-art performance across all tasks, outperforming existing task-specific and multi-task baselines. We will release the dataset, code, and pretrained models.",
+    "categories": [
+      "cs.AI",
+      "cs.CV"
+    ],
+    "published": "Fri, 11 Dec 2026 00:00:00 -0500",
+    "updated": "Fri, 11 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2606.05058",
+    "primary_category": "cs.AI",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2606.05058"
+      }
+    ],
+    "relevance_score": 0.1590197323300614,
+    "max_similarity": 0.162588871718397,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.16608",
+    "title": "GeoFocus: Reallocating Visual Tokens to Where MLLMs Look for Training-Free Ultra-High-Resolution Remote Sensing VQA",
+    "authors": [
+      "Yuzeng Chen, Pengyu Dai, Junjue Wang, Hongruixuan Chen, Jian Song, Junshi Xia, Naoto Yokoya"
+    ],
+    "abstract": "For multimodal large language models (MLLMs), visual question answering on ultra-high-resolution (UHR) remote sensing images is a challenge not only of resolution but also of how a fixed token budget is allocated, as resizing leaves only a few tokens for tiny evidence and a crop drops the scene around it. A pilot study suggests that the MLLM already knows much of where the evidence lies, yet attention sinks mask this signal, as raw attention peaks in the evidence for only 1.6% of held-out questions against 55.5% for relative attention. Inspired by human perception, which resolves fine detail where the eye fixates while peripheral vision keeps the surrounding scene in view, this work presents an Attention-Guided Geospatial Focusing framework (GeoFocus), which reallocates the token budget toward where the model looks. In GeoFocus, sink-suppressed relative attention divides the question attention by its question-independent default and averages the middle layers into a fixation map of where the model looks. Context-preserving focus warping then gives the fixated regions more of the same budget through a continuous warp that keeps the whole scene in view and its objects in order, and scene-anchored native zoom anchors native detail to its place in this focused view, with confidence arbitrating between their answers. Spending a fixed budget where the model looks, GeoFocus resolves small evidence in fine detail while keeping its geospatial context. Training-free and plug-and-play, GeoFocus achieves leading average accuracy among the compared methods on four UHR remote sensing benchmarks and improves a variety of MLLMs. Code and models will be released at https://github.com/YZCU/GeoFocus.",
+    "categories": [
+      "cs.CV"
+    ],
+    "published": "Fri, 11 Dec 2026 00:00:00 -0500",
+    "updated": "Fri, 11 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.16608",
+    "primary_category": "cs.CV",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.16608"
+      }
+    ],
+    "relevance_score": 0.1572328517553179,
+    "max_similarity": 0.15971439299754872,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.16118",
+    "title": "Towards Trustworthy Change Captioning: A Semantic-Guided Framework for Hallucination Suppression in Remote Sensing Images",
+    "authors": [
+      "Zhongxiang Xie, Shuangxi Miao, Pinzhou Guan, Yelu Zeng, Wei Su, Jianxi Huang, Pedram Ghamisi, J\\'on Atli Benediktsson, Jing Yao"
+    ],
+    "abstract": "Remote sensing image change captioning (RSICC) aims to describe bi-temporal changes with natural language, but its reliability is often compromised by object hallucination and insufficient direction-aware modeling. Existing methods may generate visually plausible but non-existent entities due to ambiguous overhead imagery, while symmetric change operators provide limited cues for distinguishing appeared from disappeared objects. To address these issues, we propose TrustCC, a reliability-oriented framework that enhances semantic grounding and asymmetric change perception for trustworthy change captioning. Specifically, TrustCC mines scene-level semantic priors from bi-temporal images via a vision-language foundation model (VLM) and grounds them into visual features to alleviate semantic ambiguity. It further introduces a semantic-guided asymmetric change perception operator that decomposes temporal differences into \"addition\" and \"removal\" streams for more explicit transition modeling. A visual-semantic fusion decoder then adaptively integrates cross-modal contexts for caption generation. Crucially, we adapt Caption Hallucination Assessment with Image Relevance (CHAIR) to the RSICC evaluation protocol for reference-based object hallucination assessment, complementing conventional captioning metrics. Extensive experiments on LEVIR-CC and WHU-CDC demonstrate that TrustCC achieves competitive scores of 79.79 and 88.91 on the unified captioning metric $S_m^*$, while reducing instance-level $\\mathrm{CHAIR}_i$ to 8.72% and 10.87%, respectively. Code and weights will be available at https://github.com/zxXie-Air/TrustCC after a possible publication.",
+    "categories": [
+      "cs.CV"
+    ],
+    "published": "Fri, 11 Dec 2026 00:00:00 -0500",
+    "updated": "Fri, 11 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.16118",
+    "primary_category": "cs.CV",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.16118"
+      }
+    ],
+    "relevance_score": 0.1539571099869304,
+    "max_similarity": 0.15536684708719908,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.16338",
+    "title": "From Change Captions to Semantic Tags: Multi-Task Change Understanding in Remote Sensing",
+    "authors": [
+      "Asim Kaymak, Enes Ozelbas, Ali Can Karaca"
+    ],
+    "abstract": "Remote sensing change captions describe temporal differences in natural language, but variations in terminology make their semantic content difficult to compare across datasets. We develop a language-model-assisted caption-to-tag procedure that extracts evidence from reference captions and applies two taxonomy mappings to produce multi-label targets for objects, attributes, and events, with masks for unavailable attributes. The resulting LEVIR-C2T, SECOND-C2T, and WHU-C2T datasets are combined into a unified dataset (LSW-C2T) while preserving their original data splits. Across 15 pretrained visual backbones, we compare independent classifiers with a shared multi-task model that predicts tags directly from image pairs without captions at inference. Task sharing yielded average Macro-F1 gains of 0.56--0.83 percentage points on the individual datasets but no average gain on LSW-C2T. Cross-dataset transfer incurred substantial losses, and unified training improved 9 of 18 task--dataset comparisons. The findings are subject to limitations arising from automatically derived targets, test-based model selection, and single-seed evaluation. The derived datasets provide a common basis for evaluating semantic change tagging, and the unified dataset extends label coverage across the included sources. The dataset and source code will be made publicly available upon journal publication at https://github.com/ChangeCapsInRS/LSW-C2T.",
+    "categories": [
+      "cs.AI",
+      "cs.CV"
+    ],
+    "published": "Fri, 11 Dec 2026 00:00:00 -0500",
+    "updated": "Fri, 11 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.16338",
+    "primary_category": "cs.AI",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.16338"
+      }
+    ],
+    "relevance_score": 0.1533178093824723,
+    "max_similarity": 0.1553113117088439,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.16726",
+    "title": "When Reasoning Overrides Seeing: Diagnosing Conflicts Between Visual Evidence and Reasoning Chains in Multimodal Judges",
+    "authors": [
+      "Yaying Chen, Kelu Yao, Junxiao Xue, Zenan Chen, Shanji Liu, Yekai Huang, Chenghui Lv, Xiangyang Miao, Wen Shen, Chao Li"
+    ],
+    "abstract": "Recent evaluation work provides vision-language model (VLM) judges with both an evaluated model's final answer and its accompanying reasoning chain, aiming to help judges detect errors that are hard to identify from the answer alone. However, when the reasoning appears plausible but is incorrect, it remains unclear whether a VLM judge will detect the conflict with visual evidence and make the correct decision, or be misled into an incorrect judgment. To investigate this question, we construct a controlled benchmark comprising natural model-error reasoning chains and paired-image reasoning chains. We evaluate diverse VLM judges by fixing the image, question, and incorrect generated answer while varying whether an erroneous reasoning chain is provided. The results show that erroneous reasoning chains can mislead a VLM judge into accepting an incorrect generated answer that it correctly rejects under answer-only judging. To further investigate the source of the misleading effect, we decompose reasoning chains into two stages: visual observation and subsequent inference. We then extend this benchmark with stage-controlled reasoning chains that introduce an error at a designated stage. We find that observation errors exert a stronger misleading effect than subsequent inference errors across all judges, indicating that observation errors are the primary source of the effect. Our benchmark and stage-level diagnostics support evaluating and improving VLM judges' reliability in verifying visual observations against the image and checking whether subsequent inference follows from them, rather than relying on reasoning-chain fluency.",
+    "categories": [
+      "cs.AI",
+      "cs.CV",
+      "cs.CL"
+    ],
+    "published": "Fri, 11 Dec 2026 00:00:00 -0500",
+    "updated": "Fri, 11 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.16726",
+    "primary_category": "cs.AI",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.16726"
+      }
+    ],
+    "relevance_score": 0.1516120699271543,
+    "max_similarity": 0.1611221865348877,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2604.02260",
+    "title": "Model-Based Reinforcement Learning for Control under Time-Varying Dynamics",
+    "authors": [
+      "Klemens Iten, Bruce Lee, Chenhao Li, Lenart Treven, Andreas Krause, Bhavya Sukhija"
+    ],
+    "abstract": "Learning-based control methods typically assume stationary system dynamics, an assumption often violated in real-world systems due to drift, wear, or changing operating conditions. We study reinforcement learning for control under time-varying dynamics. We consider a continual model-based reinforcement learning setting in which an agent repeatedly learns and controls a dynamical system whose transition dynamics evolve across episodes. We analyze the problem using Gaussian process dynamics models under frequentist variation-budget assumptions. Our analysis shows that persistent non-stationarity requires explicitly limiting the influence of outdated data to maintain calibrated uncertainty and meaningful dynamic regret guarantees. Motivated by these insights, we propose a practical optimistic model-based reinforcement learning algorithm with adaptive data buffer mechanisms and demonstrate improved performance on continuous control benchmarks with non-stationary dynamics.",
+    "categories": [
+      "cs.LG",
+      "cs.RO"
+    ],
+    "published": "Fri, 11 Dec 2026 00:00:00 -0500",
+    "updated": "Fri, 11 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2604.02260",
+    "primary_category": "cs.LG",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2604.02260"
+      }
+    ],
+    "relevance_score": 0.1490419435386979,
+    "max_similarity": 0.16220923117266192,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.16558",
+    "title": "Efficient Phishing Website Detection with Typed Decision Models",
+    "authors": [
+      "Georg Goldenits, Sebastian Raubitzek, Ahmad Mohsin, Helge Janicke, Andreas Ekelhart"
+    ],
+    "abstract": "Large language models can detect phishing websites accurately, but they are too slow and costly for security applications that must check every page. To address this limitation, we propose a two-stage method built on typed decision models, which return probabilities in a single forward pass. In the first stage, a decision model answers twelve yes/no questions about indicators of phishing, and a small classifier uses the answer probabilities to compute a phishing score. Pages with a low score are released as benign, and only the remaining pages reach a slower and stronger model. We evaluate the method with seven open-weight decision models and the proprietary Jev. Our experiments on the Putra dataset show that the first stage alone reaches F1-Scores of 0.92 to 0.97, and the best open-weight models match or exceed Jev. When phishing is rare, the first stage passes about one page in ten to the second stage, which improves detection and cuts runtime six- to sevenfold. We also test the method on a second, newer dataset (PhreshPhish). Settings fitted on Putra do not transfer and release 19\\% to 56\\% of the phishing pages, but after the small classifier is retrained on PhreshPhish, the first stage again reaches F1-Scores of 0.92 to 0.95 while the decision model remains unchanged. A test on the filter's scores detects such a shift without labels, and 500 to 1{,}000 labelled pages suffice to adapt the filter. These results suggest that decision-model filters can make phishing detection with language models considerably more efficient, provided that their settings are monitored and refitted when the incoming pages change.",
+    "categories": [
+      "cs.AI",
+      "cs.CR"
+    ],
+    "published": "Fri, 11 Dec 2026 00:00:00 -0500",
+    "updated": "Fri, 11 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.16558",
+    "primary_category": "cs.AI",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.16558"
+      }
+    ],
+    "relevance_score": 0.14735660451617863,
+    "max_similarity": 0.15100521497352226,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2611.03382",
+    "title": "ASCoR: Asymmetric Semantic-Spatial Learning for Remote Sensing Domain Generalization",
+    "authors": [
+      "Zitong Wang, Shuchang Lyu, Meng Li, Qiang Wang, Guangliang Cheng, Zhenwei Shi"
+    ],
+    "abstract": "Source-only domain generalization (DG) for remote sensing semantic segmentation aims to achieve reliable predictions in unseen domains without accessing target-domain data during training. Although vision foundation models offer transferable knowledge, category recognition remains vulnerable to source-specific visual cues, while task-specific adaptation may weaken pretrained transferability. We propose ASCoR, an asymmetric semantic-spatial learning framework built on SAM3. Its text-conditioned semantic branch exploits concept-aware segmentation priors through class-name prompts to provide explicit category guidance. Probe-Once Dynamic Adaptive LoRA allocates a constrained adaptation budget across encoder blocks to control source-specific specialization. A complementary task-specific dense branch learns multi-scale spatial representations upon a separate frozen SAM3 image encoder. The two branches are integrated by BiXDED, a spatial router trained through bidirectional cross-expert disagreement distillation to combine their complementary predictions. The entire framework requires only source-domain supervision. Experiments on ISPRS, LoveDA, and OpenEarthMap cover nine cross-domain transfers. ASCoR achieves an average mIoU of 68.72% across six ISPRS transfers, exceeding the strongest compared mean by 2.80 percentage points. It further achieves the best performance on all three LoveDA/OpenEarthMap transfers, reaching 59.11%, 48.04%, and 49.40% mIoU on Rural-to-Urban, Urban-to-Rural, and Urban-to-OpenEarthMap, respectively. Ablation studies, feature-space visualizations, and spatial reliability analyses demonstrate the effectiveness and complementarity of the proposed components. Code: https://github.com/WangZitong42/ASCoR.",
+    "categories": [
+      "cs.CV"
+    ],
+    "published": "Fri, 11 Dec 2026 00:00:00 -0500",
+    "updated": "Fri, 11 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2611.03382",
+    "primary_category": "cs.CV",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2611.03382"
+      }
+    ],
+    "relevance_score": 0.14263423636143524,
+    "max_similarity": 0.14488139575140996,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.16303",
+    "title": "Scale or Scrutiny? Evaluating a Conversational Fact-Checking Assistant with LLM Simulators and Professional Fact-Checkers",
+    "authors": [
+      "Ivan Vykopal, Michal Gregor, Mari\\'an \\v{S}imko"
+    ],
+    "abstract": "Conversational AI assistants can support professional fact-checkers by retrieving source-attributed evidence across multi-turn dialogues, but high-stakes use requires evaluation that is both thorough and scalable, which neither costly human studies nor single-turn automated tests provide alone. We present the first evaluation of a conversational fact-checking assistant that pairs multilingual LLM simulation (1,000 conversations in ten languages) with a study involving six professional fact-checkers. Credibility filtering and re-ranking of web evidence nearly eliminate claims grounded in disinformation sources while preserving credible groundedness, making it a practical safety intervention. Simulated fact-checkers asked longer, less targeted questions than experts (38.9 vs.\\ 15.7 words), and failure modes experts identified, such as contextual narrowness, conversation drift, and cross-turn inconsistency, did not emerge in simulation; as the settings also differ in claim source and database state, we treat this gap as indicative. Simulation suits scalable iteration, but expert review remains essential before deployment.",
+    "categories": [
+      "cs.CL"
+    ],
+    "published": "Fri, 11 Dec 2026 00:00:00 -0500",
+    "updated": "Fri, 11 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.16303",
+    "primary_category": "cs.CL",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.16303"
+      }
+    ],
+    "relevance_score": 0.14189636903937392,
+    "max_similarity": 0.15550049705640678,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2602.07532",
+    "title": "Evaluating Object-Centric Models beyond Object Discovery",
+    "authors": [
+      "Krishnakant Singh, Simone Schaub-Meyer, Stefan Roth"
+    ],
+    "abstract": "Object-centric learning (OCL) aims to learn structured scene representations that support compositional generalization and robustness to out-ofdistribution (OOD) data. However, OCL models are often not evaluated regarding these goals. Instead, most prior work focuses on evaluating OCL models solely through object discovery and simple reasoning tasks, such as probing the representation via image classification. We identify two limitations in existing benchmarks: (1) They provide limited insights on the representation usefulness of OCL models, and (2) localization and representation usefulness are assessed using disjoint metrics. To address (1), we use instruction-tuned VLMs as evaluators, enabling scalable benchmarking across diverse VQA datasets to measure how well VLMs leverage OCL representations for complex reasoning tasks. To address (2), we introduce a unified evaluation task and metric that jointly assess localization (where) and representation usefulness (what), thereby eliminating inconsistencies introduced by disjoint evaluation. Finally, we introduce a simple multi-feature reconstruction baseline that outperforms existing OCL methods on several benchmarks. Project page and code: https://visinf.github.io/byod",
+    "categories": [
+      "cs.LG",
+      "cs.CV"
+    ],
+    "published": "Fri, 11 Dec 2026 00:00:00 -0500",
+    "updated": "Fri, 11 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2602.07532",
+    "primary_category": "cs.LG",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2602.07532"
+      }
+    ],
+    "relevance_score": 0.14150923527946666,
+    "max_similarity": 0.15477108678932963,
+    "relevance_source": "zotero"
+  }
+]
