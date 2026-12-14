@@ -1,0 +1,403 @@
+[
+  {
+    "id": "https://arxiv.org/abs/2612.18196",
+    "title": "EvaMM: Relational Evidence Access in Multimodal Memory for Long-Video Reasoning",
+    "authors": [
+      "Mingyue Yu, Tianyidan Xie, Yanlun Peng, Xin Huang, Jun Zhou, Peiyu Wang, Ying Tai, Zili Yi"
+    ],
+    "abstract": "Long-video reasoning requires locating specific details in extensive video content, where important moments can be buried among similar recurring activities. Distinguishing and interpreting these details often depends on related context, while complex questions may require bringing together related evidence from different parts of the video. We introduce EvaMM, a multimodal memory framework for relational evidence access during memory construction and retrieval. During construction, EvaMM groups mutually supporting observations around a shared focus into an Evidence Note, and dynamically organizes related Notes into an Event spanning a coherent activity. During retrieval, a match on either a Note or an Event summary returns the corresponding Event together with all of its Notes, providing related evidence from the surrounding activity. To retrieve evidence across events, EvaMM can use relations expressed or implied by the question to link multiple Event searches or anchor a search to previously retrieved instances. EvaMM outperforms the strongest baselines across three long-video question-answering benchmarks, achieving 78.6%, 78.0%, and 80.0% accuracy on EgoLifeQA, Ego-R1 Bench, and Video-MME (Long), respectively, with gains of 8.0, 4.7, and 2.3 percentage points. EvaMM also improves inference efficiency over the compared long-video memory systems, with fewer retrieval rounds and lower input token consumption per question.",
+    "categories": [
+      "cs.AI",
+      "cs.CV"
+    ],
+    "published": "Mon, 14 Dec 2026 00:00:00 -0500",
+    "updated": "Mon, 14 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.18196",
+    "primary_category": "cs.AI",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.18196"
+      }
+    ],
+    "relevance_score": 0.2697085498521041,
+    "max_similarity": 0.29661621612939904,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.18472",
+    "title": "Recursive Dense Retrieval",
+    "authors": [
+      "Justus-Jonas Erker, Indraneil Paul, Nishchay Yadav, Nils Reimers, Goran Glava\\v{s}, Iryna Gurevych"
+    ],
+    "abstract": "Recursive retrieval comes in several flavors: single-hop retrieval iteratively expands context around one concept, whereas multi-hop retrieval continues an evidence chain (depth) and/or searches for complementary evidence (width). Although every scenario requires, at each step, decisions on (i) what to search for next and (ii) how to organize the evidence gathered along the way, encoder training and inference remain largely scenario-specific. We introduce RDR, a recursive dense retrieval framework that unifies single- and multi-hop retrieval. At the core of RDR is an instruction-conditioned encoder trained to map a retrieval goal and observed artifacts into a dense next-step query. Repeated encoding and index lookups build a retrieval tree, and we produce readouts (i.e., evidence rankings) by aggregating evidence scores across the tree's nodes. Because the instruction is part of the embedded state, the same encoder can both refine single-hop queries and follow multi-hop evidence chains. We train RDR-8B on Recursive Retrieval Worlds (RRW), a 4.75M-sample dataset compiled from existing retrieval data, contextual transformations, constructed worlds, and recovery supervision. With a four-level retrieval tree of branching factor three, RDR reaches 80.14 and 25.28 Recall@5 on MuSiQue and BrowseComp+, outperforming state-of-the-art encoders and multi-hop retrievers on all four multi-hop benchmarks. In single-hop retrieval, RDR's tree-based readout improves the encoder's five-benchmark mean by 2.5 points, most on conversational retrieval (70.79 nDCG@10) and on multi-aspect reasoning queries, where it nearly closes the gap to the strongest reasoning retriever. On average, RDR outperforms the strongest evaluated baselines by 5.8 Recall@5 on multi-hop and 3.6 nDCG@10 on single-hop retrieval. We will publicly release RDR-8B, RRW data, and the evaluation code.",
+    "categories": [
+      "cs.CL",
+      "cs.IR"
+    ],
+    "published": "Mon, 14 Dec 2026 00:00:00 -0500",
+    "updated": "Mon, 14 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.18472",
+    "primary_category": "cs.CL",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.18472"
+      }
+    ],
+    "relevance_score": 0.1939767107326638,
+    "max_similarity": 0.21443486232870845,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.18304",
+    "title": "StrataMem: Heterogeneous Memory Abstractions for Efficient Streaming Video Reasoning",
+    "authors": [
+      "Xin Tang, Lei Ji, Xiao Liu, Yeyun Gong, Yuntao Wang, Yuanchun Shi"
+    ],
+    "abstract": "Streaming video reasoning requires interpreting continuously arriving observations while maintaining access to relevant historical context under strict computation and memory constraints. Existing approaches typically rely on a single memory representation, leading to a fundamental tradeoff between efficiency and fidelity. We present StrataMem, a heterogeneous memory framework for scalable streaming video reasoning. StrataMem addresses three key questions of memory-native reasoning: when to memorize, what to memorize, and how to retrieve. First, a causal event segmentation module filters redundant frames and detects adaptive event boundaries for memory updates. Second, a heterogeneous memory abstraction module consolidates observations into complementary visual, textual, and retrieval-oriented memories. Third, a memory-native agent reasons over the constructed memory and retrieves relevant historical evidence on demand. To further strengthen memory construction and reasoning, we build StrataStream, a large-scale dataset containing dense memory-comprehension supervision and tool-use trajectory data. Extensive experiments across streaming video benchmarks show that StrataMem effectively balances efficiency and fidelity, enabling GPT-5.5 to achieve state-of-the-art performance with only 20% of full-memory context tokens per query, while Qwen3-VL-8B trained on StrataStream improves +12.9 on OVO-Bench.",
+    "categories": [
+      "cs.CV"
+    ],
+    "published": "Mon, 14 Dec 2026 00:00:00 -0500",
+    "updated": "Mon, 14 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.18304",
+    "primary_category": "cs.CV",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.18304"
+      }
+    ],
+    "relevance_score": 0.18366352280150086,
+    "max_similarity": 0.1960990486840197,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2511.14460",
+    "title": "Agent-R1: A Unified and Modular Framework for Agentic Reinforcement Learning",
+    "authors": [
+      "Mingyue Cheng, Shuo Yu, Daoyu Wang, Qingchuan Li, Xiaoyu Tao, Jie Ouyang, Yucong Luo, Yitong Zhou, Qi Liu, Enhong Chen"
+    ],
+    "abstract": "Large language models (LLMs) have rapidly evolved from single-turn text generators into the foundation of increasingly capable agents. As these agents take on more complex reasoning, decision making, tool use, and long-horizon tasks, reinforcement learning (RL) is becoming increasingly important for shaping their behavior. This shift is especially visible in agentic RL, where models must interact with tools and environments across multiple rounds rather than produce a single standalone response. In this regime, the usual view of a trajectory as one ever-growing token sequence becomes increasingly inadequate: it makes context evolution rigid and creates representation mismatches between rollout and training. This paper presents Agent-R1, a unified and modular framework for agentic RL built around step-level trajectory representation, flexible context management, and layered interfaces for workflows, environments and optimization. The key idea is to treat each interaction step as the basic reinforcement-learning transition, while keeping the optimization layer flexible: once the interaction is modeled at the step level, the framework can support token-level credit assignment, step-level credit assignment, or other compatible designs. These design choices make the framework compatible with a range of optimization strategies rather than tying it to a single algorithm. Together, these components provide a principled, extensible, and reusable substrate for agentic RL.",
+    "categories": [
+      "cs.CL"
+    ],
+    "published": "Mon, 14 Dec 2026 00:00:00 -0500",
+    "updated": "Mon, 14 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2511.14460",
+    "primary_category": "cs.CL",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2511.14460"
+      }
+    ],
+    "relevance_score": 0.18093747688921913,
+    "max_similarity": 0.19800699845132202,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.18117",
+    "title": "Beyond Recall: A Fine-Grained Multimodal Benchmark for Agent Memory across Images, Videos, and Documents",
+    "authors": [
+      "Chenyu Wang, Junkai Chen, Zhongkai Xue, Zhetao Guo, Shu Wu"
+    ],
+    "abstract": "Existing agent-memory benchmarks test factual recall from text, while multimodal benchmarks place visual evidence in a single turn or short context. They rarely distribute multimodal evidence across sessions occurring at different times, and their broad task categories make it difficult to evaluate specific memory abilities. We introduce Beyond Recall, a fine-grained benchmark for long-term agent memory containing 1,865 unique images, 85 multi-page PDF documents, and 314 videos. We organize the benchmark into 11 tasks across three dimensions: retrieval, reasoning, and management. Its questions require task-relevant multimodal evidence, reducing the chance of answering them from text alone. We construct the benchmark through a human-in-the-loop pipeline. Human experts create evidence, distractors, questions, and answers from real-world multimodal materials, while language models summarize topics and adapt context from open-source datasets into multi-session conversations. Human reviewers then check the resulting examples for evidence grounding, consistency, ambiguity, and answer leakage. Beyond Recall contains 1,163 long-term conversation trajectories, 1,269 question-answer pairs, and 23,775 timestamped sessions. We evaluate agent-memory frameworks, retrieval-augmented pipelines, and full-context baselines under a unified protocol. Performance varies greatly across memory abilities, and no single method performs best on all tasks. Across the evaluated retrieval and memory systems, complete evidence access averages 70.0%, yet average answer accuracy on these cases is only 40.7%. Together with our error analysis, this gap shows that current systems still struggle to use multimodal evidence effectively and combine information across sessions.",
+    "categories": [
+      "cs.AI"
+    ],
+    "published": "Mon, 14 Dec 2026 00:00:00 -0500",
+    "updated": "Mon, 14 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.18117",
+    "primary_category": "cs.AI",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.18117"
+      }
+    ],
+    "relevance_score": 0.17257825748198702,
+    "max_similarity": 0.17628111253184806,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.18158",
+    "title": "ActiViM: From Visual Compression to Active Memory for Long-Horizon Agents",
+    "authors": [
+      "Jinyu Li, Chenhao Hu, Hao Fang, Bin Chen, Shu-Tao Xia"
+    ],
+    "abstract": "Long-horizon agents need to retain evidence from earlier interactions for later decisions while limiting the cost of repeatedly processing their growing history. Optical memory offers a compact visual representation of this history, but existing pipelines rely on prescribed compression schedules. We introduce ActiViM, an active visual-memory framework that aligns memory use with task progress. ActiViM retains summaries and an archive directory in working context while preserving source details in external visual archives. This separation lets the agent choose when to remove selected history from its input and when to read its details again. After dual-role SFT, online GRPO jointly trains the agent and compressor. It uses task success and cumulative token cost over complete trajectories to capture how memory decisions affect later inputs. Experiments across five benchmarks on Qwen3.5-4B and Qwen3.5-9B show that ActiViM improves task accuracy while reducing cumulative token use and prefix-reuse FLOPs.",
+    "categories": [
+      "cs.AI"
+    ],
+    "published": "Mon, 14 Dec 2026 00:00:00 -0500",
+    "updated": "Mon, 14 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.18158",
+    "primary_category": "cs.AI",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.18158"
+      }
+    ],
+    "relevance_score": 0.1683499220088063,
+    "max_similarity": 0.1743668228597438,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2610.07760",
+    "title": "Token-Budgeted Escalation for Financial Document Question Answering: Cost Is Predictable, Benefit Is the Bottleneck",
+    "authors": [
+      "Junru Zhu, Yixin Yang, Xiaoqing Ding, Ruoyu Qi"
+    ],
+    "abstract": "Retrieval-augmented generation systems can route difficult queries to deeper context, but batch deployments must allocate a shared token budget across calls whose costs vary by query. We formulate selective escalation as finite-batch allocation for financial document question answering. Each of 150 FinanceBench questions first receives a top-1 retrieval answer. Predictors estimate the adjudication-quality gain and token cost of an optional top-5 call, and the allocator prioritizes calls by predicted gain per token. At the nominal 10% budget, gain-per-token allocation improves adjudication quality over gain-only ranking by 0.034 (95% document-bootstrap confidence interval [0.001, 0.072]) while using 46.6% fewer total tokens than one-pass top-5 retrieval. Additional-call cost is accurately predictable (R-squared 0.93), whereas beneficial escalation remains difficult to rank (area under the receiver operating characteristic curve 0.60). These results show that heterogeneous cost is actionable under tight constraints, while progress across the full budget frontier depends on stronger query-specific benefit estimates.",
+    "categories": [
+      "cs.IR"
+    ],
+    "published": "Mon, 14 Dec 2026 00:00:00 -0500",
+    "updated": "Mon, 14 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2610.07760",
+    "primary_category": "cs.IR",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2610.07760"
+      }
+    ],
+    "relevance_score": 0.162755753474441,
+    "max_similarity": 0.1664787817222799,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2605.09492",
+    "title": "APCD: Adaptive Path-Contrastive Decoding for Reliable Large Language Model Generation",
+    "authors": [
+      "Tianyu Zheng, Hong Wu, Jiaji Zhong"
+    ],
+    "abstract": "Reliable text generation is critical for deploying large language models (LLMs) in real-world applications, particularly in high-stakes domains such as medicine. To improve factual reliability, various inference-time methods have been proposed, including logit-level methods that modify token probability distributions and representation-level methods that manipulate intermediate model representations. However, most existing approaches operate on a single decoding trajectory, limiting their ability to explore alternative reasoning paths and making them susceptible to error accumulation. To address this limitation, we propose Adaptive Path-Contrastive Decoding (APCD), an adaptive multi-path contrastive decoding framework that improves factual reliability without model retraining or fine-tuning. APCD comprises two key components: Entropy-Driven Path Expansion, which adaptively expands the decoding process only at high-uncertainty decision points, and Divergence-Aware Path Contrast, which dynamically regulates contrastive interactions among parallel decoding paths based on their distributional divergence to balance diversity and coherence. We evaluate APCD on four LLM backbones across eight benchmarks spanning both general-domain and medical question answering tasks. Experimental results demonstrate that APCD achieves competitive and often superior factual accuracy compared with strong inference-time baselines, while maintaining comparable inference efficiency. These results demonstrate the effectiveness of APCD across diverse models and tasks, suggesting its potential as a practical inference-time decoding framework for improving the factual reliability of LLM generation, including in medical question answering. Code is available at https://github.com/zty-king/APCD.",
+    "categories": [
+      "cs.AI",
+      "cs.CL"
+    ],
+    "published": "Mon, 14 Dec 2026 00:00:00 -0500",
+    "updated": "Mon, 14 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2605.09492",
+    "primary_category": "cs.AI",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2605.09492"
+      }
+    ],
+    "relevance_score": 0.15512926994310056,
+    "max_similarity": 0.1694604894969513,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.18709",
+    "title": "R3Trace: Inspectable Long-Context Reasoning with Evidence Attribution",
+    "authors": [
+      "Michael Theologitis, Brooke Fisher, Haemin Choi, Hoda Ayad, Dean Light, Benjamin Newman, Shuyue Stella Li, Tanu Mitra, Dan Suciu, Yulia Tsvetkov"
+    ],
+    "abstract": "AI systems are increasingly able to navigate and reason over vast collections of text to produce grounded answers with supporting evidence. As a result, there is growing interest in using them to support knowledge work in high-stakes domains: physicians can use them to better advise patients, lawyers to build legal arguments for clients, and journalists to report on matters of public interest. Yet, understanding how these systems combine or discard information to arrive at an answer requires considerable technical expertise. In this work, we introduce R3Trace, an AI tool that combines strong reasoning and evidence attribution capabilities over large corpora with an interactive interface that makes the intermediate steps inspectable to non-technical professionals. R3Trace builds on recent advances in context organization with a novel multi-stage evidence attribution pipeline that decomposes attribution into smaller, per-document tasks. We evaluate R3Trace against deep research agents, coding agents, and RAG baselines on a QA benchmark over 1.4M tokens of news articles. Across four Gemma-4 models, R3Trace improves over the strongest baseline by an average of 20% in answer accuracy, 12% in evidence F1, and 28% in evidence recall. Finally, to make our work broadly accessible, we provide R3Trace as a standalone app for both Windows and macOS and release the code under the MIT License.",
+    "categories": [
+      "cs.AI",
+      "cs.CL"
+    ],
+    "published": "Mon, 14 Dec 2026 00:00:00 -0500",
+    "updated": "Mon, 14 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.18709",
+    "primary_category": "cs.AI",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.18709"
+      }
+    ],
+    "relevance_score": 0.15219417336185115,
+    "max_similarity": 0.15803919311528444,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2604.09712",
+    "title": "LAST: Leveraging Tools as Hints to Enhance Spatial Reasoning for Multimodal Large Language Models",
+    "authors": [
+      "Shi-Yu Tian, Zhi Zhou, Kun-Yang Yu, Ming Yang, Yang Chen, Ziqiao Shang, Lan-Zhe Guo, Yu-Feng Li"
+    ],
+    "abstract": "Spatial reasoning is a cornerstone capability for intelligent systems to perceive and interact with the physical world. However, multimodal large language models (MLLMs) frequently suffer from hallucinations and imprecision when parsing complex geometric layouts. As data-driven scaling struggles to internalize structured geometric priors and spatial constraints, integrating mature, specialized vision models presents a compelling alternative. Despite its promise, applying this paradigm to spatial reasoning is hindered by two key challenges: The difficulty of invoking heterogeneous, parameter-rich tools, as well as the challenge of understanding and effectively leveraging their diverse low-level outputs (e.g., segmentation masks, depth maps) in high-level reasoning. To address these challenges, we propose LAST, a unified framework for tool-augmented spatial reasoning. LAST features an extensible interactive sandbox, termed LAST-Box, which abstracts heterogeneous tool invocations into atomic instructions and reusable spatial skills, returning multimodal hints (e.g., annotated images and textual descriptions) that can be directly consumed by LLMs. We further design a three-stage progressive training strategy that guides models from understanding tool outputs to proficient and adaptive tool invocation. Experiments on four datasets show that LAST-7B achieves around 20\\% performance gains over its backbone and outperforms strong proprietary closed-source LLMs, substantially enhancing reasoning on complex spatial tasks.",
+    "categories": [
+      "cs.AI",
+      "cs.CV"
+    ],
+    "published": "Mon, 14 Dec 2026 00:00:00 -0500",
+    "updated": "Mon, 14 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2604.09712",
+    "primary_category": "cs.AI",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2604.09712"
+      }
+    ],
+    "relevance_score": 0.1475091234878629,
+    "max_similarity": 0.1551024791451645,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.18128",
+    "title": "VEL: Verifiable Experiential Learning for Recursive Self-Improving Agents",
+    "authors": [
+      "Zhengzhou Cai, Yuxin Chen, Siyue Hao, Ziang Ye, Zihan Wang, Zhiyuan Yao, Fan Wu, Qi Gu, Xiang Wang, An Zhang"
+    ],
+    "abstract": "Large language model (LLM) agents are increasingly applied to long-horizon tasks that require sustained interactions and iterative decision-making. In such environments, agents often need to learn from their previous attempts, improving future behaviors by extracting and reusing useful knowledge from past experiences. This capability, known as experiential learning, is essential for enabling agents to progressively adapt and improve beyond their initial capabilities. Recent approaches have sought to enhance experiential learning through reinforcement learning (RL), yet they typically rely on coarse-grained and implicit outcome-based rewards, providing limited guidance on how agents should leverage prior experiences. We propose VEL, an RL framework for verifiable experiential learning. VEL isolates the experiential learning capability through a clear cross-episode formulation: the agent makes multiple sequential attempts on the same task and leverages experience distilled from previous attempts to guide future decisions. To reinforce experiential learning with fine-grained and verifiable feedback, VEL introduces the experience-guided advancement reward (EGAR), which is derived from improvements in verifiable task progress between consecutive episodes. Experiments on four representative benchmarks show that VEL outperforms various RL baselines and existing experiential learning approaches, yielding an average relative improvement of 49.3% from the first to the third attempt by leveraging prior episodes. We further demonstrate that agents trained with VEL in a single environment exhibit transferable experiential learning capabilities in out-of-distribution environments, enabling both same-task generalization and cross-task transfer. These results indicate that VEL equips LLM agents with transferable experiential learning capabilities, supporting recursive self-improving agents.",
+    "categories": [
+      "cs.AI",
+      "cs.CL",
+      "cs.LG"
+    ],
+    "published": "Mon, 14 Dec 2026 00:00:00 -0500",
+    "updated": "Mon, 14 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.18128",
+    "primary_category": "cs.AI",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.18128"
+      }
+    ],
+    "relevance_score": 0.14673878964504763,
+    "max_similarity": 0.16034238251482874,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.19034",
+    "title": "PLAMI: Efficient Robot Agents for Long-Horizon Manipulation",
+    "authors": [
+      "Sara Pieri, Paul Pacaud, Josef Sivic, Shizhe Chen, Cordelia Schmid"
+    ],
+    "abstract": "Vision-language-action models (VLAs) provide efficient action execution but remain limited in long-horizon reasoning and failure recovery. General-purpose agents offer complementary reasoning and adaptation capabilities, yet direct robot control incurs substantial inference overhead. Combining these approaches requires an effective interface for coordinating execution, feedback, and recovery. We introduce PLAMI, an agentic framework that PLAns, Monitors, and Intervenes with a frozen VLA policy. It delegates subtasks to the policy and constructs structured execution reports and compact visual summaries to assess progress and diagnose failures. When execution fails, the agent decides whether to retry the policy or make targeted corrections through direct control. This enables our approach to exploit efficient learned motor skills while selectively engaging more costly agent-driven manipulation. All decisions rely solely on robot-accessible information, without privileged environment state or task success signals. We evaluate PLAMI on RoboCasa365, RoboVoLo, and a real UR5 robot. Our approach achieves state-of-the-art performance, with particularly strong gains on long-horizon tasks. On RoboCasa365, PLAMI improves task success by 16.7 points while reducing inference cost by a factor of 3.6 compared with an agent using basic observation and control tools. Extensive ablations demonstrate the benefits of execution feedback for monitoring and selective intervention.",
+    "categories": [
+      "cs.AI",
+      "cs.RO",
+      "cs.CV"
+    ],
+    "published": "Mon, 14 Dec 2026 00:00:00 -0500",
+    "updated": "Mon, 14 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.19034",
+    "primary_category": "cs.AI",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.19034"
+      }
+    ],
+    "relevance_score": 0.145963271632628,
+    "max_similarity": 0.15160089684340297,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.18124",
+    "title": "CardKS: Residual Key-Structure Modeling for Long-Horizon Decisions",
+    "authors": [
+      "Zhenxin Lin, Zhouzheng Xu, Yuchen Zou, Wenhao Chen, Jianyu Chen, Anzheng Wang, Yonggao Tang, Hao Huang, Yun Rui, Kai Chen, Haibiao Chen"
+    ],
+    "abstract": "Imperfect-information games require agents to make long-horizon decisions under partial observability and large, structured action spaces. In combinatorial card games, each action not only determines the immediate play but also reorganizes the remaining resources into different playable combinations. Existing methods commonly rely on learned return-based value models to score legal actions or filter candidate sets. However, learning reliable rankings from sparse, delayed rewards demands extensive self-play, and estimation bias can prematurely exclude structure-preserving actions before the downstream policy can explore them. To address this challenge, we propose CardKS, a residual-structure modeling framework for card games with large combinatorial action spaces. For each legal action, CardKS computes the directly induced residual hand and performs a bounded depth-first search with optimistic upper-bound pruning over its feasible arrangements---disjoint complete covers by legal combinations. A linear structural-value function jointly evaluates remaining group burden, preserved combination assets, and context-dependent control potential, with coefficients calibrated from human-expert decisions to retrieve a compact Top-$K$ candidate support. A candidate-conditioned Actor--Critic then encodes the information state, candidate actions, and explicit residual-structure summaries to learn long-horizon decisions via online PPO self-play. We also construct KSCB, a de-identified human-expert benchmark for GuanDan and DouDizhu, and develop KSPlay for high-throughput rule simulation and parallel evaluation. Extensive experiments across GuanDan, DouDizhu, and Gin Rummy---including equal-budget retrained structural ablations and Top-$K$ sensitivity analyses---demonstrate consistent gains over domain-specialized baselines.",
+    "categories": [
+      "cs.AI"
+    ],
+    "published": "Mon, 14 Dec 2026 00:00:00 -0500",
+    "updated": "Mon, 14 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.18124",
+    "primary_category": "cs.AI",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.18124"
+      }
+    ],
+    "relevance_score": 0.14408564504601204,
+    "max_similarity": 0.1538047104824208,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2611.16402",
+    "title": "Teach with Blinks: Breaking Linguistic Momentum in On-Policy Distillation for Fine-Grained Multimodal Perception",
+    "authors": [
+      "Tangzheng Lian, Hang Zhang, Guanyu Hu, Renjiu Hu, Zhensong Zhang, Jiankang Deng, Jifei Song"
+    ],
+    "abstract": "On-policy distillation (OPD) has emerged as an effective post-training approach to improving fine-grained perception in multimodal large language models by amortizing costly inference-time zooming operations into a single-pass recipe. However, vanilla OPD is inherently susceptible to linguistic momentum: the teacher can follow the student's erroneous prefixes, thus weakening corrective supervision. To address this, we propose Blink On-Policy Distillation (BlinkOPD), in which the teacher \"blinks\" at every token: it reads the same prefix once with its eyes open and once with its eyes closed. A first-glance gain further strengthens the correction on rollouts that conflict with the teacher. By extracting more effective supervision from each on-policy trajectory, BlinkOPD achieves state-of-the-art average performance across six fine-grained benchmarks using only 500 training images (12x less data) than existing OPD methods. Beyond fine-grained perception, BlinkOPD also demonstrates strong zero-shot improvements across ten held-out benchmarks spanning general visual perception, visual hallucination, and multimodal reasoning abilities. Code: https://github.com/Supltz/BlinkOPD",
+    "categories": [
+      "cs.CV"
+    ],
+    "published": "Mon, 14 Dec 2026 00:00:00 -0500",
+    "updated": "Mon, 14 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2611.16402",
+    "primary_category": "cs.CV",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2611.16402"
+      }
+    ],
+    "relevance_score": 0.14050378031741262,
+    "max_similarity": 0.1410820309001592,
+    "relevance_source": "zotero"
+  }
+]
