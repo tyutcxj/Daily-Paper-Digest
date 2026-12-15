@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f1f6f8">
+  <title>AdaDINO: Pair-Aware In-Backbone Adaptation of Frozen DINO for Efficient Remote Sensing Change Detection · Daily arXiv</title>
+  <link rel="stylesheet" href="../assets/digest.css?v=guide-5">
+  <script src="../assets/digest.js?v=guide-1" defer></script>
+  <link rel="stylesheet" href="../assets/reader.css?v=2">
+  <script src="../assets/reader.js?v=1" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">跳到内容</a>
+  <header class="site-header">
+    <div class="page-shell header-inner">
+      <a class="site-brand" href="../index.html">
+        <span class="brand-mark"><i class="bi bi-journal-text" aria-hidden="true"></i></span>
+        <span>Daily <strong>arXiv</strong></span>
+      </a>
+      <form class="header-search" action="../search.html" role="search">
+        <i class="bi bi-search" aria-hidden="true"></i>
+        <input type="search" name="q" aria-label="搜索往期论文标题" placeholder="搜索往期论文标题" maxlength="160" required>
+        <button type="submit">搜索</button>
+      </form>
+      <a class="header-source" href="https://github.com/tyutcxj/Daily-Paper-Digest"><i class="bi bi-github" aria-hidden="true"></i><span>GitHub</span></a>
+    </div>
+  </header>
+  <div class="page-shell workspace">
+    <aside class="site-rail">
+      <nav class="site-nav" aria-label="日报导航"><a class="site-nav-link" href="../index.html"><i class="bi bi-journal-text" aria-hidden="true"></i><span>论文导览</span></a><a class="site-nav-link" href="../daily/2026-12-15.html" aria-current="page"><i class="bi bi-file-text" aria-hidden="true"></i><span>每日论文</span></a><a class="site-nav-link" href="../conferences.html"><i class="bi bi-bar-chart" aria-hidden="true"></i><span>会议指南</span></a><a class="site-nav-link" href="../reports.html"><i class="bi bi-tags" aria-hidden="true"></i><span>技术报告</span></a><a class="site-nav-link" href="../history.html"><i class="bi bi-clock-history" aria-hidden="true"></i><span>历史归档</span></a></nav>
+    </aside>
+    <main class="workspace-content" id="content">
+      <article class="reader-workspace" data-reader data-reader-default="guide">
+        <nav class="reader-breadcrumb" aria-label="文章位置">
+          <a href="../daily/2026-12-15.html#entry-1"><i class="bi bi-arrow-left" aria-hidden="true"></i> 返回每日论文</a>
+        </nav>
+        <header class="reader-header">
+          <div>
+            <ul class="reader-meta" aria-label="文章信息"><li>每日论文</li><li>arXiv</li><li>收录日期 2026-12-15</li></ul>
+            <h1 lang="en">AdaDINO: Pair-Aware In-Backbone Adaptation of Frozen DINO for Efficient Remote Sensing Change Detection</h1>
+            <p class="reader-authors">Xu Zhang、Xinqing Li、Jianpeng Xie、Zeshuai Zhu、Xin He、Yun Liu</p>
+          </div>
+          <a class="reader-link" href="https://arxiv.org/abs/2608.07982" target="_blank" rel="noopener noreferrer">发布页 <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
+        </header>
+        <div class="reader-switcher" role="group" aria-label="阅读视图" hidden>
+          <button type="button" data-reader-show="source" aria-controls="reader-source" aria-pressed="false">原文</button>
+          <button type="button" data-reader-show="guide" aria-controls="reader-guide" aria-pressed="true">中文导读</button>
+        </div>
+        <div class="reader-layout">
+
+          <section class="reader-source" id="reader-source" aria-labelledby="reader-source-title">
+            <div class="reader-panel-head">
+              <h2 id="reader-source-title"><i class="bi bi-file-text" aria-hidden="true"></i> 原文</h2>
+              <div class="reader-source-links"><a class="reader-link" href="https://arxiv.org/pdf/2608.07982" target="_blank" rel="noopener noreferrer">打开 PDF <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a></div>
+            </div>
+
+
+              <details class="reader-abstract">
+                <summary>原文摘要</summary><p lang="en">Vision foundation models (VFMs) such as DINO are pretrained for single-image representation, whereas remote sensing change detection requires joint reasoning over bi-temporal image pairs. Most VFM-based detectors still encode the two images independently and defer comparison to external fusion modules or decoders. Consequently, cross-temporal cues cannot shape intermediate backbone features, and full-width feed-forward networks (FFNs) are still applied to every spatial token. To address these limitations without unfreezing the backbone, we propose AdaDINO, a pair-aware in-backbone adaptation framework for DINO-based change detection. Change-aware Gated Local Adaptation (CGLA) couples the two temporal streams after selected frozen blocks through gated local updates and a shared temporal residual injected with opposite signs. At injection, this residual adjusts the difference between the two feature maps and cancels in their mean. To reduce FFN inference cost without introducing irregular sparsity, Batch-Shared Chunk Selection (BSCS) selects a batch-shared subset of contiguous FFN channel chunks from pooled pair statistics, allowing the retained weights to execute as compact dense projections. For decoding, CGLA-Prior-Guided Refinement (CPGR) aggregates multi-depth CGLA change responses into stage-aligned priors to guide coarse-to-fine mask refinement alongside coarser predictions. Experiments on four remote sensing change detection benchmarks show that AdaDINO achieves competitive or superior performance against VFM-based baselines, with the largest gain on the category-agnostic SYSU-CD dataset. With 62.5% of the FFN hidden width removed, AdaDINO retains 85.29% F1 on SYSU-CD, outperforming all compared baselines at a $1.41\times$ throughput speedup over the unpruned model. The code will be released.</p><a class="reader-link" href="https://arxiv.org/abs/2608.07982" target="_blank" rel="noopener noreferrer">摘要来源 <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
+              </details>
+
+              <iframe class="reader-pdf" src="https://arxiv.org/pdf/2608.07982#navpanes=0&amp;view=FitH" loading="lazy" title="原文 PDF"
+                      referrerpolicy="no-referrer"></iframe>
+
+          </section>
+
+          <section class="reader-guide" id="reader-guide" aria-labelledby="reader-guide-title">
+            <div class="reader-panel-head">
+              <h2 id="reader-guide-title"><i class="bi bi-stars" aria-hidden="true"></i> 中文导读</h2>
+              <p class="reader-basis">AI 导读 · 依据公开摘要</p>
+            </div>
+            <div class="reader-guide-cards"><section class="reader-guide-card"><h3>速览</h3><p>作者提出 AdaDINO，一种面向遥感变化检测的成对感知主干内适配框架，旨在不解冻 DINO 主干的情况下，让双时相图像在中间特征阶段进行联合推理，并降低 FFN 推理成本。</p></section><section class="reader-guide-card"><h3>研究问题</h3><p>如何在不微调冻结 DINO 主干的前提下，使跨时相线索影响主干中间特征，并减少对每个空间 token 施加全宽 FFN 的开销？</p></section><section class="reader-guide-card"><h3>主要方法</h3><ul><li>变化感知门控局部适配（CGLA）在选定的冻结块后耦合两条时相流，通过门控局部更新和以相反符号注入的共享时相残差，调整两特征图差异并在其均值中抵消。</li><li>批共享块选择（BSCS）从池化成对统计中选择批共享的连续 FFN 通道块，使保留权重以紧凑稠密投影执行；CPGR 聚合多深度 CGLA 变化响应为阶段对齐先验，引导由粗到细的掩码细化。</li></ul></section><section class="reader-guide-card"><h3>关键结果</h3><ul><li>作者报告在四个遥感变化检测基准上，AdaDINO 相对基于 VFM 的基线取得有竞争力或更优表现，在类别无关的 SYSU-CD 上增益最大。</li><li>作者报告移除 62.5% 的 FFN 隐藏宽度后，AdaDINO 在 SYSU-CD 上保留 85.29% F1，优于所有对比基线，并较未剪枝模型获得 1.41 倍吞吐加速。</li></ul></section></div>
+          </section>
+        </div>
+      </article></main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="page-shell footer-inner">
+      <span>Daily arXiv <span aria-hidden="true">·</span> 论文来源 <a href="https://arxiv.org/">arXiv</a></span>
+      <a href="https://github.com/tyutcxj/Daily-Paper-Digest"><i class="bi bi-github" aria-hidden="true"></i> GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>
