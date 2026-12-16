@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f1f6f8">
+  <title>SieveVL: Dual-Granularity Evidence Selection with Calibrated Abstention for Multimodal RAG · Daily arXiv</title>
+  <link rel="stylesheet" href="../assets/digest.css?v=guide-5">
+  <script src="../assets/digest.js?v=guide-1" defer></script>
+  <link rel="stylesheet" href="../assets/reader.css?v=2">
+  <script src="../assets/reader.js?v=1" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">跳到内容</a>
+  <header class="site-header">
+    <div class="page-shell header-inner">
+      <a class="site-brand" href="../index.html">
+        <span class="brand-mark"><i class="bi bi-journal-text" aria-hidden="true"></i></span>
+        <span>Daily <strong>arXiv</strong></span>
+      </a>
+      <form class="header-search" action="../search.html" role="search">
+        <i class="bi bi-search" aria-hidden="true"></i>
+        <input type="search" name="q" aria-label="搜索往期论文标题" placeholder="搜索往期论文标题" maxlength="160" required>
+        <button type="submit">搜索</button>
+      </form>
+      <a class="header-source" href="https://github.com/tyutcxj/Daily-Paper-Digest"><i class="bi bi-github" aria-hidden="true"></i><span>GitHub</span></a>
+    </div>
+  </header>
+  <div class="page-shell workspace">
+    <aside class="site-rail">
+      <nav class="site-nav" aria-label="日报导航"><a class="site-nav-link" href="../index.html"><i class="bi bi-journal-text" aria-hidden="true"></i><span>论文导览</span></a><a class="site-nav-link" href="../daily/2026-12-16.html" aria-current="page"><i class="bi bi-file-text" aria-hidden="true"></i><span>每日论文</span></a><a class="site-nav-link" href="../conferences.html"><i class="bi bi-bar-chart" aria-hidden="true"></i><span>会议指南</span></a><a class="site-nav-link" href="../reports.html"><i class="bi bi-tags" aria-hidden="true"></i><span>技术报告</span></a><a class="site-nav-link" href="../history.html"><i class="bi bi-clock-history" aria-hidden="true"></i><span>历史归档</span></a></nav>
+    </aside>
+    <main class="workspace-content" id="content">
+      <article class="reader-workspace" data-reader data-reader-default="guide">
+        <nav class="reader-breadcrumb" aria-label="文章位置">
+          <a href="../daily/2026-12-16.html#entry-12"><i class="bi bi-arrow-left" aria-hidden="true"></i> 返回每日论文</a>
+        </nav>
+        <header class="reader-header">
+          <div>
+            <ul class="reader-meta" aria-label="文章信息"><li>每日论文</li><li>arXiv</li><li>收录日期 2026-12-16</li></ul>
+            <h1 lang="en">SieveVL: Dual-Granularity Evidence Selection with Calibrated Abstention for Multimodal RAG</h1>
+            <p class="reader-authors">Haoyue Peng、Fanliang Hu、Yuan Liu、Wenli Cai</p>
+          </div>
+          <a class="reader-link" href="https://arxiv.org/abs/2611.40413" target="_blank" rel="noopener noreferrer">发布页 <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
+        </header>
+        <div class="reader-switcher" role="group" aria-label="阅读视图" hidden>
+          <button type="button" data-reader-show="source" aria-controls="reader-source" aria-pressed="false">原文</button>
+          <button type="button" data-reader-show="guide" aria-controls="reader-guide" aria-pressed="true">中文导读</button>
+        </div>
+        <div class="reader-layout">
+
+          <section class="reader-source" id="reader-source" aria-labelledby="reader-source-title">
+            <div class="reader-panel-head">
+              <h2 id="reader-source-title"><i class="bi bi-file-text" aria-hidden="true"></i> 原文</h2>
+              <div class="reader-source-links"><a class="reader-link" href="https://arxiv.org/pdf/2611.40413" target="_blank" rel="noopener noreferrer">打开 PDF <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a></div>
+            </div>
+
+
+              <details class="reader-abstract">
+                <summary>原文摘要</summary><p lang="en">Multimodal retrieval-augmented generation (MRAG) faces a dual-granularity fusion bottleneck: coarse retrievers admit irrelevant distractors on empty pools, while unpruned multi-page documents and dense forms overwhelm downstream readers with redundant visual tokens. Existing 2B-8B rerankers score whole candidates without calibrated abstention, whereas document grounding models target documents alone or rely on autoregressive decoding. We introduce SieveVL-0.8B, a unified 0.873B evidence sieve (52.03M trainable parameters across top-4 vision transformer blocks, cross-modal merger, low-rank adaptation, and dual scoring/pointer heads) that executes item/page reranking, intra-page localization, and zero-threshold abstention ($\tau=0$) in one non-autoregressive pass ahead of a frozen 27B reader. To resolve a synthetic-template trade-off (-5.29 pp retrieval vs. calibration), we propose zero-training cross-stage weight-space ensembling (WiSE-FT) across 432 aligned tensors, yielding one unified checkpoint. Across five public benchmarks and one internal suite, SieveVL-0.8B + 27B ranks Global #1 on the ICDAR RRC MP-DocVQA hidden test (0.9165 average normalized Levenshtein similarity (ANLS), 87.05% 0.873B page accuracy, -66.7% pages), beats 2.44x larger Utility-VES on 5/6 Visual-RAG metrics (70.32% Hit@10, matching 10x 8B), reaches 0.8775 ANLS (-88.0% tokens) on zero-shot English FUNSD and 98.94% exact localization on XFUND-zh, and lifts empty-pool area under the receiver operating characteristic curve (AUROC) to 0.7455 (+2.11 pp vs. unmerged Stage-2, 95% CI [+0.91, +3.29] pp, $p_{\mathrm{Holm}}=0.0068$; -48.3% MRAG-Bench tokens at $\tau=0$). Compact, decoupled evidence selection with weight-space calibration thus improves accuracy and token efficiency without fine-tuning readers.</p><a class="reader-link" href="https://arxiv.org/abs/2611.40413" target="_blank" rel="noopener noreferrer">摘要来源 <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
+              </details>
+
+              <iframe class="reader-pdf" src="https://arxiv.org/pdf/2611.40413#navpanes=0&amp;view=FitH" loading="lazy" title="原文 PDF"
+                      referrerpolicy="no-referrer"></iframe>
+
+          </section>
+
+          <section class="reader-guide" id="reader-guide" aria-labelledby="reader-guide-title">
+            <div class="reader-panel-head">
+              <h2 id="reader-guide-title"><i class="bi bi-stars" aria-hidden="true"></i> 中文导读</h2>
+              <p class="reader-basis">AI 导读 · 依据公开摘要</p>
+            </div>
+            <div class="reader-guide-cards"><section class="reader-guide-card"><h3>速览</h3><p>作者提出 SieveVL-0.8B，一个面向多模态检索增强生成的统一证据筛选器，旨在同时处理条目/页面重排、页内定位与零阈值弃答，并以跨阶段权重空间集成缓解合成模板带来的检索与校准权衡。</p></section><section class="reader-guide-card"><h3>研究问题</h3><p>如何在冻结大模型阅读器之前，以紧凑、非自回归的方式完成双粒度证据选择与校准弃答，并兼顾准确率和视觉 token 效率？</p></section><section class="reader-guide-card"><h3>主要方法</h3><ul><li>模型为 0.873B 证据筛选器，含 52.03M 可训练参数，覆盖 top-4 视觉 Transformer 块、跨模态合并器、低秩适配及双评分/指针头；一次非自回归前向完成条目/页面重排、页内定位和 τ=0 弃答，后接冻结 27B 阅读器。</li><li>作者用零训练跨阶段权重空间集成（WiSE-FT）在 432 个对齐张量上合并为一个检查点，并在五个公开基准和一个内部套件上评测。</li></ul></section><section class="reader-guide-card"><h3>关键结果</h3><ul><li>作者报告，在 ICDAR RRC MP-DocVQA 隐藏测试上平均归一化 Levenshtein 相似度为 0.9165，0.873B 页面准确率 87.05%，页面数减少 66.7%；在 Visual-RAG 的 5/6 指标上优于大 2.44 倍的 Utility-VES，Hit@10 为 70.32%，匹配大 10 倍的 8B 模型。</li><li>作者报告，零样本英文 FUNSD 达 0.8775 ANLS、token 减少 88.0%，XFUND-zh 精确 localization 为 98.94%；空池 AUROC 升至 0.7455，较未合并 Stage-2 提高 2.11 个百分点（95% CI +0.91 至 +3.29，p_Holm=0.0068），τ=0 时 MRAG-Bench token 减少 48.3%。</li></ul></section></div>
+          </section>
+        </div>
+      </article></main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="page-shell footer-inner">
+      <span>Daily arXiv <span aria-hidden="true">·</span> 论文来源 <a href="https://arxiv.org/">arXiv</a></span>
+      <a href="https://github.com/tyutcxj/Daily-Paper-Digest"><i class="bi bi-github" aria-hidden="true"></i> GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>
