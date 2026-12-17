@@ -353,6 +353,22 @@
     },
     "basis": "abstract"
   },
+  "https://arxiv.org/abs/2610.05790": {
+    "analysis": {
+      "limitations": [],
+      "methods": [
+        "作者冻结编码器，训练共同分类头或UPerNet分割解码器，在m-EuroSAT、m-BigEarthNet、m-SA-Crop-Type、MMEarth20K Balanced和CloudSEN12上评估Prithvi-EO-2.0、SatMAE、DOFA和TerraFM。",
+        "作者以ERM为基线，比较Dynamic Biome Reweighting、Biome-Orthogonal Linear Probing和GroupDRO，并对20个模型-数据集对使用三个随机种子评估。"
+      ],
+      "overview": "作者提出 FairRSFM，一个将14个陆地生物群系归为6个宏组的基准与去偏框架，用于考察遥感基础模型跨生态区域的表现差异，并比较多种去偏策略。",
+      "question": "聚合分数是否会掩盖遥感基础模型在不同生态区域的表现差异，以及何种去偏策略能改善最差组表现。",
+      "results": [
+        "作者报告，ERM下最差组分数比汇总分数低1.2至20.9个百分点；四个编码器在两个全球数据集上均于冰冻圈与短周期组录得最低mIoU。",
+        "作者报告，在20个模型-数据集对中，Dynamic Biome Reweighting在10个取得最高平均最差组分数，Biome-Orthogonal Linear Probing为7个，GroupDRO为3个；相比ERM，Dynamic Biome Reweighting在18/20比较中提升平均最差组分数，在15/20中降低汇总分数。"
+      ]
+    },
+    "basis": "abstract"
+  },
   "https://arxiv.org/abs/2610.35925": {
     "analysis": {
       "limitations": [],
