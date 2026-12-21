@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f1f6f8">
+  <title>DAMG: Difficulty-Aware Model Growth for Efficient Large Language Model Pre-Training · Daily arXiv</title>
+  <link rel="stylesheet" href="../assets/digest.css?v=guide-5">
+  <script src="../assets/digest.js?v=guide-1" defer></script>
+  <link rel="stylesheet" href="../assets/reader.css?v=2">
+  <script src="../assets/reader.js?v=1" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">跳到内容</a>
+  <header class="site-header">
+    <div class="page-shell header-inner">
+      <a class="site-brand" href="../index.html">
+        <span class="brand-mark"><i class="bi bi-journal-text" aria-hidden="true"></i></span>
+        <span>Daily <strong>arXiv</strong></span>
+      </a>
+      <form class="header-search" action="../search.html" role="search">
+        <i class="bi bi-search" aria-hidden="true"></i>
+        <input type="search" name="q" aria-label="搜索往期论文标题" placeholder="搜索往期论文标题" maxlength="160" required>
+        <button type="submit">搜索</button>
+      </form>
+      <a class="header-source" href="https://github.com/tyutcxj/Daily-Paper-Digest"><i class="bi bi-github" aria-hidden="true"></i><span>GitHub</span></a>
+    </div>
+  </header>
+  <div class="page-shell workspace">
+    <aside class="site-rail">
+      <nav class="site-nav" aria-label="日报导航"><a class="site-nav-link" href="../index.html"><i class="bi bi-journal-text" aria-hidden="true"></i><span>论文导览</span></a><a class="site-nav-link" href="../daily/2026-12-21.html" aria-current="page"><i class="bi bi-file-text" aria-hidden="true"></i><span>每日论文</span></a><a class="site-nav-link" href="../conferences.html"><i class="bi bi-bar-chart" aria-hidden="true"></i><span>会议指南</span></a><a class="site-nav-link" href="../reports.html"><i class="bi bi-tags" aria-hidden="true"></i><span>技术报告</span></a><a class="site-nav-link" href="../history.html"><i class="bi bi-clock-history" aria-hidden="true"></i><span>历史归档</span></a></nav>
+    </aside>
+    <main class="workspace-content" id="content">
+      <article class="reader-workspace" data-reader data-reader-default="guide">
+        <nav class="reader-breadcrumb" aria-label="文章位置">
+          <a href="../daily/2026-12-21.html#entry-2"><i class="bi bi-arrow-left" aria-hidden="true"></i> 返回每日论文</a>
+        </nav>
+        <header class="reader-header">
+          <div>
+            <ul class="reader-meta" aria-label="文章信息"><li>每日论文</li><li>arXiv</li><li>收录日期 2026-12-21</li></ul>
+            <h1 lang="en">DAMG: Difficulty-Aware Model Growth for Efficient Large Language Model Pre-Training</h1>
+            <p class="reader-authors">Renxing Chen、Hongjian Fang、Meng Li、Han Zhu、Qinghao Hu、Xing Lan、Peisong Wang</p>
+          </div>
+          <a class="reader-link" href="https://arxiv.org/abs/2612.30244" target="_blank" rel="noopener noreferrer">发布页 <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
+        </header>
+        <div class="reader-switcher" role="group" aria-label="阅读视图" hidden>
+          <button type="button" data-reader-show="source" aria-controls="reader-source" aria-pressed="false">原文</button>
+          <button type="button" data-reader-show="guide" aria-controls="reader-guide" aria-pressed="true">中文导读</button>
+        </div>
+        <div class="reader-layout">
+
+          <section class="reader-source" id="reader-source" aria-labelledby="reader-source-title">
+            <div class="reader-panel-head">
+              <h2 id="reader-source-title"><i class="bi bi-file-text" aria-hidden="true"></i> 原文</h2>
+              <div class="reader-source-links"><a class="reader-link" href="https://arxiv.org/pdf/2612.30244" target="_blank" rel="noopener noreferrer">打开 PDF <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a></div>
+            </div>
+
+
+              <details class="reader-abstract">
+                <summary>原文摘要</summary><p lang="en">Pre-training large language models (LLMs) from scratch requires computational resources, making efficient model scaling an important problem. Existing model growth methods provide a practical alternative by expanding a smaller pretrained model into a larger one, but they mainly focus on structural expansion and parameter reuse while leaving the training data distribution unchanged. This creates a mismatch between model growth and training difficulty, since newly expanded models require training signals at different stages of continued pre-training. To address this problem, we propose \textbf{D}ifficulty-\textbf{A}ware \textbf{M}odel \textbf{G}rowth (\textbf{DAMG}), a growth based pre-training framework that jointly considers model expansion and difficulty-aware data scheduling. DAMG expands model capacity through depth and width growth. Middle layer replication with an auxiliary residual gate is used for depth expansion, while progressive sparse updates are applied during width expansion to regulate the optimization of newly added parameters. Additionally, before training, DAMG estimates sample difficulty offline using a fixed scorer, and couples cumulative difficulty-aware data scheduling with progressive depth and width expansion to introduce harder samples incrementally as model capacity grows. Results show that DAMG reaches the target validation loss with 42.5\% fewer cumulative training FLOPs than training from scratch and achieves the highest average downstream score among the compared methods, improving it by 4.93\% across 10 benchmarks.</p><a class="reader-link" href="https://arxiv.org/abs/2612.30244" target="_blank" rel="noopener noreferrer">摘要来源 <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
+              </details>
+
+              <iframe class="reader-pdf" src="https://arxiv.org/pdf/2612.30244#navpanes=0&amp;view=FitH" loading="lazy" title="原文 PDF"
+                      referrerpolicy="no-referrer"></iframe>
+
+          </section>
+
+          <section class="reader-guide" id="reader-guide" aria-labelledby="reader-guide-title">
+            <div class="reader-panel-head">
+              <h2 id="reader-guide-title"><i class="bi bi-stars" aria-hidden="true"></i> 中文导读</h2>
+              <p class="reader-basis">AI 导读 · 依据公开摘要</p>
+            </div>
+            <div class="reader-guide-cards"><section class="reader-guide-card"><h3>研究问题</h3><p>模型增长方法与训练难度不匹配，影响LLM高效预训练。</p></section><section class="reader-guide-card"><h3>主要方法</h3><ul><li>DAMG联合深度宽度扩展与难度感知数据调度，采用中层复制、残差门、渐进稀疏更新及离线难度评分。</li></ul></section><section class="reader-guide-card"><h3>关键贡献</h3><ul><li>协同模型容量与样本难度，提升LLM预训练效率。</li></ul></section></div>
+          </section>
+        </div>
+      </article></main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="page-shell footer-inner">
+      <span>Daily arXiv <span aria-hidden="true">·</span> 论文来源 <a href="https://arxiv.org/">arXiv</a></span>
+      <a href="https://github.com/tyutcxj/Daily-Paper-Digest"><i class="bi bi-github" aria-hidden="true"></i> GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>

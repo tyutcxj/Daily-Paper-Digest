@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f1f6f8">
+  <title>When Evidence Vanishes: Distilling Visual-Evidence Dependency in Medical Vision-Language Models · Daily arXiv</title>
+  <link rel="stylesheet" href="../assets/digest.css?v=guide-5">
+  <script src="../assets/digest.js?v=guide-1" defer></script>
+  <link rel="stylesheet" href="../assets/reader.css?v=2">
+  <script src="../assets/reader.js?v=1" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">跳到内容</a>
+  <header class="site-header">
+    <div class="page-shell header-inner">
+      <a class="site-brand" href="../index.html">
+        <span class="brand-mark"><i class="bi bi-journal-text" aria-hidden="true"></i></span>
+        <span>Daily <strong>arXiv</strong></span>
+      </a>
+      <form class="header-search" action="../search.html" role="search">
+        <i class="bi bi-search" aria-hidden="true"></i>
+        <input type="search" name="q" aria-label="搜索往期论文标题" placeholder="搜索往期论文标题" maxlength="160" required>
+        <button type="submit">搜索</button>
+      </form>
+      <a class="header-source" href="https://github.com/tyutcxj/Daily-Paper-Digest"><i class="bi bi-github" aria-hidden="true"></i><span>GitHub</span></a>
+    </div>
+  </header>
+  <div class="page-shell workspace">
+    <aside class="site-rail">
+      <nav class="site-nav" aria-label="日报导航"><a class="site-nav-link" href="../index.html"><i class="bi bi-journal-text" aria-hidden="true"></i><span>论文导览</span></a><a class="site-nav-link" href="../daily/2026-12-21.html" aria-current="page"><i class="bi bi-file-text" aria-hidden="true"></i><span>每日论文</span></a><a class="site-nav-link" href="../conferences.html"><i class="bi bi-bar-chart" aria-hidden="true"></i><span>会议指南</span></a><a class="site-nav-link" href="../reports.html"><i class="bi bi-tags" aria-hidden="true"></i><span>技术报告</span></a><a class="site-nav-link" href="../history.html"><i class="bi bi-clock-history" aria-hidden="true"></i><span>历史归档</span></a></nav>
+    </aside>
+    <main class="workspace-content" id="content">
+      <article class="reader-workspace" data-reader data-reader-default="guide">
+        <nav class="reader-breadcrumb" aria-label="文章位置">
+          <a href="../daily/2026-12-21.html#entry-5"><i class="bi bi-arrow-left" aria-hidden="true"></i> 返回每日论文</a>
+        </nav>
+        <header class="reader-header">
+          <div>
+            <ul class="reader-meta" aria-label="文章信息"><li>每日论文</li><li>arXiv</li><li>收录日期 2026-12-21</li></ul>
+            <h1 lang="en">When Evidence Vanishes: Distilling Visual-Evidence Dependency in Medical Vision-Language Models</h1>
+            <p class="reader-authors">Qizhen Lan、Yiling Ma、Ruiqi Chen、Mengchen Fan、Xi Xiao、Lin Zhao、Liang He、Baocheng Geng、Pulin Che、Tianyang Wang、Xiaoqian Jiang、Zaoqu Liu、Ronghao Chen</p>
+          </div>
+          <a class="reader-link" href="https://arxiv.org/abs/2610.23469" target="_blank" rel="noopener noreferrer">发布页 <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
+        </header>
+        <div class="reader-switcher" role="group" aria-label="阅读视图" hidden>
+          <button type="button" data-reader-show="source" aria-controls="reader-source" aria-pressed="false">原文</button>
+          <button type="button" data-reader-show="guide" aria-controls="reader-guide" aria-pressed="true">中文导读</button>
+        </div>
+        <div class="reader-layout">
+
+          <section class="reader-source" id="reader-source" aria-labelledby="reader-source-title">
+            <div class="reader-panel-head">
+              <h2 id="reader-source-title"><i class="bi bi-file-text" aria-hidden="true"></i> 原文</h2>
+              <div class="reader-source-links"><a class="reader-link" href="https://arxiv.org/pdf/2610.23469" target="_blank" rel="noopener noreferrer">打开 PDF <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a></div>
+            </div>
+
+
+              <details class="reader-abstract">
+                <summary>原文摘要</summary><p lang="en">If a medical vision-language model correctly identifies a retinal lesion, would it give the same answer if the lesion were hidden? Standard knowledge distillation (KD) matches the teacher&#x27;s predictions on the original image, leaving the student&#x27;s response to evidence removal unconstrained. We introduce Evidence-Conditioned Dependency Distillation (ECDD), which learns from how a teacher&#x27;s support for the correct answer changes when visual evidence is removed. During training, we measure how much masking the relevant region reduces the score margin between the correct answer and its strongest alternative. ECDD penalizes the student only when this reduction falls short of a target derived from the teacher&#x27;s response. Inference still requires only the original image. We define the Evidence Dependency Rate (EDR) as the fraction of all eligible questions answered correctly before masking and incorrectly afterward, using the original labels. Across three training seeds, Qwen-3B achieves nearly identical accuracy on DME lesion presence with KD (81.55%) and ECDD (81.30%). Yet EDR on positive cases nearly doubles, from 31.76% to 62.38%, while the corresponding rate under random masking averages below 5% for both methods. ECDD improves EDR over KD across both DME tasks and both model families at every seed. With ECDD, mean EDR exceeds that of KD by 6.6 percentage points when we mask surgical instruments in RoboSurg-VQA and by 15.5 points when we replace PathVQA images with blank ones.</p><a class="reader-link" href="https://arxiv.org/abs/2610.23469" target="_blank" rel="noopener noreferrer">摘要来源 <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
+              </details>
+
+              <iframe class="reader-pdf" src="https://arxiv.org/pdf/2610.23469#navpanes=0&amp;view=FitH" loading="lazy" title="原文 PDF"
+                      referrerpolicy="no-referrer"></iframe>
+
+          </section>
+
+          <section class="reader-guide" id="reader-guide" aria-labelledby="reader-guide-title">
+            <div class="reader-panel-head">
+              <h2 id="reader-guide-title"><i class="bi bi-stars" aria-hidden="true"></i> 中文导读</h2>
+              <p class="reader-basis">AI 导读 · 依据公开摘要</p>
+            </div>
+            <div class="reader-guide-cards"><section class="reader-guide-card"><h3>速览</h3><p>作者提出证据条件依赖蒸馏（ECDD），让学生学习教师模型在视觉证据被移除时对正确答案支持度的变化，而非只匹配原图预测，并定义证据依赖率（EDR）衡量掩蔽前后答题由对转错的比例。</p></section><section class="reader-guide-card"><h3>研究问题</h3><p>医学视觉语言模型正确识别视网膜病灶时，若隐藏病灶是否仍给出相同答案？作者指出标准知识蒸馏只匹配原图预测，未约束学生面对证据移除时的响应。</p></section><section class="reader-guide-card"><h3>主要方法</h3><ul><li>训练时测量掩蔽相关区域使正确答案与最强替代答案的分数边际下降多少，仅当学生下降不足教师响应导出的目标时施加惩罚；推理仍只需原图。</li><li>EDR定义为使用原始标签时，掩蔽前答对且掩蔽后答错的合格问题占比。</li></ul></section><section class="reader-guide-card"><h3>关键结果</h3><ul><li>作者报告Qwen-3B在DME病灶存在任务上，KD与ECDD准确率近乎相同（81.55%对81.30%），但正例EDR从31.76%升至62.38%，随机掩蔽下两法平均低于5%。</li><li>作者报告ECDD在两个DME任务、两个模型家族及每个种子均提高EDR；RoboSurg-VQA掩蔽手术器械时平均EDR比KD高6.6个百分点，PathVQA图像置空时高15.5个百分点。</li></ul></section></div>
+          </section>
+        </div>
+      </article></main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="page-shell footer-inner">
+      <span>Daily arXiv <span aria-hidden="true">·</span> 论文来源 <a href="https://arxiv.org/">arXiv</a></span>
+      <a href="https://github.com/tyutcxj/Daily-Paper-Digest"><i class="bi bi-github" aria-hidden="true"></i> GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>
