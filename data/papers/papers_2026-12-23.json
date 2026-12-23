@@ -1,0 +1,574 @@
+[
+  {
+    "id": "https://arxiv.org/abs/2612.36725",
+    "title": "NeuroVQA: Brain-Inspired Multimodal Proof Magnification for Knowledge-Based Visual Question Answering",
+    "authors": [
+      "Qirui Wang, Yiding Sun, Dongxu Zhang, Fan Song, Zhiyuan Tao, Shanmin Pang"
+    ],
+    "abstract": "Knowledge-based visual question answering (KB-VQA) requires MLLMs to combine fine-grained visual evidence with external knowledge. As their parametric knowledge grows, the bottleneck increasingly shifts from retrieving more evidence to using the answer-bearing proof already available. Our empirical finding shows that attention in frozen MLLMs localizes textual and visual proof at systematically different decoder depths: textual signals peak in middle-to-late layers, whereas visual signals peak later. Inspired by cortical magnification, we propose NeuroVQA, a training-free inference method that uses attention from validated modality-specific layers to tag important sentences and adaptively zoom query-relevant image regions while preserving the full textual context and visual field. Experiments on Encyclopedic-VQA and InfoSeek with Qwen3-VL and InternVL-3.5 backbones show that NeuroVQA achieves consistent gains over strong retrieval-augmented baselines.",
+    "categories": [
+      "cs.AI",
+      "cs.CV"
+    ],
+    "published": "Wed, 23 Dec 2026 00:00:00 -0500",
+    "updated": "Wed, 23 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.36725",
+    "primary_category": "cs.AI",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.36725"
+      }
+    ],
+    "relevance_score": 0.25467652091027293,
+    "max_similarity": 0.2568630703960198,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.36376",
+    "title": "TRACE: Adaptive Multi-Track Verification for Zero-Tuning Open-Vocabulary Remote Sensing Change Detection",
+    "authors": [
+      "Zongyu Yang, Haitao Li, Li Yan, Yi Yang, Haozhu Kong, Haiyan Gu"
+    ],
+    "abstract": "Remote sensing change detection is essential for monitoring dynamic changes in the Earth's surface. Advances in vision foundation models have enabled training-free open-vocabulary change detection (OVCD) using bi-temporal imagery and text prompts. However, existing methods often require dataset-specific parameter adjustment and apply fixed verification strategies across heterogeneous scenes. Variations in viewing geometry, object density, and land-cover morphology challenge the reliability of instance representations and can introduce spatial discrepancies between semantic and visual evidence. To address these challenges, we propose TRACE (Tri-track Regime-Adaptive Cross-temporal Evidence), a zero-tuning OVCD framework built on a single frozen Segment Anything Model 3 (SAM 3) backbone. A vocabulary-free Automatic Prior Selector (APS) characterizes the visual and geometric properties of model responses from unlabeled image pairs to jointly select a confidence threshold and a verification track for each query. TRACE adaptively verifies changes over footprint residuals for isolated objects, object regions for crowded or oblique structures, and land-cover patches for continuous targets. The latter two tracks share a regional evidence fusion mechanism that separately aggregates semantic gain and visual divergence, allowing spatially displaced cues to support the same change. For joint queries, cross-category semantic transition coupling further links spatially coincident gains and losses without additional image encoding. TRACE achieves state-of-the-art results across all five benchmarks without dataset-specific tuning and records the lowest peak GPU memory usage among the methods profiled.",
+    "categories": [
+      "cs.CV"
+    ],
+    "published": "Wed, 23 Dec 2026 00:00:00 -0500",
+    "updated": "Wed, 23 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.36376",
+    "primary_category": "cs.CV",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.36376"
+      }
+    ],
+    "relevance_score": 0.21449580189382453,
+    "max_similarity": 0.22878148468385845,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.37322",
+    "title": "Recursive Label-Driven Retrieval for Multi-Hop Question Answering",
+    "authors": [
+      "Sara Mazaheri, Ali Dadashzadeh, Arash Niroomand Alankesh, Renata Dividino"
+    ],
+    "abstract": "Multi-hop question answering requires retrieving and combining evidence that is distributed across multiple documents. Retrieval-augmented generation (RAG) can ground large language models (LLMs) in external evidence, but standard retrieval primarily ranks passages by semantic or lexical similarity to the original query. This can miss intermediate evidence whose relevance becomes apparent only after earlier retrieval steps. We propose REGLAR (Recursive Label-Driven Retrieval), a retrieval framework that progressively expands the retrieval space using entities extracted from the query and previously retrieved documents. Given a query, REGLAR first extracts query-relevant entities and retrieves documents whose labels match these entities. It then re-extracts entities from the retrieved evidence and uses the expanded entity set to guide subsequent retrieval rounds. We evaluate fixed recursion depths and a convergent variant that continues until no new labels are identified, allowing us to study the effect of recursive expansion on multi-hop evidence discovery. Experiments on 2WikiMultiHopQA, HotpotQA, and MuSiQue using GPT-4.1-mini show that recursive label-driven retrieval improves answer quality over non-recursive label retrieval, with the largest gains occurring from the initial recursive expansion. The convergent variant reaches 72.60% EM and 78.50% F1 on 2WikiMultiHopQA, while deeper fixed-depth expansion produces smaller and non-monotonic changes. Additional evaluation with Qwen3-8B as the reader shows that the gain from recursive expansion is not limited to a single reader model. The code, prompts, and implementation details are publicly available at https://github.com/mehrshaad/REGLAR.",
+    "categories": [
+      "cs.AI",
+      "cs.CL"
+    ],
+    "published": "Wed, 23 Dec 2026 00:00:00 -0500",
+    "updated": "Wed, 23 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.37322",
+    "primary_category": "cs.AI",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.37322"
+      }
+    ],
+    "relevance_score": 0.19429850262725112,
+    "max_similarity": 0.20870772422842324,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2610.09920",
+    "title": "Your Index Is the Document: Inverting Multi-Vector Visual Document Retrieval Indices",
+    "authors": [
+      "Zhuchenyang Liu, Yao Zhang, Yu Xiao"
+    ],
+    "abstract": "Visual document retrieval stores each page as about a thousand vectors, one per image patch, often in a vector database run by a third party. These vectors, the page's index, cannot be read by a person, so they are easily treated as less sensitive than the page. We show that an attacker who obtains only the index can invert it back into an image of the page, with its layout, its figures and part of its text. Our key observation is that the index still mirrors the page: every patch has a vector, and that vector describes what the patch shows. We therefore treat inversion as image generation, and train an inverter on public pages to generate a page from its index. We attack three state-of-the-art public encoders with Qwen backbones in a controlled configuration, training a separate inverter for each. The inverted pages recover 41% to 44% of the words, about twice as many as the most similar public page shares with the source page. They can also be re-identified: used to search all 19,252 pages of the target corpus, an inverted page ranks its source page first about 99% of the time. We then test two cheap protections. Shuffling the vectors fails, because the vectors themselves reveal where they belong: once their order is restored, 86% to 93% of the inverted pages again rank their source page first, although fewer words are recovered. Token pooling, which merges similar vectors until a third remain, resists our attack and keeps over 99% of the retrieval quality. An index stored without such protection should be guarded like the documents it encodes. Code, data and project page: https://ryenhails.github.io/mv-inversion.",
+    "categories": [
+      "cs.CV",
+      "cs.IR",
+      "cs.CL"
+    ],
+    "published": "Wed, 23 Dec 2026 00:00:00 -0500",
+    "updated": "Wed, 23 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2610.09920",
+    "primary_category": "cs.CV",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2610.09920"
+      }
+    ],
+    "relevance_score": 0.19297564521212393,
+    "max_similarity": 0.20778332732979488,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2601.08611",
+    "title": "VeriTaS: The First Dynamic Benchmark for Multimodal Automated Fact-Checking",
+    "authors": [
+      "Mark Rothermel, Marcus Kornmann, Marcus Rohrbach, Anna Rohrbach"
+    ],
+    "abstract": "The growing scale of online misinformation urgently demands Automated Fact-Checking (AFC). Existing benchmarks for evaluating AFC systems, however, are largely limited in terms of task scope, modalities, domain, language diversity, realism, or coverage of misinformation types. Critically, they are static, thus subject to data leakage as their claims enter the pretraining corpora of LLMs. As a result, benchmark performance no longer reliably reflects the actual ability to verify claims. We introduce Verified Theses and Statements (VeriTaS), the first dynamic benchmark for multimodal AFC, designed to remain robust under ongoing large-scale pretraining of foundation models. VeriTaS currently comprises 25,000 real-world claims from 104 professional fact-checking organizations across 54 languages, covering textual and audiovisual content. Claims are added quarterly via a fully automated seven-stage pipeline that normalizes claim formulation, retrieves original media, and maps heterogeneous expert verdicts to a novel, standardized, and disentangled scoring scheme with textual justifications. Through human evaluation, we demonstrate that the automated annotations closely match human judgments. We commit to updating VeriTaS in the future, establishing a leakage-resistant benchmark, supporting meaningful AFC evaluation in the era of rapidly evolving foundation models. The code and data are publicly available under https://veritas.mai.informatik.tu-darmstadt.de .",
+    "categories": [
+      "cs.AI",
+      "cs.IR",
+      "cs.CV",
+      "cs.MM"
+    ],
+    "published": "Wed, 23 Dec 2026 00:00:00 -0500",
+    "updated": "Wed, 23 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2601.08611",
+    "primary_category": "cs.AI",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2601.08611"
+      }
+    ],
+    "relevance_score": 0.18593491135599843,
+    "max_similarity": 0.20327625483360967,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.36815",
+    "title": "Long-Term Memory as a Database Workload: Foundations, Systems, and Research Frontiers",
+    "authors": [
+      "Yu Wang, Bowen Qin, Xinle Wu, Yao Lu, Jiaheng Lu"
+    ],
+    "abstract": "Long-running AI agents and large language model (LLM) based systems require persistent, evolving memory that spans sessions and interactions over time. This tutorial proposes and reviews the current long-term memory systems as a workload for multiple database systems (i.e. polyglot persistence systems). In particular, we propose to handle the storage and processing of long-term memories with five database paradigms, including knowledge graph databases, multi-model databases, spatiotemporal databases, probabilistic databases, and streaming databases. There are six tasks for long-term memory management, including consolidation, indexing, updating, compression, forgetting and retrieval. We discuss how to solve these six challenges of long-term memory with the five database systems. This tutorial will demonstrate two systems to show how to develop a polyglot database system to implement long-term memory. The tutorial targets researchers and practitioners who are interested in the synergy between AI agent memory and data management.",
+    "categories": [
+      "cs.AI",
+      "cs.DB"
+    ],
+    "published": "Wed, 23 Dec 2026 00:00:00 -0500",
+    "updated": "Wed, 23 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.36815",
+    "primary_category": "cs.AI",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.36815"
+      }
+    ],
+    "relevance_score": 0.18341953902642655,
+    "max_similarity": 0.18997397131395272,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.36042",
+    "title": "Large Decision Model and JEV as Recommender System: A Diagnostic Perspective",
+    "authors": [
+      "Sheldon Yu, Junda Wu, Hanling Wang, Zhouhang Xie, Zhendong Chu, Zhenwei Tang, Sizhe Zhou, Qianqian Tong, Sungchul Kim, Julian McAuley, Jiawei Han, Tong Yu"
+    ],
+    "abstract": "Large Decision Models such as Jev have drawn wide attention for making choices: given a situation and a question, they return a probability for every allowed answer. This makes them natural rankers for recommender systems, but in practical recommendation pipelines, the choice of decision interface and input context can affect both ranking reliability and inference efficiency. We diagnose three Large Decision Models as zero-shot recommenders in sequential, conversational, and generative recommendation, comparing three ways of asking them against trained recommenders, text retrievers, and LLM prompting. Diagnostic experiments then vary item popularity, candidate order, context, item titles, and stated dislikes. On all three dialogue datasets, all three models outperform baselines, and they are fast because they read answer probabilities instead of generating text. They also break in clear ways: they rely on titles they already know, listwise choice favors the first candidate, and stated dislikes are recognized but only partly obeyed. Large Decision Models can already recommend and we show where to trust them and where not to.",
+    "categories": [
+      "cs.AI"
+    ],
+    "published": "Wed, 23 Dec 2026 00:00:00 -0500",
+    "updated": "Wed, 23 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.36042",
+    "primary_category": "cs.AI",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.36042"
+      }
+    ],
+    "relevance_score": 0.1833561946116774,
+    "max_similarity": 0.19332397734236162,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.36812",
+    "title": "Knowledge Graph-Guided Distillation for Modality-Incomplete RGB-Event Pedestrian Attribute Recognition",
+    "authors": [
+      "Xiao Wang, Jiarui Xu, Shiao Wang, Xue Wu, Jiandong Jin, Lan Chen, Bo Jiang, Jin Tang"
+    ],
+    "abstract": "RGB images capture color and texture, while event cameras record motion-induced changes in brightness. These complementary cues help identify pedestrian attributes, but existing fusion methods typically require both modalities at inference. We study pedestrian attribute recognition when only one frame is available. In the Event-only setting, every sample provides an event frame. In the missing-modality setting, each sample provides either an RGB frame or an event frame. We propose a knowledge graph-guided distillation method that transfers attribute information from paired observations to a single-branch student. The graph links each attribute to visual examples of pedestrians exhibiting it. During training, a teacher fuses paired RGB and event frames and retrieves similar examples from the graph for each attribute. Given only the available frame, the student learns to match the teacher's fused features, attribute-specific retrieval results, and attribute prediction scores. At inference, the student runs independently and requires about half as many floating-point operations as the teacher. On EventPAR, it achieves instance F1 scores of 88.90% with Event-only input and 89.29% with missing modalities, outperforming all 15 publicly available baselines in both settings. On DukeMTMC-VID-Attribute with simulated events, our method ranks first with an equally weighted mean instance F1 of 74.82% across the two settings. The source code and pretrained models will be released on https://github.com/Event-AHU/OpenPAR/tree/main/KDMI-PAR.",
+    "categories": [
+      "cs.CV"
+    ],
+    "published": "Wed, 23 Dec 2026 00:00:00 -0500",
+    "updated": "Wed, 23 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.36812",
+    "primary_category": "cs.CV",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.36812"
+      }
+    ],
+    "relevance_score": 0.18304491809602452,
+    "max_similarity": 0.2046803424937625,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.36839",
+    "title": "When Geographic Priors Become Bias: Causal Steering in Remote-Sensing VLMs",
+    "authors": [
+      "Roie Kazoom, George Leifman, Genady Beryozkin"
+    ],
+    "abstract": "Geographic context can be a useful prior in remote sensing, but it becomes problematic when it overrides fixed visual evidence. We study this transition from geographic prior to geographic bias in remote-sensing vision-language models (VLMs) using pixel-identical geographic counterfactuals, where only the stated location is changed while the visual input remains unchanged. This isolates geographic influence from genuine differences in landscape, infrastructure, or physical damage. Across socioeconomic assessment and disaster-damage estimation, we find that geographic cues can substantially shift predictions even when the underlying imagery is identical, with external RWI and damage annotations revealing when such shifts are unsupported. We then use activation patching to identify transformer representations that causally mediate these effects and construct bias-weighted steering directions for inference-time intervention. Steering consistently reduces geographic counterfactual gaps on unseen images while preserving task-relevant utility. To the best of our knowledge, this is the first framework to jointly audit, causally localize, and selectively steer geographic bias in remote-sensing VLMs under controlled pixel-identical counterfactuals. Our results show that geographic priors can become causal shortcuts, but that these effects can be systematically identified and mitigated without retraining.",
+    "categories": [
+      "cs.AI"
+    ],
+    "published": "Wed, 23 Dec 2026 00:00:00 -0500",
+    "updated": "Wed, 23 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.36839",
+    "primary_category": "cs.AI",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.36839"
+      }
+    ],
+    "relevance_score": 0.18150704332177936,
+    "max_similarity": 0.18525869234703457,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.36676",
+    "title": "GubRAG: Graph-Unified Bridge for Retrieval-Augmented Generation in Process Industry Settings",
+    "authors": [
+      "Zahra Bayramli, Elvin Mammadov, Ilhama Novruzova, Kamila Aliyeva, Mirakram Aghalarov"
+    ],
+    "abstract": "Domain-specific chatbot applications have gained popularity since Retrieval-Augmented Generation (RAG) has enabled effective question answering over proprietary corpora. However, standard RAG struggles with queries requiring structured knowledge retrieval, such as traversing equipment hierarchies, identifying asset connections, or aggregating specifications across process streams. We present GubRAG, a hierarchical retrieval architecture that integrates a domain-specific knowledge graph as both a structured retrieval source and a search filter. We compare static and dynamic agentic workflows across four open-weight large language models. On GuBench, a benchmark of expert-validated question-answer pairs spanning five query categories, GubRAG achieves 91.7% overall accuracy with hierarchical hybrid retrieval contributing 23.4 percentage points on top of knowledge graph-integrated RAG. We additionally contribute a lightweight document processing pipeline with customized table extraction at significantly lower computational overhead. Our findings highlight that bridging structured knowledge graphs with RAG is highly beneficial for engineer-facing question answering in process industry settings.",
+    "categories": [
+      "cs.AI"
+    ],
+    "published": "Wed, 23 Dec 2026 00:00:00 -0500",
+    "updated": "Wed, 23 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.36676",
+    "primary_category": "cs.AI",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.36676"
+      }
+    ],
+    "relevance_score": 0.17951047894886543,
+    "max_similarity": 0.18491019002265066,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.36105",
+    "title": "Perturbed Visual Keys and Values as a Contrastive Reference for Multi-Image Reasoning",
+    "authors": [
+      "Yiyang Liu, Qifan Wang, James Chenhao Liang, Dongfang Liu, Ying Nian Wu, Heng Fan, Cheng Han"
+    ],
+    "abstract": "Multi-image reasoning requires multimodal large language models (MLLMs) to integrate visual evidence across images. However, how cross-image interaction shapes the visual representations used for generation remains unclear. We examine this interaction through visual Keys and Values, which govern how text queries attend to and aggregate visual information. We observe that cross-image interaction changes both components: disabling its induced change in either one lowers accuracy. Describing later-image Keys and Values as coefficients along directions defined by earlier images, we find that cross-image interaction makes more of these coefficients negative. Removing or reversing the negative reconstruction terms in the current representation progressively weakens support for the correct answer. This degradation serves as an effective reference branch for Key-Perturbed Contrastive Decoding (K-PCD) and Value-Perturbed Contrastive Decoding (V-PCD), two training-free methods that contrast original predictions against internally perturbed visual branches at inference time. Across seven models from three families and four multi-image benchmarks, K-PCD and V-PCD achieve the two highest average accuracies and outperform state-of-the-art baselines in cross-model average accuracy on three of four benchmarks. Code is available at https://github.com/comeandcode/Perturbed-KV-Contrastive-Decoding-MultiImage-MLLM.",
+    "categories": [
+      "cs.AI",
+      "cs.CV"
+    ],
+    "published": "Wed, 23 Dec 2026 00:00:00 -0500",
+    "updated": "Wed, 23 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.36105",
+    "primary_category": "cs.AI",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.36105"
+      }
+    ],
+    "relevance_score": 0.16983334874329067,
+    "max_similarity": 0.17092725444394258,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2605.07562",
+    "title": "One Adapter, Every Resolution: GSD-Conditioned Hierarchical Low-Rank Adaptation for Remote Sensing VLMs",
+    "authors": [
+      "Song Zhang, Yanlong Chen, Yining Chen, Xiaowei Zhang, Yawei Li"
+    ],
+    "abstract": "Remote sensing imagery spans ground sampling distances (GSDs) from centimeters to tens of meters, so both the visual evidence for a geographic concept and the questions it can support change with physical scale. Existing remote sensing vision-language models (RS-VLMs) either ignore GSD or encode it as a text token, applying one set of scale-agnostic parameters across this spectrum. We show that GSD is decodable from frozen visual features, but exploiting it requires scale-dependent adaptation. We therefore introduce ScaleEarth, which conditions low-rank adaptation on the continuous scalar s = log10(GSD). Its core module, CS-HLoRA, gates the rank dimensions of a single shared LoRA with sigmoid functions of s whose thresholds are initialized at object, structure, and semantic scales; the gates route gradients by scale during training and select the active adaptation subspace at inference, while keeping the backbone frozen. When metadata is unavailable, a heteroscedastic head, SSE-U, estimates s with calibrated uncertainty and falls back to a default scale when uncertain. To align supervision with this mechanism, we build GeoScale-VQA, a dataset of 1.5M QA pairs in which every sample carries a resolved GSD and newly generated questions are conditioned on the same s. With an 8B backbone, ScaleEarth achieves an average score of 59.4 on XLRS-Bench, improving by 5.2 points over the strongest RS specialist. On OmniEarth-Bench, it achieves an average score of 40.71, improving by 7.45 points over the strongest open-source baseline. The largest gains occur on scale-sensitive subtasks. A 4-bit variant can be deployed on a single 40 GB GPU and retains an average score of 57.4 on XLRS-Bench, substantially reducing adaptation and deployment costs. Code, model checkpoints, and the GeoScale-VQA dataset are available at https://github.com/deep-efficiency-ntu/ScaleEarth.",
+    "categories": [
+      "cs.CV"
+    ],
+    "published": "Wed, 23 Dec 2026 00:00:00 -0500",
+    "updated": "Wed, 23 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2605.07562",
+    "primary_category": "cs.CV",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2605.07562"
+      }
+    ],
+    "relevance_score": 0.1645494758848833,
+    "max_similarity": 0.16814520288787752,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2410.11414",
+    "title": "ReDeEP: Detecting Hallucination in Retrieval-Augmented Generation via Mechanistic Interpretability",
+    "authors": [
+      "Zhongxiang Sun, Xiaoxue Zang, Kai Zheng, Yang Song, Jun Xu, Xiao Zhang, Weijie Yu, Yang Song, Han Li"
+    ],
+    "abstract": "Retrieval-Augmented Generation (RAG) models are designed to incorporate external knowledge, reducing hallucinations caused by insufficient parametric (internal) knowledge. However, even with accurate and relevant retrieved content, RAG models can still produce hallucinations by generating outputs that conflict with the retrieved information. Detecting such hallucinations requires disentangling how Large Language Models (LLMs) utilize external and parametric knowledge. Current detection methods often focus on one of these mechanisms or without decoupling their intertwined effects, making accurate detection difficult. In this paper, we investigate the internal mechanisms behind hallucinations in RAG scenarios. We discover hallucinations occur when the Knowledge FFNs in LLMs overemphasize parametric knowledge in the residual stream, while Copying Heads fail to effectively retain or integrate external knowledge from retrieved content. Based on these findings, we propose ReDeEP, a novel method that detects hallucinations by decoupling LLM's utilization of external context and parametric knowledge. Our experiments show that ReDeEP significantly improves RAG hallucination detection accuracy. Additionally, we introduce AARF, which mitigates hallucinations by modulating the contributions of Knowledge FFNs and Copying Heads.",
+    "categories": [
+      "cs.CL"
+    ],
+    "published": "Wed, 23 Dec 2026 00:00:00 -0500",
+    "updated": "Wed, 23 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2410.11414",
+    "primary_category": "cs.CL",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2410.11414"
+      }
+    ],
+    "relevance_score": 0.1639856148530274,
+    "max_similarity": 0.16563300642523376,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.37344",
+    "title": "Keep the Whole in Mind: Metacognition-guided Visual Evidence Selection for Edge--Cloud Inference",
+    "authors": [
+      "Wenhao Li, Jiamei Li, Ruozhao Yang, Jiangming Shi, Anran Li, Ming Hu"
+    ],
+    "abstract": "Edge--cloud collaborative inference supports resource-constrained devices by selecting informative visual features locally and transmitting them to a powerful cloud model for reasoning. Removing unnecessary features reduces communication overhead and cloud-side computation. However, feature selection can concentrate on a few highly attended objects or regions, retaining redundant details while overlooking complementary evidence required to answer the question. We propose a metacognition-guided visual evidence selection framework. Here, metacognition refers to monitoring and regulating the model's question-driven visual focus using an image-description reference that provides a global view of the image. Specifically, a compact edge model extracts attention under a general image-description prompt as a global visual reference and compares it with question-conditioned attention to determine priorities across attention heads and layers. Guided by these priorities, a hierarchical coverage mechanism tracks the evidence retained for each attention response and progressively selects features that supplement undercovered responses. The transmission budget controls both the number of retained features and the diminishing returns of additional coverage. Our framework requires no additional training and uploads selected original features for cloud inference. Experiments on 15 benchmark subsets with InternVL and Qwen demonstrate improved answer quality over representative pruning baselines, including IF-Prune. At 12.5\\% retention, our method improves the average dataset score over the strongest evaluated baseline by 2.38 and 13.34 percentage points on InternVL and Qwen, respectively. End-to-end measurements further show latency reductions over full-feature upload under constrained communication bandwidth.",
+    "categories": [
+      "cs.AI"
+    ],
+    "published": "Wed, 23 Dec 2026 00:00:00 -0500",
+    "updated": "Wed, 23 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.37344",
+    "primary_category": "cs.AI",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.37344"
+      }
+    ],
+    "relevance_score": 0.1550370240104021,
+    "max_similarity": 0.15912547462515048,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.35915",
+    "title": "The Art of Multi-Modal RAG Search in Vector-Relational Databases: a Systematic Evaluation",
+    "authors": [
+      "Suchitra Roy, Suprio Ray"
+    ],
+    "abstract": "The ever-growing volumes of unstructured data, often associated with different modalities, necessitate efficient management of such data. Traditional relational databases are not well-suited for managing and querying multi-modal unstructured data. Advances in Large Language Model (LLM) have ushered in a new paradigm that enables natural language processing tasks on unstructured text. Since LLMs are susceptible to `hallucination', Retrieval Augmented Generation (RAG) guided by vector indexes has emerged as a key enabler for LLM oriented data analysis. Consequently, several specialized vector database systems have been proposed. However, maintaining different data systems for different data tasks is fraught with challenges. A unified vector-relational database can offer the best of both worlds and hence may be preferable over custom solutions. Although vector-relational databases, based on vector extensions, have been introduced recently, their functionalities and performance vary widely. Recent innovations in LLMs technology have led to Vision-Language Models (VLMs) that can incorporate visual inputs. This has opened up new possibilities for analyzing multimedia data, besides text, through multi-modal retrieval. In this paper, we present a multi-faceted and systematic experimental evaluation of VLM supported multi-modal RAG search with two open-source vector-relational databases. For our experimental analysis, we utilize an AI-assisted personalized nutrition application that we have developed, as well as a synthetic dataset with different data volumes to evaluate the scalability. Our study reveals several interesting findings and a few issues with existing systems, and it points to some future research directions.",
+    "categories": [
+      "cs.AI",
+      "cs.DB",
+      "cs.IR"
+    ],
+    "published": "Wed, 23 Dec 2026 00:00:00 -0500",
+    "updated": "Wed, 23 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.35915",
+    "primary_category": "cs.AI",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.35915"
+      }
+    ],
+    "relevance_score": 0.15306882816287898,
+    "max_similarity": 0.15627582043261007,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2609.31747",
+    "title": "The Earth in One Gaze: Training-Free Active Focus for UHR Remote Sensing Understanding",
+    "authors": [
+      "Yao Zhang, Pengyu Dai, Wei Guo, Jian Liang, Jian Song, Yafei Ou, Hongruixuan Chen, Naoto Yokoya"
+    ],
+    "abstract": "Multimodal large language models (MLLMs) must balance local detail against scene context when interpreting ultra-high-resolution (UHR) remote sensing (RS) imagery within a limited visual-input budget. Existing selection-based methods either prune tokens and select patches through relevance scoring, or crop actively through repeated inspection. Neither strategy directly redistributes pixels within a continuous full-scene view: the first retains selected tokens or patches, and the second re-encodes a crop detached from its surroundings. Our pilot study finds that a frozen MLLM already produces useful question-guided spatial requests, yet crop-based inspection of the selected regions does not consistently improve its answers. We therefore formulate UHR understanding as a question of where to spend a fixed pixel budget. Based on this, we introduce GazeEarth, a simple-yet-effective training-free framework that couples question-guided region selection with full-scene foveated observation. The MLLM selects evidence cells from an indexed overview; a deterministic, topology-preserving warp resamples the original image onto a fixed-size canvas, enlarging their shared neighborhood while compressing the periphery; the same frozen model answers from this focused view, using at most two MLLM calls and no external selector or iterative search. Across three UHR remote sensing benchmarks and four frozen backbones, GazeEarth improves benchmark-averaged accuracy by 4.6 to 9.4 percentage points over direct answering and 3.4 to 4.3 over overview answering, outperforming task-trained methods. Our analyses show that existing MLLMs can guide where to look in UHR images on their own, and that what they can infer from the selected evidence depends on how that evidence is presented.",
+    "categories": [
+      "cs.CV",
+      "eess.IV"
+    ],
+    "published": "Wed, 23 Dec 2026 00:00:00 -0500",
+    "updated": "Wed, 23 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2609.31747",
+    "primary_category": "cs.CV",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2609.31747"
+      }
+    ],
+    "relevance_score": 0.1518807250808029,
+    "max_similarity": 0.15371280366774429,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.36366",
+    "title": "Code as Memory: Succinct World Modeling for Long-Horizon Video Generation",
+    "authors": [
+      "Xinyi Chen, Hanxin Zhu, Zhibo Chen"
+    ],
+    "abstract": "Existing video generation models remain constrained in maintaining long-horizon consistency, frequently forgetting previously observed scene structure and appearance across extended trajectories and viewpoints. Inspired by recent advances in coding agents, we introduce Code as Memory, a training-free framework that represents persistent scene state via compact scene code as an Implicit World Memory. The framework operates in two distinct stages: Online generation incrementally constructs and updates the memory during exploration, while Offline rendering holds the constructed memory fixed to synthesize high-quality videos along arbitrary target trajectories. Specifically, Online generation executes an iterative four-step pipeline: (1) Store observed scene structure in compact code; (2) Read and execute the code along a camera trajectory to render a structural proxy video; (3) Generate realistic frames and previously unobserved content using a frozen pretrained video model conditioned on the proxy; and (4) Write newly discovered scene structure back into the memory via a coding agent. Offline rendering then reuses the completed memory with the same proxy-rendering and frozen video synthesis steps without additional construction overhead. Across our 1,361-frame long-horizon revisit evaluation, Code as Memory reduces primary native scene-representation size by 2--4 orders of magnitude ($6.7\\times 10^2$- to $1.6\\times 10^4$-fold)---averaging 22.46 KiB (0.022 MiB) of standalone scene code compared with 14.74--355.68 MiB for evaluated baselines---while achieving competitive long-horizon revisit self-consistency (19.52 dB PSNR, 0.536 SSIM) and strong visual quality (0.713 imaging quality, 0.512 aesthetic quality) without task-specific training, in a human-readable code representation.",
+    "categories": [
+      "cs.CV"
+    ],
+    "published": "Wed, 23 Dec 2026 00:00:00 -0500",
+    "updated": "Wed, 23 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.36366",
+    "primary_category": "cs.CV",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.36366"
+      }
+    ],
+    "relevance_score": 0.15064741246118712,
+    "max_similarity": 0.15719487156370776,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2602.11730",
+    "title": "STVG-R1: Incentivizing Instance-Level Reasoning and Grounding in Videos via Reinforcement Learning",
+    "authors": [
+      "Xiaowen Zhang, Zhi Gao, Licheng Jiao, Lingling Li, Qing Li"
+    ],
+    "abstract": "In vision-language models (VLMs), misalignment between textual descriptions and visual coordinates often induces hallucinations. This issue becomes particularly severe in dense prediction tasks such as spatial-temporal video grounding (STVG). Prior approaches typically focus on enhancing visual-textual alignment or attaching auxiliary decoders. However, these strategies inevitably introduce additional trainable modules, leading to significant annotation costs and computational overhead. In this work, we propose a novel visual prompting paradigm that avoids the difficult problem of aligning coordinates across modalities. Specifically, we reformulate per-frame coordinate prediction as a compact instance-level identification problem by assigning each object a unique, temporally consistent ID. These IDs are embedded into the video as visual prompts, providing explicit and interpretable inputs to the VLMs. Furthermore, we introduce STVG-R1, the first reinforcement learning framework for STVG, which employs a task-driven reward to jointly optimize temporal accuracy, spatial consistency, and structural format regularization. Extensive experiments on six benchmarks demonstrate the effectiveness of our approach. STVG-R1 surpasses the baseline Qwen2.5-VL-7B by a remarkable margin of 20.9% on m_IoU on the HCSTVG-v2 benchmark, establishing a new state of the art (SOTA). Surprisingly, STVG-R1 also exhibits strong zero-shot generalization to multi-object referring video object segmentation tasks, achieving a SOTA 47.3% J&amp;F on MeViS.",
+    "categories": [
+      "cs.CV"
+    ],
+    "published": "Wed, 23 Dec 2026 00:00:00 -0500",
+    "updated": "Wed, 23 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2602.11730",
+    "primary_category": "cs.CV",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2602.11730"
+      }
+    ],
+    "relevance_score": 0.15010058031308882,
+    "max_similarity": 0.16046667335418624,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.36662",
+    "title": "CoverKG: Coverage and Compactness Dual Rewards for Knowledge Graph Extraction",
+    "authors": [
+      "Wenzhuo Fan, Xintong Li, Yaoze Zhang, Qinyuan Qin, Gaopeng Wang, Yao Zhu, Botian Shi, Chunlong Huang, Pinlong Cai"
+    ],
+    "abstract": "Knowledge-graph-based retrieval-augmented generation relies on an LLM extractor to build a graph index, the quality of which directly governs retrieval effectiveness and storage efficiency. Yet existing methods supervise the extractor only through downstream QA accuracy. This sparse, end-to-end signal cannot diagnose whether failures arise from insufficient semantic coverage or from redundant extractions that introduce noise into retrieval.We introduce CoverKG, a framework that characterizes index quality through two complementary objectives, namely coverage and compactness, and converts this characterization into a construction-time training signal that can be computed for every source chunk and used to optimize the extractor with reinforcement learning.Coverage aligns the source sentences with the extracted graph elements to pinpoint missing semantics at the sentence level. Compactness evaluates each element's marginal contribution relative to the other elements in the same extraction, directly penalizing redundancy. A composite reward balancing both objectives drives policy optimization. The framework is readily applicable to the graph construction stage of various graph-based RAG systems.Experiments across multiple graph-based RAG pipelines and QA benchmarks show that, even under the same downstream evaluation protocol as prior work, extractors trained with CoverKG consistently achieve higher accuracy with more compact graph indices, demonstrating that per-chunk, dual-objective supervision at index construction time yields both more effective retrieval and more efficient storage.",
+    "categories": [
+      "cs.AI"
+    ],
+    "published": "Wed, 23 Dec 2026 00:00:00 -0500",
+    "updated": "Wed, 23 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.36662",
+    "primary_category": "cs.AI",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.36662"
+      }
+    ],
+    "relevance_score": 0.14659931415866917,
+    "max_similarity": 0.15828311458296299,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2610.03372",
+    "title": "SCAD: Structured Credit Assignment and Distillation for Long-Horizon Agents",
+    "authors": [
+      "Shangyang Wu, Shuai Zhao, Ziyue Zhu, Jinyang Wu, Anh Tuan Luu, Haoran Luo"
+    ],
+    "abstract": "Training long-horizon agents to solve complex tasks requires effective supervision over extended interaction sequences. However, sparse terminal rewards obscure intermediate contributions, while on-policy distillation can lose informative teacher guidance as student-generated histories grow. To address this problem, we introduce SCAD, which organizes interactions into planning and bounded subtask execution, distills execution in local contexts, and refines planning credit through cross-rollout subtask prefix trees, with planning receiving full terminal credit and execution receiving positive terminal credit and teacher guidance. Across all evaluated benchmarks, SCAD improves macro-average accuracy over the strongest training baseline by 4.48 percentage points for text tasks and 4.19 points for multimodal tasks. SCAD effectively combines outcome-based credit assignment with teacher-guided distillation to improve planning and execution in long-horizon agents.",
+    "categories": [
+      "cs.LG"
+    ],
+    "published": "Wed, 23 Dec 2026 00:00:00 -0500",
+    "updated": "Wed, 23 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2610.03372",
+    "primary_category": "cs.LG",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2610.03372"
+      }
+    ],
+    "relevance_score": 0.14299089208002627,
+    "max_similarity": 0.15002467741038913,
+    "relevance_source": "zotero"
+  }
+]
