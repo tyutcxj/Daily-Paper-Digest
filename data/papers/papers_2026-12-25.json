@@ -1,0 +1,344 @@
+[
+  {
+    "id": "https://arxiv.org/abs/2612.40454",
+    "title": "InstructCD: A Unified Instruction-Following Frameworkfor Remote Sensing Change Detection",
+    "authors": [
+      "Haoran Wang, Xu Yang, Jing Yao, Yang Zhang, Zhengchao Chen"
+    ],
+    "abstract": "Remote-sensing change detection has diverged into four paradigms: binary, semantic, referring, and reasoning, each addressed by specialized models and increasingly driven by natural-language instructions. Existing unified models cover only part of this spectrum, merging binary and semantic detection or coupling detection with question answering, yet none handles all four paradigms in one model. We present InstructCD, an instruction-following framework that recasts every paradigm as one interface and extends referring change detection to simultaneous multi-category queries. A language query produces a set of  tokens, and each token decodes to a mask, so the number and meaning of the outputs follow the instruction. A multimodal large language model generates the queries, a Temporal Scale Adapter encodes pre-change, post-change, and difference evidence, and a Flexible Mask Decoder outputs a variable number of masks. To evaluate these tasks, we build directional semantic queries, the multi-category referring set SECOND-Ref, and InstructCD-29K, a four-level reasoning benchmark whose supervision is recomputed deterministically from ground truth. Under a protocol where every baseline uses the same or a larger image encoder, InstructCD achieves the best primary metric on all four paradigms, and one jointly trained model rivals per-task specialists. Per-target evaluation and shuffled queries confirm each mask matches its category.",
+    "categories": [
+      "cs.AI"
+    ],
+    "published": "Fri, 25 Dec 2026 00:00:00 -0500",
+    "updated": "Fri, 25 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.40454",
+    "primary_category": "cs.AI",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.40454"
+      }
+    ],
+    "relevance_score": 0.2601507879931825,
+    "max_similarity": 0.2785239391934759,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.40629",
+    "title": "Memory Is Not Permission: Guarding Tool Calls Driven by Agent Long-term Memory",
+    "authors": [
+      "Cheng Liu, Xingyu Li, Xiaolei Liu"
+    ],
+    "abstract": "Long-term memory enables large language model (LLM) agents to reuse information across sessions, but also lets poisoned, tampered, or stale memories influence actions with external effects. Malicious memories can steer an agent to populate sensitive tool arguments with unauthorized values. The fundamental problem is that systems conflate the informational use of memory with authority over tool arguments. Memory derivations such as summarization, merging, updating, and replay can further detach information from its original purpose, validity, and provenance constraints, allowing derived memories to exercise authority unsupported by their sources. We call this failure \"authorization amplification\" and construct a benchmark for evaluating it across common memory transformations. To prevent malicious memories from driving unauthorized tool calls, we present ATLAS-Scope, an authorization control plane that separates memory content from executable authority. It compiles authenticated delegations recorded in memory into argument-level authorization receipts, prevents authority from expanding during derivation, and mediates sensitive arguments before execution. Across ten model-dataset panels spanning five models, two authorization benchmarks, and the AgentPoison, MINJA, and FragFuse attacks, ATLAS-Scope achieves an average unauthorized tool-call success rate (UTCS) of 0.84% and benign task success rate (BTS) of 95.56%, with 0% UTCS in eight panels.",
+    "categories": [
+      "cs.AI",
+      "cs.CR"
+    ],
+    "published": "Fri, 25 Dec 2026 00:00:00 -0500",
+    "updated": "Fri, 25 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.40629",
+    "primary_category": "cs.AI",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.40629"
+      }
+    ],
+    "relevance_score": 0.19859352509218547,
+    "max_similarity": 0.20865391999856112,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.39857",
+    "title": "GRAM: Graph-Aware Relation-Conditioned Multimodal Retrieval for Knowledge Graph-Augmented Generation",
+    "authors": [
+      "Haji Gul, Debayan Banerjee, Ricardo Usbeck"
+    ],
+    "abstract": "Prevailing dense retrievers for multimodal knowledge graphs apply fixed additive fusion to isolated triplets, ignoring two graph-specific signals: the candidate's relation, which dictates evidence modality, and its local topology, which disambiguates generic candidates. We present Graph-Aware Relation-Conditioned Multimodal Retrieval (GRAM), a training-free, parameter-free framework that injects these signals purely through score composition over frozen CLIP encoders. GRAM defines a modular design space in which retrieval can be enriched via Structural Context Verbalization (jointly encoding one-hop neighborhoods), arbitrated via Relation-Conditioned Cross-Modal Alignment (a query-relation affinity gate), and refined via Graph-Constrained Reranking (neighborhood consistency). A validation-selection protocol identifies the operative subset of these mechanisms for each graph. The design provably recovers static late fusion as a special case and degrades gracefully under missing modalities. On two benchmarks, the selected configuration improves NDCG@5 over the strongest baseline by up to 9.3% relative on MKG-RAG-Bench-G and 3.2% on a 310k-triplet FB15k-237-IMG evaluation, while exactly preserving text-only performance. Per-query analysis shows that GRAM uniquely recovers up to 3.2 times as many queries as it loses. With a frozen multimodal generator and identical prompts, Exact Match improves by up to 15.6% relative to fusion. On queries uniquely retrieved by GRAM, the generator achieves up to 87.9% Exact Match versus 1.7% for fusion, indicating that answer quality is driven by retrieval correctness, not generator variance.",
+    "categories": [
+      "cs.AI"
+    ],
+    "published": "Fri, 25 Dec 2026 00:00:00 -0500",
+    "updated": "Fri, 25 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.39857",
+    "primary_category": "cs.AI",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.39857"
+      }
+    ],
+    "relevance_score": 0.19472609906902533,
+    "max_similarity": 0.20097377179960846,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2611.06414",
+    "title": "Twists and Turns: A Graph-Based Benchmark and Framework for Long-Term Memory in Exploration Tasks",
+    "authors": [
+      "Chongyuan Dai, Yaling Shen, Zirui Song, Junfeng Liao, Jinpeng Hu, Xiuying Chen"
+    ],
+    "abstract": "Long-term problem-solving processes, such as scientific research and software development, proceed along an evolving trial-and-error trajectory toward a central goal. We term these \\textit{exploration tasks}, which require models to remember not only facts but also how solutions are tested against intermediate outcomes and early attempts are continually revised or revived. However, existing long-term memory research focuses on factual recall and updates, overlooking the interconnected nature of exploration. We observe that exploration processes naturally form graphs, with branching approaches linked by revisions and reconsiderations. Motivated by this, we propose \\textsc{LExMem}, a graph-guided benchmark designed to evaluate \\underline{\\textsc{Mem}}ory in \\underline{\\textsc{L}}ong-term \\underline{\\textsc{Ex}}ploration tasks. We model exploration processes as graphs and introduce an evolutionary mechanism to increase their structural complexity, yielding 224 dialogues and 2,018 question-answer instances derived from graph structures. Building on the same insight, we propose \\textsc{LExGraph}, a graph-based memory framework that incrementally organizes dialogues into interconnected memory nodes and retrieves evidence through hybrid retrieval and neighbor expansion. Extensive experiments demonstrate that \\textsc{LExMem} poses a significant challenge to existing retrieval- and memory-based systems, whereas \\textsc{LExGraph} achieves superior performance and generalizes effectively to external benchmarks. Codes and datasets are available at https://github.com/mbzuai-nlp/LExMem.",
+    "categories": [
+      "cs.CL"
+    ],
+    "published": "Fri, 25 Dec 2026 00:00:00 -0500",
+    "updated": "Fri, 25 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2611.06414",
+    "primary_category": "cs.CL",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2611.06414"
+      }
+    ],
+    "relevance_score": 0.19458015578645585,
+    "max_similarity": 0.20653023494025968,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.41022",
+    "title": "Self Decision Distillation: From Token Prediction to Jev-Like Typed Decision Making",
+    "authors": [
+      "Haobo Fu, Weiming Liu, Zhengcheng Wang, Hanlin Yang, Xinzhe Ni, Liang Zhu, Zhe Ni, Wentao Zhou, Baofeng Zhang, Liwen Zhu, Wenkai Fang, Yingsha Xie, Xiliang Zhang, Xianliang Wang, Jiahao Wu, Zihang Ma, Xincheng Yao, Haitong Ma, Stefano V. Albrecht, Shumin Deng, Li Shen, Shuai Li, Jialin Liu, Kai Li, Junliang Xing, Fangyun Zhou, Minwen Deng, Qiang Fu, Wei Yang"
+    ],
+    "abstract": "TypeSafe's System-1 model, Jev, matches frontier large language models (LLMs) on System-1 decision tasks at much lower cost and latency. We study LLM2Jev -- how to adapt a pretrained LLM on labeled tasks into a single-pass Jev model to maximize typed decision quality without autoregressive decoding. Since an LLM's accuracy often relies on autoregressive token-by-token reasoning, we ask whether such reasoning can be distilled into fast intuition, i.e., how Jev makes decisions. To this end, we propose Self Decision Distillation (SDD), where an LLM distills its own reasoning into a Jev student initialized from itself with minimal and effective architectural changes. SDD trains the student with (i) a cross-entropy loss over options via a lightweight scoring head and (ii) an auxiliary, option-conditioned next-token prediction loss supervised by self-generated reasoning rationales via the original pretrained language modeling head (discarded at inference). Moreover, an information bottleneck via an attention mask couples rationale supervision with decision readout, leading to better representations for decision making than label-only supervision. Across multiple System-1 benchmarks, SDD improves data efficiency and final performance over label-only fine-tuning and alternative reasoning distillation baselines. Notably, our SDD-fine-tuned Qwen3-4B-Jev surpasses much larger zero-shot frontier LLMs on the LLM game benchmark Orak, while being on average $\\sim 40\\times$ faster and $\\sim 284\\times$ cheaper in end-to-end serving than the second-best, GPT-6.2 Sol.",
+    "categories": [
+      "cs.AI"
+    ],
+    "published": "Fri, 25 Dec 2026 00:00:00 -0500",
+    "updated": "Fri, 25 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.41022",
+    "primary_category": "cs.AI",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.41022"
+      }
+    ],
+    "relevance_score": 0.19183425556215616,
+    "max_similarity": 0.19878753732390858,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.40786",
+    "title": "Large Language Models",
+    "authors": [
+      "Milad Vazan"
+    ],
+    "abstract": "This book grew out of the lecture notes for the course \\emph{Large Language Models}, an undergraduate course offered in the Department of Computer and Data Science, Faculty of Mathematical Science, Shahid Beheshti University, Tehran, Iran. Because the notes ended up covering a large amount of material, I decided to turn them into a book.",
+    "categories": [
+      "cs.AI",
+      "cs.CL"
+    ],
+    "published": "Fri, 25 Dec 2026 00:00:00 -0500",
+    "updated": "Fri, 25 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.40786",
+    "primary_category": "cs.AI",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.40786"
+      }
+    ],
+    "relevance_score": 0.1771667583012863,
+    "max_similarity": 0.17973573071056584,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2608.06059",
+    "title": "DARAD: Dual Adapters and Ranking-Aware Distillation for Continual Remote Sensing Image-Text Retrieval",
+    "authors": [
+      "Xi Chen, Xu Chen, Xiangyang Jia, Wei Wang, Xu Zhang, Zhenyuan Sun"
+    ],
+    "abstract": "With the rapid growth of Earth observation technologies, remote sensing archives are rapidly expanding, making remote sensing image-text retrieval (RS-ITR) increasingly important. However, continual RS-ITR remains challenging because scale variation and distribution shifts in RS aggravate cross-modal alignment space distortion, making it difficult for existing continual learning (CL) methods to support reliable continual retrieval. To address this challenge, we propose DARAD, a dual-adapter and ranking-aware distillation framework that preserves the historical cross-modal ranking structure while learning new visual and textual concepts from evolving archives. Specifically, the visual branch introduces a spatial fusion adapter, which integrates coarse regional cues and fine-grained patch cues to accommodate RS scale variation while anchoring visual updates to the pretrained alignment space. The textual branch employs multi-expert semantic routing, which separates shared textual semantics from semantically specialized residuals to absorb newly emerging descriptions while constraining global text embedding drift. Furthermore, bidirectional ranking distillation uses a frozen teacher model and historical anchors to preserve the historical cross-modal ranking structure, thereby mitigating alignment space distortion across continual stages. Experiments under a multi-stage continual retrieval protocol show that DARAD achieves superior performance over existing CL methods, improving adaptation to newly arrived data while maintaining effectiveness on historical data.",
+    "categories": [
+      "cs.CV"
+    ],
+    "published": "Fri, 25 Dec 2026 00:00:00 -0500",
+    "updated": "Fri, 25 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2608.06059",
+    "primary_category": "cs.CV",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2608.06059"
+      }
+    ],
+    "relevance_score": 0.16135651434168857,
+    "max_similarity": 0.16218411879046946,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2606.17598",
+    "title": "MuseVLA: Adaptive Multimodal Sensing for Robotic Manipulation",
+    "authors": [
+      "Xingyuming Liu, Ruichun Ma, Heyu Guo, Qixiu Li, Qingwen Yang, Lin Luo, Shiqi Jiang, Chenren Xu, Jiaolong Yang, Baining Guo"
+    ],
+    "abstract": "Humans use diverse senses to interact with the world, while most Vision-Language-Action (VLA) models for robotics rely solely on RGB observations. This limits their ability to perceive physical properties that are difficult or impossible to infer from RGB cameras, such as temperature, sound, or radar response. We present MuseVLA, an adaptive multimodal sensing VLA model that integrates novel sensors as on-demand tools for robotic manipulation. Given a task instruction and visual context, MuseVLA first generates a sensor token and target description that select the sensing modality to invoke and what to attend to, analogous to a tool call with arguments. It then converts the selected sensor measurement into a grounded sensor image, a unified intermediate representation that encodes heterogeneous readings for multimodal fusion and action generation. This design decouples sensor-specific processing from the VLA backbone, enabling efficient integration of diverse modalities. To reduce costly multisensory data collection, our data synthesis pipeline augments existing RGB videos with grounded sensor images for generalization to unseen sensor-guided tasks. We evaluate MuseVLA on a real-world robot across challenging dexterous hand manipulation tasks that require multimodal sensing inputs, including temperature-guided pick-and-place, audio-driven object search, and radar-assisted hidden object retrieval. MuseVLA achieves 80.6% success rate on average, outperforming RGB-only and multisensory VLA baselines significantly, and exhibits strong zero-shot capabilities on unseen tasks. The project page is available at https://microsoft.github.io/MuseVLA/.",
+    "categories": [
+      "cs.CV",
+      "cs.RO"
+    ],
+    "published": "Fri, 25 Dec 2026 00:00:00 -0500",
+    "updated": "Fri, 25 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2606.17598",
+    "primary_category": "cs.CV",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2606.17598"
+      }
+    ],
+    "relevance_score": 0.1548176475431644,
+    "max_similarity": 0.16712252036748537,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2609.16014",
+    "title": "ViCo: Visual-oriented Coding with Self-Reflection for Chart Replication",
+    "authors": [
+      "Jiaxin Duan, Dian Jiao Shuai Zhao, Jiabing Leng, Yiran Zhang, Feng Huang"
+    ],
+    "abstract": "This paper addresses the challenge of generating high-quality academic charts that match the visual standards of human-authored papers. While existing AI agents can produce well-structured text and code, their generated visualizations often lack the stylistic and semantic fidelity of human designs. Advanced coding agents that employ self-reflection mechanisms exhibit poor visual reasoning and limited reflection following, resulting in sparse reward signals that severely undermine their reinforcement learning (RL). We propose ViCo, a training framework for visual-oriented coding that employs iterative reflections to align generated chart images progressively with the reference. We first introduce a self-supervised warm-up stage, which augments Monte Carlo Tree Search with consistency-based pruning to synthesize high-quality reflection trajectories, ensuring that each coding step strictly follows the outcomes of prior reflections. A multi-step RL algorithm is then developed, using counterfactual baselines to estimate advantage for reflection and action steps within each refinement cycle, thereby addressing the reward sparsity. To enable efficient reward in massive training, we propose an automatic, multifaceted evaluation framework that assesses charts' style, layout, and semantic consistency via a hierarchical heterogeneous layout graph structure. Experiments on three public benchmarks demonstrate that ViCo, trained on an 8B model, achieves performance close to proprietary LLMs with adequate reflection capabilities.",
+    "categories": [
+      "cs.LG",
+      "cs.CL",
+      "cs.GR"
+    ],
+    "published": "Fri, 25 Dec 2026 00:00:00 -0500",
+    "updated": "Fri, 25 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2609.16014",
+    "primary_category": "cs.LG",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2609.16014"
+      }
+    ],
+    "relevance_score": 0.1531282123498779,
+    "max_similarity": 0.16803910836924224,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.40579",
+    "title": "MMedVLM-GR: A Task-Aware Group-Relative Optimization Framework for Medical Visual Question Answering and Radiology Report Generation",
+    "authors": [
+      "Haichao Du, Jie Zhao, FangFang Cui, Yaliang Zhao, An Guo, Jia Li"
+    ],
+    "abstract": "Ranking responses to a single medical image does not directly teach a model how the likelihood of a finding should change across examinations. We propose MMedVLM-GR, which uses group relative policy optimization to train separate models for medical visual question answering and radiology report generation. For question answering, we reward normalized matches for closed answers and use token F1 to give partial credit for open answers. For report generation, a frozen GREEN evaluator scores candidate reports, and a pairing loss compares the likelihood of the same statement across two examinations whose reference reports explicitly disagree about the finding. Open answer recall and closed answer match reach 62.93% and 79.57% on SLAKE and 39.46% and 75.12% on VQA-RAD, respectively. On 590 single-view IU-Xray examinations, the model achieves 25.35 BLEU, 34.55 ROUGE-L, and 37.37 METEOR, gains of 4.23, 0.51, and 5.61 points over training without pairing in a single run. After supervised adaptation to CheXpert Plus, the report model scores 14.57, 19.93, and 15.46 on the same metrics across 483 examinations.",
+    "categories": [
+      "cs.AI"
+    ],
+    "published": "Fri, 25 Dec 2026 00:00:00 -0500",
+    "updated": "Fri, 25 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.40579",
+    "primary_category": "cs.AI",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.40579"
+      }
+    ],
+    "relevance_score": 0.14955910181041107,
+    "max_similarity": 0.15540049758898866,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2603.06243",
+    "title": "MLLMRec-R1: Incentivizing Reasoning Capability in Large Language Models for Multimodal Sequential Recommendation",
+    "authors": [
+      "Yu Wang, Yonghui Yang, Le Wu, Jiancan Wu, Hefei Xu, Hui Lin, Richang Hong"
+    ],
+    "abstract": "Group relative policy optimization (GRPO) has become a standard post-training paradigm for improving reasoning and preference alignment in large language models (LLMs), and has recently shown strong effectiveness in LLM-based recommender systems. However, extending GRPO-based reasoning pipelines to multimodal sequential recommendation (MSR) with multimodal large language models (MLLMs) faces fundamental obstacles. First, MSR requires jointly encoding visual content for both historical interactions and multiple candidate items, causing visual tokens to dominate the input and making the cost of group-based rollout scale with history length and candidate set size, which renders GRPO-based training prohibitively expensive. Second, existing Chain-of-Thought (CoT) supervision suffers from reward inflation in recommendation scenarios, where higher training rewards do not reliably translate into improved ranking performance and may induce shortcut learning. To address these challenges, we propose MLLMRec-R1, an efficient and stable GRPO-based reasoning framework for multimodal sequential recommendation. MLLMRec-R1 textualizes visual signals offline to eliminate expensive visual tokens while preserving multimodal semantics, and constructs multimodal CoT supervision through a refinement step. We rank the traces by confidence and use the top 10% to augment their corresponding training prompts. The remaining prompts retain their original format. In the ten-candidate comparison on MovieLens, MicroLens and Netflix, MLLMRec-R1 achieves the highest reported HR and NDCG at cutoffs of three and five. Code is available at https://github.com/wangyu0627/MLLMRec-R1.",
+    "categories": [
+      "cs.IR"
+    ],
+    "published": "Fri, 25 Dec 2026 00:00:00 -0500",
+    "updated": "Fri, 25 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2603.06243",
+    "primary_category": "cs.IR",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2603.06243"
+      }
+    ],
+    "relevance_score": 0.1490127097477158,
+    "max_similarity": 0.15945032652142072,
+    "relevance_source": "zotero"
+  },
+  {
+    "id": "https://arxiv.org/abs/2612.40569",
+    "title": "Evidence-Driven AI Decision-Making Under Uncertainty",
+    "authors": [
+      "Balaji Kothandaraman"
+    ],
+    "abstract": "AI systems that act on delayed, incomplete observations must trade timely decisions against the cost of unsupported actions. We formulate a sequential, budget-constrained decision problem and propose Evidence-Driven Alert Reassessment (EDAR), combining scenario-balanced empirical score alignment, anchor-preferred fusion, joint recalibration and bounded review. We introduce a target-aware Decision Complementarity Audit (DCA) to distinguish limited complementary decisions, unconverted opportunities, anchor regressions and fusion-only gains. On AIT-ADS, 24 development and 48 new-seed replication folds span eight cybersecurity scenarios and three disruptions. An initially favorable precision-burden trade-off did not replicate. At validation budget 1.0 conservative false releases per hour (FA/h), fusion credits 221/330 mapped-stage observations versus 220/330 for the anchor; precision falls from 90.34% to 87.97% and FA/h rises from 0.07893 to 0.10222. The three standalone policies collectively credit just two additional observations beyond the anchor at each budget; fusion converts one without anchor loss. Only 2/44 of the extra credits required for 80% mapped-stage recall lie in the observed complement pool. Bounded review adds no net stage credit. These findings motivate assessing decision-level complementarity before investing in additional score fusion. DCA is an offline audit, not an achievable recall bound or a new release policy. Public code reproduces archived-outcome summaries; the study establishes neither superiority nor independent scenario generalization",
+    "categories": [
+      "cs.AI",
+      "cs.CR"
+    ],
+    "published": "Fri, 25 Dec 2026 00:00:00 -0500",
+    "updated": "Fri, 25 Dec 2026 00:00:00 -0500",
+    "pdf_url": "https://arxiv.org/pdf/2612.40569",
+    "primary_category": "cs.AI",
+    "comment": "",
+    "journal_ref": null,
+    "doi": null,
+    "links": [
+      {
+        "rel": "alternate",
+        "type": "text/html",
+        "href": "https://arxiv.org/abs/2612.40569"
+      }
+    ],
+    "relevance_score": 0.14285575007820533,
+    "max_similarity": 0.14567695137992678,
+    "relevance_source": "zotero"
+  }
+]
