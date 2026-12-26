@@ -1417,6 +1417,50 @@
       "pdf_url": "https://deploymentsafety.openai.com/gpt-6-2-astra-sol/gpt-6-2-astra-sol.pdf"
     }
   },
+  "article-95df74fc5e4ae994": {
+    "abstract_checked_on": "2026-12-26",
+    "analysis_version": 1,
+    "attempted_on": "2026-12-26",
+    "entry": {
+      "date": "2025",
+      "date_label": "论文集年份",
+      "label": "NeurIPS 2025",
+      "title": "Mitigating Semantic Collapse in Partially Relevant Video Retrieval",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/219fff383919781d4c10723aea98c58e-Abstract-Conference.html"
+    },
+    "kind": "conferences",
+    "material": {
+      "abstract": "Partially Relevant Video Retrieval (PRVR) seeks videos where only part of the content matches a text query. Existing methods treat every annotated text-video pair as a positive and all others as negatives, ignoring the rich semantic variation both within a single video and across different videos. Consequently, embeddings of both queries and their corresponding video-clip segments for distinct events within the same video collapse together, while embeddings of semantically similar queries and segments from different videos are driven apart. This limits retrieval performance when videos contain multiple, diverse events. This paper addresses the aforementioned problems, termed as semantic collapse, in both the text and video embedding spaces. We first introduce Text Correlation Preservation Learning, which preserves the semantic relationships encoded by the foundation model across text queries. To address collapse in video embeddings, we propose Cross-Branch Video Alignment (CBVA), a contrastive alignment method that disentangles hierarchical video representations across temporal scales. Subsequently, we introduce order-preserving token merging and adaptive CBVA to enhance alignment by producing video segments that are internally coherent yet mutually distinctive. Extensive experiments on PRVR benchmarks demonstrate that our framework effectively prevents semantic collapse and substantially improves retrieval accuracy.",
+      "abstract_full": true,
+      "abstract_url": "https://arxiv.org/abs/2510.27432",
+      "analysis": {
+        "limitations": [],
+        "methods": [
+          "文本侧采用文本相关性保持学习（TCPL），利用CLIP基础模型编码的文本查询语义关系进行关系蒸馏，以正则化文本嵌入空间中的语义崩溃。",
+          "视频侧提出跨分支视频对齐（CBVA），在帧级和片段级双分支层级表示间进行对比对齐，并用顺序保持的 token 合并和自适应 CBVA 生成内部连贯且彼此可区分的视频片段。"
+        ],
+        "overview": "论文关注部分相关视频检索（PRVR）中的语义崩溃：现有方法把同一视频的所有标注文本视为正例、其他视频文本视为负例，忽略视频内事件差异和跨视频语义相似性，导致文本与视频片段嵌入被不当拉近或推远。作者提出同时缓解文本和视频嵌入空间语义崩溃的框架，主要贡献包括文本相关性保持学习、跨分支视频对齐，以及顺序保持的 token 合并与自适应 CBVA。",
+        "question": "在PRVR中，如何避免因仅按视频ID提供训练监督而造成的文本和视频嵌入语义崩溃，从而在视频包含多个不同事件时提升检索性能？",
+        "results": [
+          "作者报告在PRVR基准上的大量实验表明，该框架有效防止语义崩溃并显著提升检索准确率。",
+          "作者报告其方法在PRVR的所有数据集上取得更优性能；资料未给出具体数值或逐数据集比较。"
+        ]
+      },
+      "authors": [
+        "Moon, WonJun",
+        "Jung, MinSeok",
+        "Park, Gilhan",
+        "Kim, Tae-Young",
+        "Cho, Cheol-Ho",
+        "Jun, Woojin",
+        "Heo, Jae-Pil"
+      ],
+      "basis": "full_text",
+      "pdf_mode": "frame",
+      "pdf_url": "https://arxiv.org/pdf/2510.27432",
+      "published_pdf_url": "https://proceedings.neurips.cc/paper_files/paper/2025/file/219fff383919781d4c10723aea98c58e-Paper-Conference.pdf"
+    }
+  },
   "article-a893199e17fc4e3a": {
     "abstract_checked_on": "2026-12-03",
     "analysis_version": 1,
